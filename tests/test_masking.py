@@ -1,6 +1,6 @@
 import pytest
 
-from dpdp_shield import redact, restore
+from dpdp_shield import Entity, find_entities, redact, restore
 
 MSG = "bhai mera aadhar 2345 6789 0124 hai, KYC kar dena"
 
@@ -52,3 +52,29 @@ def test_entities_report_reasons():
         "score": 0.95,
         "reasons": ["pattern", "verhoeff", "context:aadhar"],
     }
+
+
+def test_same_phone_and_pan_written_differently_share_a_token():
+    result = redact("call 98765 43210 or +919876543210, pan ABCPE1234F / abcpe1234f")
+    assert result.text == "call <IN_PHONE_1> or <IN_PHONE_1>, pan <IN_PAN_1> / <IN_PAN_1>"
+
+
+def test_upi_ids_differing_only_by_a_dot_stay_separate():
+    result = redact("a.b@ybl aur ab@ybl")
+    assert result.text == "<IN_UPI_1> aur <IN_UPI_2>"
+    assert restore(result.text, result.mapping) == "a.b@ybl aur ab@ybl"
+
+
+def test_last4_never_shows_a_upi_username():
+    assert redact("a@ybl, rahul.k@okaxis", mode="last4").text == "X@ybl, XXXXX.X@okaxis"
+
+
+def test_overlaps_keep_higher_score_then_longer_span():
+    def detector(*spans):
+        return lambda text: [Entity("T", s, e, text[s:e], score) for s, e, score in spans]
+
+    text = "x" * 20
+    found = find_entities(
+        text, [detector((0, 5, 0.6), (4, 8, 0.9), (8, 10, 0.6)), detector((12, 15, 0.8), (11, 16, 0.8))]
+    )
+    assert [(e.start, e.end) for e in found] == [(4, 8), (8, 10), (11, 16)]

@@ -2,7 +2,7 @@
 
 This file is the single source of truth for the project. A fresh Claude Code session (or any developer) should be able to continue the work from this file alone. **Update it in the same commit as any decision or finished step.**
 
-Last updated: 2026-12-27 (end of week 1)
+Last updated: 2026-12-27 (end of week 2)
 
 ---
 
@@ -39,6 +39,20 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-27 | Week-2 types: `IN_PAN`, `IN_UPI`, `IN_PHONE`, `IN_GSTIN`, `IN_IFSC`, `IN_VOTER`, `IN_BANK_ACCOUNT` | From the plan |
+| 2026-12-27 | Shared scores in `detectors/_common.py`: 0.6 shape only, 0.8 strong evidence (+91, GSTIN check character, unknown UPI handle + context), 0.95 context word or unmistakable value | Scores must be comparable, because overlaps are settled by score |
+| 2026-12-27 | Context words are searched within 40 characters on both sides, never inside the value itself | `pan@ybl` must not be its own context |
+| 2026-12-27 | UPI: a known handle always scores 0.95; an unknown handle is reported only near a context word; a dot after the handle means email | New handles keep appearing, but `root@server` is not a UPI ID. 0.95 makes `9876543210@ybl` win over the phone number inside it |
+| 2026-12-27 | Phone: amounts (₹, Rs, rupees, decimals) are skipped; digits glued to letters need a context word; a phone inside an email is still masked | `TXN9876543210` is usually a transaction ID, `mob9876543210` is a phone |
+| 2026-12-27 | Aadhaar no longer matches right after `+` | About 1 in 10 `+919876543210` numbers would pass Verhoeff by chance |
+| 2026-12-27 | PAN: any letter case; spaced or dashed forms need a context word; number part 0000 rejected | People type PAN in lowercase; `ABCPE 1234 F` alone is weak evidence |
+| 2026-12-27 | GSTIN: own mod-36 check character, state codes 01-38, 97 and 99 | Cross-checked with `python-stdnum`, whose list is missing 38 (Ladakh) |
+| 2026-12-27 | IFSC without a context word must be all capitals; voter ID and bank account always need a context word and score 0.8 | Weak shapes; a phone or Aadhaar with its own context wins the overlap |
+| 2026-12-27 | Bank accounts are matched only as unbroken digits | Spaced groups look like too many other numbers; revisit after the benchmark |
+| 2026-12-27 | Same-value rule per type: UPI compares the full ID (case ignored), phone compares the last 10 digits, others ignore case, spaces and dashes | `a.b@ybl` and `ab@ybl` are different people; `+91 98765 43210` and `9876543210` are the same |
+| 2026-12-27 | `last4` mode on a UPI ID hides the whole username and keeps the handle | The last 4 characters of `a@ybl` would show nearly all of it |
+| 2026-12-27 | Overlap check uses a sorted lookup (`bisect`) instead of comparing all pairs | 20,000 numbers in one text took 34 s; would let one request stall the API |
+| 2026-12-27 | CLI `dpdp-shield redact` uses argparse; `--json` never prints real values or the token map; input and output are always UTF-8 | No new dependency; safe to log; Windows pipes break Hindi otherwise |
 | 2026-12-27 | Commits carry no Claude co-author trailer; author and committer are `Atharv <97298176+atharv506@users.noreply.github.com>`. The first two commits were rewritten and force-pushed to remove the trailer | Atharv wants only their own account shown as a contributor |
 | 2026-12-27 | GitHub repo (`atharv506/dpdp-shield`) starts **private**; made public only when Atharv says so | Making a repo public is a public post |
 | 2026-12-27 | Core package has **zero runtime dependencies** (`dependencies = []`); Presidio, FastAPI, ML go in optional extras later | Fast install, easy to test, library stays usable on its own |
@@ -67,7 +81,7 @@ dpdp-shield/
 ├── PROJECT_CONTEXT.md        this file: goal, decisions, progress, plan
 ├── CLAUDE.md                 short rules for Claude Code; points here
 ├── README.md                 public-facing intro, quick start, roadmap, limitations
-├── pyproject.toml            package metadata; zero runtime deps; dev extra = pytest, pytest-cov, python-stdnum; pytest config
+├── pyproject.toml            package metadata; zero runtime deps; `dpdp-shield` command; dev extra = pytest, pytest-cov, python-stdnum; pytest config
 ├── LICENSE                   MIT
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
@@ -75,18 +89,23 @@ dpdp-shield/
 │   ├── __init__.py           public API: redact, restore, find_entities, Entity, MODES, RedactResult, __version__
 │   ├── entities.py           Entity dataclass (type, start, end, value, score, reasons) + as_dict()
 │   ├── verhoeff.py           Verhoeff tables, verhoeff_ok(number), verhoeff_check_digit(number)
-│   ├── synthetic.py          fake_aadhaar() makes checksum-valid made-up numbers; broken_aadhaar() makes hard negatives
+│   ├── synthetic.py          fake_<type>() makers for every type; broken_aadhaar/pan/gstin() make hard negatives
+│   ├── cli.py                `dpdp-shield redact` (argument or stdin, --mode, --json); __main__.py allows python -m dpdp_shield
 │   ├── masking.py            find_entities() runs detectors and drops overlaps; redact(text, mode); restore(text, mapping)
 │   └── detectors/
 │       ├── __init__.py       ALL_DETECTORS tuple; add each new detector here
-│       └── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS; scores
+│       ├── _common.py        shared scores, context-word search, amount check, Entity builder
+│       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
+│       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
 └── tests/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
-    └── test_masking.py       token/mask/last4, round trip with restore, repeated values, entity dict
+    ├── test_detectors.py     week-2 detectors on whole messages (with overlaps), fakes, hard negatives, scores, stdnum GSTIN check
+    ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
+    └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
 ```
 
-**How to add a new detector (pattern for week 2):** create `src/dpdp_shield/detectors/<name>.py` with `detect_<name>(text, min_score=...) -> list[Entity]`, add it to `ALL_DETECTORS` in `detectors/__init__.py`, add fake/broken generators to `synthetic.py`, add `tests/test_<name>.py`, and log the rules in the Decision log.
+**How to add a new detector:** create `src/dpdp_shield/detectors/<name>.py` with `detect_<name>(text, min_score=...) -> list[Entity]` using the helpers in `_common.py`, add it to `ALL_DETECTORS` in `detectors/__init__.py`, add fake/broken generators to `synthetic.py`, add cases to `tests/test_detectors.py`, and log the rules in the Decision log.
 
 ## 5. How to run
 
@@ -100,6 +119,8 @@ python -m pip install -e ".[dev]"
 python -m pytest                                      # all tests
 python -m pytest --cov=dpdp_shield --cov-report=term-missing
 ```
+
+Command line: `dpdp-shield redact "mera pan ABCPE1234F hai"` (or pipe text in; `--mode mask|last4`, `--json`).
 
 Quick try:
 
@@ -124,15 +145,23 @@ restore("Done for <IN_AADHAAR_1>", r.mapping)
 - [x] Pushed to GitHub: private repo `atharv506/dpdp-shield`, branch `main` (2026-12-27)
 - [x] README with quick start, how it works, roadmap, limitations
 
+### Done (week 2, 2026-12-27)
+
+- [x] Detectors for PAN, UPI, phone, GSTIN, IFSC, voter ID and bank account, with synthetic generators
+- [x] Command-line tool `dpdp-shield redact`
+- [x] 127 tests passing locally (Python 3.12, Windows)
+
+Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is missed as an email; Devanagari digits, card numbers, emails and spaced bank accounts are not detected.
+
 ### Not done yet from week 1
 
 - [ ] Read Presidio's "getting started" and "adding recognizers" docs (Atharv's reading task)
 
-## 7. Next steps (weeks 2 to 8)
+## 7. Next steps (weeks 3 to 8)
 
 Each week ends in something you can show. If a week slips, move the ML layer (week 7) later rather than skipping the benchmark.
 
-### Week 2: the other detectors
+### Week 2: the other detectors (done, kept for reference)
 
 Build each like `aadhaar.py`: pattern + check + context words, with tests and synthetic generators.
 

@@ -17,16 +17,17 @@ from __future__ import annotations
 
 import re
 
+from dpdp_shield.detectors._common import (
+    BASE_SCORE,
+    CONTEXT_SCORE,
+    context_regex,
+    context_word_near,
+    entity_from_match,
+)
 from dpdp_shield.entities import Entity
 from dpdp_shield.verhoeff import verhoeff_ok
 
 ENTITY_TYPE = "IN_AADHAAR"
-
-BASE_SCORE = 0.6
-CONTEXT_SCORE = 0.95
-
-# How many characters before or after a match we search for a context word.
-CONTEXT_WINDOW = 40
 
 # English and Hinglish words that make an Aadhaar much more likely.
 # Spelling variants matter: people type "adhar", "aadhar", "aadhaar".
@@ -47,23 +48,11 @@ CONTEXT_WORDS = (
 # 4-4-4 groups. The separator after the first group must be reused after the
 # second (\2), so "2345 6789-0123" mixed styles are not matched, while
 # "234567890123", "2345 6789 0123" and "2345-6789-0123" are.
-# (?<![\d]) and (?![\d]) stop us matching 12 digits inside a longer number.
-_AADHAAR_RE = re.compile(r"(?<!\d)([2-9]\d{3})([ \-]?)(\d{4})\2(\d{4})(?!\d)")
+# The lookarounds stop us matching 12 digits inside a longer number, or a phone
+# number written +919876543210.
+_AADHAAR_RE = re.compile(r"(?<![\d+])([2-9]\d{3})([ \-]?)(\d{4})\2(\d{4})(?!\d)")
 
-# Short words like "uid" or "kyc" need a word boundary on both sides so that
-# "fluid" or "uidance" do not count. Longer words may run into the next word
-# ("aadharcard"), which people often type.
-def _word_pattern(word: str) -> str:
-    tail = r"(?![a-z])" if len(word) <= 3 else ""
-    return re.escape(word) + tail
-
-
-_CONTEXT_RE = re.compile(
-    r"(?<![a-z])("
-    + "|".join(_word_pattern(w) for w in sorted(CONTEXT_WORDS, key=len, reverse=True))
-    + r")",
-    re.IGNORECASE,
-)
+_CONTEXT_RE = context_regex(CONTEXT_WORDS)
 
 
 def is_valid_aadhaar(digits: str) -> bool:
@@ -78,12 +67,6 @@ def is_valid_aadhaar(digits: str) -> bool:
     )
 
 
-def _context_word_near(text: str, start: int, end: int) -> str | None:
-    window = text[max(0, start - CONTEXT_WINDOW) : end + CONTEXT_WINDOW]
-    m = _CONTEXT_RE.search(window)
-    return m.group(1).lower() if m else None
-
-
 def detect_aadhaar(text: str, min_score: float = BASE_SCORE) -> list[Entity]:
     """Find Aadhaar numbers in ``text``.
 
@@ -95,22 +78,8 @@ def detect_aadhaar(text: str, min_score: float = BASE_SCORE) -> list[Entity]:
         digits = m.group(1) + m.group(3) + m.group(4)
         if not is_valid_aadhaar(digits):
             continue
-        reasons = ["pattern", "verhoeff"]
-        score = BASE_SCORE
-        word = _context_word_near(text, m.start(), m.end())
-        if word:
-            score = CONTEXT_SCORE
-            reasons.append(f"context:{word}")
-        if score < min_score:
-            continue
-        found.append(
-            Entity(
-                type=ENTITY_TYPE,
-                start=m.start(),
-                end=m.end(),
-                value=m.group(0),
-                score=score,
-                reasons=tuple(reasons),
-            )
-        )
+        word = context_word_near(_CONTEXT_RE, text, m.start(), m.end())
+        score = CONTEXT_SCORE if word else BASE_SCORE
+        if score >= min_score:
+            found.append(entity_from_match(ENTITY_TYPE, m, score, ("pattern", "verhoeff"), word))
     return found

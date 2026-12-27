@@ -19,6 +19,9 @@ classifiers = [
 ]
 dependencies = []
 
+[project.scripts]
+dpdp-shield = "dpdp_shield.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-cov>=5", "python-stdnum>=1.20"]
 
