@@ -28,14 +28,14 @@ KNOWN_HANDLES = frozenset(
     """
     okaxis okhdfcbank okicici oksbi ybl ibl axl paytm ptyes ptaxis pthdfc ptsbi
     upi apl yapl rapl waaxis wahdfcbank waicici wasbi axisbank axisb hdfcbank icici
-    sbi kotak pnb cnrb barodampay federal fbl idfcbank indus yesbank rbl aubank
-    airtel postbank freecharge ikwik jupiteraxis naviaxis sliceaxis superyes tapicici
+    sbi kotak pnb cnrb barodampay federal fbl idfcbank indus yesbank rbl aubank 
+    airtel postbank freecharge ikwik jupiteraxis naviaxis sliceaxis superyes tapicici fam
     """.split()
 )
 
 CONTEXT_WORDS = (
     "upi", "vpa", "gpay", "g pay", "google pay", "googlepay", "phonepe", "phone pe", "paytm",
-    "bhim", "paise", "paisa", "payment", "scan karo", "यूपीआई", "पैसे",
+    "bhim", "paise", "paisa", "payment", "scan karo", "यूपीआई", "पैसे", "भुगतान", "पेमेंट", "फोनपे", "गूगल पे", "गूगलपे", "पेटीएम", "पेमेंट" , "scanner"
 )
 
 _UPI_RE = re.compile(
