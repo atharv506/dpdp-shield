@@ -9,3 +9,4 @@ Rules for working in this repo:
 - After any decision or finished step, update `PROJECT_CONTEXT.md` (Decision log and Progress sections) in the same commit.
 - Keep `dependencies = []` in the core package unless a decision in PROJECT_CONTEXT.md says otherwise; heavy libraries (Presidio, FastAPI, ML) go in optional extras.
 - Never claim the tool makes anyone "DPDP compliant".
+- Commits carry no `Co-Authored-By: Claude` (or any Claude) trailer, and author and committer are always `Atharv <97298176+atharv506@users.noreply.github.com>`. The owner wants only themselves listed as a contributor.

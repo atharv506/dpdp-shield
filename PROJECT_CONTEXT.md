@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-27 | Commits carry no Claude co-author trailer; author and committer are `Atharv <97298176+atharv506@users.noreply.github.com>`. The first two commits were rewritten and force-pushed to remove the trailer | Atharv wants only their own account shown as a contributor |
 | 2026-12-27 | GitHub repo (`atharv506/dpdp-shield`) starts **private**; made public only when Atharv says so | Making a repo public is a public post |
 | 2026-12-27 | Core package has **zero runtime dependencies** (`dependencies = []`); Presidio, FastAPI, ML go in optional extras later | Fast install, easy to test, library stays usable on its own |
 | 2026-12-27 | `python-stdnum` is a dev-only dependency; its cross-check test skips when it isn't installed | Proves our Verhoeff matches a tested library without forcing a dependency |
