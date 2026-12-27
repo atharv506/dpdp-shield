@@ -89,7 +89,10 @@ dpdp-shield/
 
 ## 5. How to run
 
+Repo: https://github.com/atharv506/dpdp-shield (private). Work on `main` for now; use branches and pull requests once others contribute.
+
 ```bash
+git clone https://github.com/atharv506/dpdp-shield
 cd dpdp-shield
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 python -m pip install -e ".[dev]"
@@ -111,19 +114,18 @@ restore("Done for <IN_AADHAAR_1>", r.mapping)
 ### Done (week 1, 2026-12-27)
 
 - [x] Package layout (`src/`), `pyproject.toml`, MIT license, `.gitignore`
-- [x] GitHub Actions workflow running pytest on Python 3.11, 3.12, 3.13 (written; first CI run happens on the first push)
+- [x] GitHub Actions workflow running pytest on Python 3.11, 3.12, 3.13: first run green on 2026-12-27, 48 passed, 100% coverage
 - [x] Verhoeff checksum written by hand + check-digit generator
 - [x] Aadhaar detector with pattern, checksum, palindrome rule, Hinglish/Devanagari context words and scores
 - [x] Masking modes `token`, `mask`, `last4` and `restore`
 - [x] Synthetic value generators for tests and the future benchmark
-- [x] 48 tests: 47 pass locally on Python 3.13; 1 (stdnum cross-check) skips until `python-stdnum` is installed via `.[dev]`
+- [x] 48 tests, all passing in CI (the stdnum cross-check runs there; it skips locally if `python-stdnum` isn't installed)
+- [x] Pushed to GitHub: private repo `atharv506/dpdp-shield`, branch `main` (2026-12-27)
 - [x] README with quick start, how it works, roadmap, limitations
 
 ### Not done yet from week 1
 
-- [ ] Push to GitHub (`atharv506/dpdp-shield`, private) and see CI go green
 - [ ] Read Presidio's "getting started" and "adding recognizers" docs (Atharv's reading task)
-- [ ] Run the stdnum cross-check once (`pip install -e ".[dev]"` then `pytest`)
 
 ## 7. Next steps (weeks 2 to 8)
 
