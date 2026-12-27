@@ -39,6 +39,8 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-27 | Atharv writes some of each step themselves (stub + tests + hint from Claude) | They asked to be involved in the coding |
+| 2026-12-27 | Benchmark code lives in `benchmark/`, outside the installed package; a hit needs the same type, start and end | It is a tool for measuring the library, not part of it |
 | 2026-12-27 | Week-2 types: `IN_PAN`, `IN_UPI`, `IN_PHONE`, `IN_GSTIN`, `IN_IFSC`, `IN_VOTER`, `IN_BANK_ACCOUNT` | From the plan |
 | 2026-12-27 | Shared scores in `detectors/_common.py`: 0.6 shape only, 0.8 strong evidence (+91, GSTIN check character, unknown UPI handle + context), 0.95 context word or unmistakable value | Scores must be comparable, because overlaps are settled by score |
 | 2026-12-27 | Context words are searched within 40 characters on both sides, never inside the value itself | `pan@ybl` must not be its own context |
@@ -152,6 +154,12 @@ restore("Done for <IN_AADHAAR_1>", r.mapping)
 - [x] 127 tests passing locally (Python 3.12, Windows)
 
 Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is missed as an email; Devanagari digits, card numbers, emails and spaced bank accounts are not detected.
+
+### Week 3 (in progress)
+
+- [x] Scoring functions `count_hits` and `metrics` in `benchmark/score.py`, written by Atharv, with `tests/test_score.py`
+- [x] Installed locally in `.venv` for the comparison: `presidio-analyzer`, `faker`, `en_core_web_lg` (not yet listed in `pyproject.toml`)
+- [ ] Message templates, hard negatives, hand-written messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1
 
