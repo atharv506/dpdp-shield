@@ -159,7 +159,8 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 
 - [x] Scoring functions `count_hits` and `metrics` in `benchmark/score.py`, written by Atharv, with `tests/test_score.py`
 - [x] Installed locally in `.venv` for the comparison: `presidio-analyzer`, `faker`, `en_core_web_lg` (not yet listed in `pyproject.toml`)
-- [ ] Message templates, hard negatives, hand-written messages, frozen test split, Presidio comparison
+- [x] 165 message templates in `benchmark/templates.txt` (40 have no slot, so they test false alarms)
+- [ ] Template filling, look-alike hard negatives, messy messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1
 

@@ -1,0 +1,192 @@
+# Hinglish - KYC and Verification
+bhai mera aadhar {AADHAAR} hai, kal tak KYC complete kar dena
+sir mera PAN {PAN} verify nahi ho raha, please update kar dijiye
+meri KYC pending hai, Aadhaar {AADHAAR} aur PAN {PAN} submit kar diye hain
+bhai account verification ke liye mera number {PHONE} use kar lena
+re-KYC karwani hai, mera registered mobile {PHONE} change ho gaya hai
+sir mera bank account {ACCOUNT} KYC ke wajah se block ho gaya hai
+e-KYC complete karne ke liye Aadhaar {AADHAAR} link karna hai
+mera PAN {PAN} aur Aadhaar {AADHAAR} dono verify kar do
+bhai document verification ke liye voter ID {VOTER} upload kar di hai
+sir KYC rejection ka reason bata dijiye, mera PAN {PAN} correct hai
+
+# Hinglish - Fees and Payments
+bhai college fees {UPI} pe bhej di hai, check kar lena
+sir admission fees pay karne ke liye account {ACCOUNT} use karna
+meri semester fees pending hai, UPI {UPI} pe payment kar dena
+bhai late fees kal tak jama karni hai
+registration fees ka refund {UPI} pe bhej dena
+sir payment successful ho gayi hai, transaction verify kar dijiye
+exam fees submit karne ke liye bank account {ACCOUNT} update karna hai
+bhai hostel fees transfer kar di, confirmation {PHONE} pe bhej dena
+mera payment fail ho gaya, refund account {ACCOUNT} mein bhej do
+application fees ke liye UPI ID {UPI} use kar lena
+
+# Hinglish - Banking and Transactions
+mera account number {ACCOUNT} hai aur IFSC {IFSC} hai
+bhai paise {UPI} pe bhej do, call karo {PHONE}
+sir beneficiary account {ACCOUNT} update kar dijiye
+bank transfer ke liye IFSC {IFSC} confirm kar dena
+mera registered mobile {PHONE} banking app mein update karna hai
+salary isi account {ACCOUNT} mein credit kar dena
+bhai NEFT transfer ke liye details {ACCOUNT} aur {IFSC} hain
+UPI transaction pending hai, meri ID {UPI} check karo
+account holder verification ke liye PAN {PAN} submit karna hai
+sir mera bank account {ACCOUNT} galat link ho gaya hai
+
+# Hinglish - Government and Registration
+bhai voter ID {VOTER} se registration complete karwa do
+mera GSTIN {GSTIN} invoice mein add kar dena
+sir PAN card number {PAN} update kar dijiye
+Aadhaar linking ke liye number {AADHAAR} submit karna hai
+GST registration ke liye mera number {PHONE} use karna
+voter ID correction ke liye application {VOTER} submit kar di hai
+bhai mera GST number {GSTIN} verify kar dena
+government scheme ke liye Aadhaar {AADHAAR} required hai
+sir mera PAN {PAN} bank account se link nahi ho raha
+business registration ke liye GSTIN {GSTIN} aur PAN {PAN} chahiye
+
+# Pure Hindi - KYC and Verification
+मेरा आधार नंबर {AADHAAR} है, कृपया सत्यापन पूरा कर दीजिए।
+मेरा पैन कार्ड नंबर {PAN} बैंक खाते से जोड़ दें।
+मेरा केवाईसी सत्यापन अभी लंबित है।
+कृपया मेरे पंजीकृत मोबाइल नंबर {PHONE} को अपडेट करें।
+आधार संख्या {AADHAAR} के माध्यम से ई-केवाईसी पूरी करें।
+मेरे पहचान पत्र {VOTER} का सत्यापन कर दीजिए।
+बैंक खाते {ACCOUNT} का पुनः सत्यापन करवाना है।
+मेरा पैन नंबर {PAN} गलत दर्ज हो गया है।
+कृपया मेरे आधार और पैन का मिलान करें।
+मेरा खाता अधूरे केवाईसी के कारण बंद हो गया है।
+
+# Pure Hindi - Fees and Payments
+कृपया प्रवेश शुल्क यूपीआई आईडी {UPI} पर जमा करें।
+मेरी परीक्षा फीस अभी तक जमा नहीं हुई है।
+बैंक खाते {ACCOUNT} में शुल्क की राशि भेज दीजिए।
+कृपया भुगतान की पुष्टि मेरे नंबर {PHONE} पर भेजें।
+मेरी पंजीकरण फीस वापस कर दीजिए।
+देर से भुगतान करने पर अतिरिक्त शुल्क लगेगा।
+छात्रावास की फीस यूपीआई {UPI} से जमा कर दी गई है।
+कृपया मेरा भुगतान वापस बैंक खाते {ACCOUNT} में भेजें।
+फीस जमा करने की अंतिम तिथि कल है।
+भुगतान के लिए आईएफएससी कोड {IFSC} का उपयोग करें।
+
+# Pure Hindi - Banking and Government
+मेरा बैंक खाता नंबर {ACCOUNT} है।
+मेरे खाते का आईएफएससी कोड {IFSC} है।
+कृपया मेरा जीएसटी पहचान नंबर {GSTIN} बिल में जोड़ें।
+मेरा मतदाता पहचान पत्र नंबर {VOTER} है।
+कृपया मेरे संपर्क नंबर {PHONE} पर कॉल करें।
+मेरा पैन कार्ड अभी तक नहीं बना है।
+मतदाता पहचान पत्र में सुधार करवाना है।
+मुझे नया बैंक खाता खुलवाना है।
+आधार कार्ड से सरकारी योजना के लिए पंजीकरण करें।
+मेरा जीएसटी पंजीकरण अभी लंबित है।
+
+# Pure English - KYC and Verification
+My Aadhaar number is {AADHAAR}. Please complete my KYC.
+My PAN number {PAN} needs to be updated.
+Your KYC verification is pending.
+Please verify my bank account {ACCOUNT}.
+I need to complete re-KYC using my registered phone number {PHONE}.
+Please link Aadhaar {AADHAAR} with PAN {PAN}.
+My account has been restricted due to incomplete KYC.
+Please submit voter ID {VOTER} for identity verification.
+My GSTIN {GSTIN} needs to be verified.
+The registered mobile number is {PHONE}.
+
+# Pure English - Fees and Payments
+Please transfer the admission fees to UPI ID {UPI}.
+My semester fee payment is still pending.
+Kindly process the refund to bank account {ACCOUNT}.
+Please send the payment confirmation to {PHONE}.
+The registration fee must be paid before the deadline.
+My transaction to {UPI} has failed.
+Please verify the fee payment associated with account {ACCOUNT}.
+The late payment penalty is still outstanding.
+Use IFSC code {IFSC} for the bank transfer.
+Please refund the examination fees to {UPI}.
+
+# Pure English - Banking and Government
+My bank account number is {ACCOUNT}.
+The IFSC code associated with my account is {IFSC}.
+Please update GSTIN {GSTIN} on the invoice.
+My voter identification number is {VOTER}.
+Please contact me at {PHONE}.
+I need to update my PAN details {PAN}.
+Please link my bank account with Aadhaar {AADHAAR}.
+The beneficiary account number is {ACCOUNT}.
+My business GST registration number is {GSTIN}.
+Please update my voter ID information using {VOTER}.
+
+# Informal Conversations and Chat Messages
+bro KYC reject ho gayi, PAN {PAN} dobara submit karna padega
+bhai fees bhar di hai {UPI} pe, ek baar confirm kar
+sir OTP verification ke liye number {PHONE} update kar do
+hey please check my Aadhaar {AADHAAR}, verification stuck hai
+yaar account {ACCOUNT} mein payment receive nahi hui
+bhai refund abhi tak nahi aaya, UPI {UPI} check karna
+mera GSTIN {GSTIN} galat show ho raha hai website pe
+sir IFSC {IFSC} confirm kar dena transfer se pehle
+bro mera voter ID {VOTER} application pending hai
+KYC ke liye PAN {PAN} aur Aadhaar {AADHAAR} dono chahiye kya?
+payment ka screenshot bhej diya hai, account {ACCOUNT} check kar lo
+hello sir mera registered number {PHONE} change karna hai
+fees ki last date aaj hai, payment {UPI} pe kar dena
+bhai account verification ke liye {IFSC} aur {ACCOUNT} bhej raha hu
+please check mera GST registration {GSTIN}, abhi tak approve nahi hua
+
+# Urgency and Deadline Related
+URGENT: Complete KYC using Aadhaar {AADHAAR} before the deadline.
+bhai aaj last date hai, fees {UPI} pe abhi transfer kar do
+Your PAN {PAN} verification is required to avoid account restrictions.
+कृपया कल तक अपना आधार {AADHAAR} सत्यापित करवा लें।
+sir payment deadline aaj hai, account {ACCOUNT} mein transfer kar dena
+Your bank account {ACCOUNT} requires immediate verification.
+अंतिम तिथि से पहले पंजीकरण शुल्क जमा करें।
+bhai mera KYC pending hai aur account {ACCOUNT} block ho gaya
+Please update your registered phone number {PHONE} immediately.
+कल तक जीएसटी नंबर {GSTIN} अपडेट करना अनिवार्य है।
+Your payment is overdue. Please use UPI {UPI}.
+सर मेरा पैन {PAN} आज ही अपडेट कर दीजिए।
+URGENT: Please verify IFSC {IFSC} before processing the transaction.
+भुगतान की अंतिम तिथि आज है, कृपया राशि जमा करें।
+Your voter ID {VOTER} needs verification before registration closes.
+
+# Multiple PII Entities in One Message
+My Aadhaar is {AADHAAR}, PAN is {PAN}, and phone number is {PHONE}.
+mera account {ACCOUNT} hai aur IFSC {IFSC}, payment {UPI} pe bhej do
+मेरा आधार {AADHAAR}, पैन {PAN} और मोबाइल नंबर {PHONE} अपडेट करें।
+Please verify GSTIN {GSTIN} and bank account {ACCOUNT}.
+bhai PAN {PAN} aur Aadhaar {AADHAAR} link karwa do, KYC pending hai
+मेरा बैंक खाता {ACCOUNT} और आईएफएससी {IFSC} भुगतान के लिए उपयोग करें।
+My voter ID is {VOTER}, and my Aadhaar number is {AADHAAR}.
+fees {UPI} pe bhej dena aur confirmation {PHONE} pe kar dena
+Please update PAN {PAN}, GSTIN {GSTIN}, and contact number {PHONE}.
+मेरा पैन {PAN} और बैंक खाता {ACCOUNT} सत्यापित कर दीजिए।
+Aadhaar {AADHAAR} se KYC complete karni hai aur refund {UPI} pe chahiye
+मेरा मतदाता पहचान पत्र {VOTER} और मोबाइल नंबर {PHONE} दर्ज करें।
+The account {ACCOUNT} is linked with IFSC {IFSC} and UPI {UPI}.
+sir GSTIN {GSTIN}, PAN {PAN} aur Aadhaar {AADHAAR} update kar do
+मेरा आधार {AADHAAR} और मतदाता पहचान पत्र {VOTER} पंजीकरण के लिए आवश्यक हैं।
+
+# Negative Examples - No Actual PII
+bhai mera Aadhaar card ghar pe reh gaya
+Please complete your KYC verification tomorrow.
+मुझे अपना पैन कार्ड बनवाना है।
+Your payment is pending.
+college fees kal tak jama kar dena
+I forgot my bank account number.
+मेरा मोबाइल नंबर बदल गया है।
+Please update my GST registration.
+bhai payment fail ho gayi, refund kab aayega?
+I need to apply for a voter ID.
+मेरा बैंक खाता अभी सक्रिय नहीं हुआ है।
+Your KYC documents have been rejected.
+सर मुझे फीस जमा करने की अंतिम तिथि बताइए।
+Please call me after completing the verification.
+मेरा आधार कार्ड अभी तक नहीं आया है।
+The bank transfer has been completed successfully.
+bhai mera UPI kaam nahi kar raha
+मुझे नया मतदाता पहचान पत्र बनवाना है।
+My PAN card application is still pending.
+सर मेरा जीएसटी पंजीकरण अभी पूरा नहीं हुआ है।
