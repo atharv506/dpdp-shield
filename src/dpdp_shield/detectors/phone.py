@@ -24,8 +24,7 @@ from dpdp_shield.entities import Entity
 ENTITY_TYPE = "IN_PHONE"
 CONTEXT_WORDS = (
     "mobile", "mob", "phone", "ph", "tel", "call", "contact", "whatsapp", "whatsap", "wa",
-    "sms", "mera number", "mera no", "helpline", "मोबाइल", "फोन", "फ़ोन", "कॉल", "व्हाट्सएप",
-)
+    "sms", "mera number", "mera no", "helpline", "मोबाइल", "फोन", "फ़ोन", "कॉल", "व्हाट्सएप", "संपर्क", "संपर्क करें", "संपर्क नंबर")
 
 _PHONE_RE = re.compile(
     r"(?<![0-9+])(?<![0-9]\.)"
@@ -38,6 +37,12 @@ _PHONE_RE = re.compile(
 )
 _CONTEXT_RE = context_regex(CONTEXT_WORDS)
 
+# Matches when the text just before a number says it is an order ID:
+# "order ", "order id ", "order#", "order number is ", "ऑर्डर नंबर "
+_ORDER_BEFORE_RE = re.compile(
+    r"(?:(?<![a-z])order|ऑर्डर)\s*(?:id|no|number|reference|नंबर)?\.?\s*(?:is)?\s*[:#\-]?\s*$", re.IGNORECASE
+)
+
 
 def detect_phone(text: str, min_score: float = BASE_SCORE) -> list[Entity]:
     found = []
@@ -48,6 +53,9 @@ def detect_phone(text: str, min_score: float = BASE_SCORE) -> list[Entity]:
         country_code = (m.group(1) or "").startswith(("+91", "0091"))
         glued_to_letter = m.start() > 0 and text[m.start() - 1].isalpha()
         if glued_to_letter and not word:
+            continue
+        before = text[max(0, m.start() - 30) : m.start()]
+        if _ORDER_BEFORE_RE.search(before) and not word and not country_code:
             continue
         score = CONTEXT_SCORE if word else STRONG_SCORE if country_code else BASE_SCORE
         if score >= min_score:

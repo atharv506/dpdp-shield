@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-28 | Phone: a number right after "order", "order id", "order#" or "ऑर्डर" is skipped, unless a phone word is nearby or it has +91; "संपर्क" (contact) added as a phone word | Every phone false alarm in the messy dev messages was an order ID; real phones must not be lost |
 | 2026-12-28 | Tidy (`templates.txt`) and messy (`messy.txt`) messages are scored in separate tables | Easy messages would hide the misses in the hard ones |
 | 2026-12-28 | Test split: about 20% of templates, chosen by a SHA-256 hash of the template text; never tune on it | Fixed before any score was seen; adding templates later never moves an old one between splits |
 | 2026-12-27 | Atharv writes some of each step themselves (stub + tests + hint from Claude) | They asked to be involved in the coding |
@@ -169,7 +170,8 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [ ] Bank accounts missed when the only clue is an IFSC code nearby, or the word is over 40 characters away
 - [x] 151 messy messages in `benchmark/messy.txt` (116 dev, 35 test), provided by Atharv; the test split now covers every ID type
 - [x] First messy dev run, before any fix: phone precision 0.882; recall bank account 0.833, GSTIN 0.889, PAN 0.900, IFSC 0.941; everything else 1.000
-- [ ] Causes to fix: order IDs that look like phone numbers (all the phone false alarms); IDs glued to a word or to each other (`pan noABCPE1234F`); `bank-` not counted as a clue for account numbers
+- [x] Order IDs no longer flagged as phones, by Atharv: messy dev false alarms 28 -> 1, no new misses
+- [ ] Causes to fix: IDs glued to a word or to each other (`pan noABCPE1234F`); `bank-` not counted as a clue for account numbers
 - [ ] Look-alike hard negatives, messy messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1
