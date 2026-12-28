@@ -1,0 +1,55 @@
+"""Turn a template into a message, remembering where each fake value went."""
+
+from __future__ import annotations
+
+import random
+import re
+from tempfile import template
+
+from dpdp_shield import synthetic
+
+# slot name -> (entity type, function that makes a fake value)
+SLOTS = {
+    "AADHAAR": ("IN_AADHAAR", synthetic.fake_aadhaar),
+    "PAN": ("IN_PAN", synthetic.fake_pan),
+    "PHONE": ("IN_PHONE", synthetic.fake_phone),
+    "UPI": ("IN_UPI", synthetic.fake_upi),
+    "GSTIN": ("IN_GSTIN", synthetic.fake_gstin),
+    "IFSC": ("IN_IFSC", synthetic.fake_ifsc),
+    "VOTER": ("IN_VOTER", synthetic.fake_voter),
+    "ACCOUNT": ("IN_BANK_ACCOUNT", synthetic.fake_bank_account),
+}
+
+_SLOT_RE = re.compile(r"\{([A-Z]+)\}")
+
+
+def fill(template: str, rng: random.Random) -> tuple[str, list[tuple[str, int, int]]]:
+    """Replace every slot with a fake value.
+
+    Returns (text, spans), where each span is (type, start, end) in the NEW text.
+
+    Example: "pan {PAN} hai" -> ("pan ABCPE1234F hai", [("IN_PAN", 4, 14)])
+    """
+    pieces = []      # parts of the new message
+    spans = []       # (type, start, end) for each fake value
+    copied = 0       # how far into the template you have copied
+    length = 0       # how long the new message is so far
+
+    for m in _SLOT_RE.finditer(template):
+        entity_type, make = SLOTS[m.group(1)]
+
+        before = template[copied:m.start()]     # text between the last slot and this one
+        value = make(rng)                 # a fake value
+
+        start = length + len(before)  # where this slot starts in the new message
+        end = start + len(value)      # where this slot ends in the new message
+
+        pieces.append(before)
+        pieces.append(value)
+        spans.append((entity_type, start, end))
+
+        length = end                      # where the new message now ends
+        copied = m.end()                  # where this slot ends in the template
+
+    pieces.append(template[ copied: ])         # whatever is left after the last slot
+    return "".join(pieces), spans
