@@ -1,0 +1,6 @@
+# Messy and tricky messages, one per line.
+# ID slots: {AADHAAR} {PAN} {PHONE} {UPI} {GSTIN} {IFSC} {VOTER} {ACCOUNT}
+# Look-alikes that must NOT be flagged: {ORDER} {OTP} {AMOUNT} {DATE} {PINCODE} {EMAIL}
+ye lo {PAN}
+adhr no {AADHAAR} h bhej diya
+order id {ORDER} abhi tak nahi aaya

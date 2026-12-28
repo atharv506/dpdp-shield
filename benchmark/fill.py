@@ -8,6 +8,28 @@ from tempfile import template
 
 from dpdp_shield import synthetic
 
+
+def _digits(rng: random.Random, n: int) -> str:
+    return str(rng.randint(1, 9)) + "".join(rng.choices("0123456789", k=n - 1))
+
+
+def _order(rng: random.Random) -> str:
+    """10 or 12 digits. Some look exactly like a phone number, as real order IDs do."""
+    return rng.choice((_digits(rng, 10), synthetic.broken_aadhaar(rng, sep="")))
+
+
+def _amount(rng: random.Random) -> str:
+    return rng.choice(("₹", "Rs ", "Rs. ")) + f"{rng.randint(100, 9_999_999):,}"
+
+
+def _date(rng: random.Random) -> str:
+    return f"{rng.randint(1, 28):02d}/{rng.randint(1, 12):02d}/{rng.randint(2020, 2027)}"
+
+
+def _email(rng: random.Random) -> str:
+    return f"{rng.choice(('rahul', 'priya', 'support'))}{rng.randint(1, 999)}@example.com"
+
+
 # slot name -> (entity type, function that makes a fake value)
 SLOTS = {
     "AADHAAR": ("IN_AADHAAR", synthetic.fake_aadhaar),
@@ -18,6 +40,13 @@ SLOTS = {
     "IFSC": ("IN_IFSC", synthetic.fake_ifsc),
     "VOTER": ("IN_VOTER", synthetic.fake_voter),
     "ACCOUNT": ("IN_BANK_ACCOUNT", synthetic.fake_bank_account),
+    # Look-alikes: type None means "not personal ID data we detect", so finding one is a false alarm.
+    "ORDER": (None, _order),
+    "OTP": (None, lambda rng: _digits(rng, 6)),
+    "AMOUNT": (None, _amount),
+    "DATE": (None, _date),
+    "PINCODE": (None, lambda rng: _digits(rng, 6)),
+    "EMAIL": (None, _email),
 }
 
 _SLOT_RE = re.compile(r"\{([A-Z]+)\}")
@@ -46,7 +75,8 @@ def fill(template: str, rng: random.Random) -> tuple[str, list[tuple[str, int, i
 
         pieces.append(before)
         pieces.append(value)
-        spans.append((entity_type, start, end))
+        if entity_type:  # a look-alike does not go in the answer key
+            spans.append((entity_type, start, end))
 
         length = end                      # where the new message now ends
         copied = m.end()                  # where this slot ends in the template

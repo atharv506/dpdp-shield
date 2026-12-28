@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-28 | Tidy (`templates.txt`) and messy (`messy.txt`) messages are scored in separate tables | Easy messages would hide the misses in the hard ones |
 | 2026-12-28 | Test split: about 20% of templates, chosen by a SHA-256 hash of the template text; never tune on it | Fixed before any score was seen; adding templates later never moves an old one between splits |
 | 2026-12-27 | Atharv writes some of each step themselves (stub + tests + hint from Claude) | They asked to be involved in the coding |
 | 2026-12-27 | Benchmark code lives in `benchmark/`, outside the installed package; a hit needs the same type, start and end | It is a tool for measuring the library, not part of it |
@@ -163,6 +164,10 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] UPI: added the `fam` handle and more context words (mostly Hindi), by Atharv; no test for them yet
 - [x] 165 message templates in `benchmark/templates.txt` (40 have no slot, so they test false alarms)
 - [x] `fill` in `benchmark/fill.py` turns a template into a message plus the exact position of each fake value, written by Atharv
+- [x] `evaluate` in `benchmark/run.py`, written by Atharv; run with `python -m benchmark.run`. Look-alike slots in `fill.py`: ORDER, OTP, AMOUNT, DATE, PINCODE, EMAIL
+- [x] First dev-split run on the tidy templates: every type 1.000 except bank account recall 0.909. The templates are too easy, so do not quote these numbers
+- [ ] Bank accounts missed when the only clue is an IFSC code nearby, or the word is over 40 characters away
+- [ ] Test split has no IFSC message yet
 - [ ] Look-alike hard negatives, messy messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1

@@ -21,3 +21,9 @@ def test_later_spans_use_positions_in_the_new_text():
 
 def test_same_seed_same_message():
     assert fill("upi {UPI}", random.Random(5)) == fill("upi {UPI}", random.Random(5))
+
+
+def test_look_alike_is_not_in_the_answer_key():
+    text, spans = fill("order {ORDER} pan {PAN}", random.Random(1))
+    assert [s[0] for s in spans] == ["IN_PAN"]
+    assert "{" not in text
