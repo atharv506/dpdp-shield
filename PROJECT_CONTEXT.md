@@ -167,7 +167,9 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] `evaluate` in `benchmark/run.py`, written by Atharv; run with `python -m benchmark.run`. Look-alike slots in `fill.py`: ORDER, OTP, AMOUNT, DATE, PINCODE, EMAIL
 - [x] First dev-split run on the tidy templates: every type 1.000 except bank account recall 0.909. The templates are too easy, so do not quote these numbers
 - [ ] Bank accounts missed when the only clue is an IFSC code nearby, or the word is over 40 characters away
-- [ ] Test split has no IFSC message yet
+- [x] 151 messy messages in `benchmark/messy.txt` (116 dev, 35 test), provided by Atharv; the test split now covers every ID type
+- [x] First messy dev run, before any fix: phone precision 0.882; recall bank account 0.833, GSTIN 0.889, PAN 0.900, IFSC 0.941; everything else 1.000
+- [ ] Causes to fix: order IDs that look like phone numbers (all the phone false alarms); IDs glued to a word or to each other (`pan noABCPE1234F`); `bank-` not counted as a clue for account numbers
 - [ ] Look-alike hard negatives, messy messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1

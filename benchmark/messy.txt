@@ -4,3 +4,151 @@
 ye lo {PAN}
 adhr no {AADHAAR} h bhej diya
 order id {ORDER} abhi tak nahi aaya
+adhr no {AADHAAR} h, kal tak kyc krwa dena
+fone kr {PHONE}, urgent kaam h
+ye lo {PAN}, update krdo pls
+{ACCOUNT} isme daal de bhai
+pan:{PAN},ph:{PHONE}
+aadhar-{AADHAAR} pan-{PAN} dono link krdo
+mera ifsc {IFSC} h, transfer kr dena
+IFSC:{IFSC}, acc:{ACCOUNT}
+bhai paise {UPI} pe bhej de aur call {PHONE} pe krna
+{IFSC} ye branch ka code h, check kr lena
+sir mera pan no {PAN} galat aa rha h
+adhaar {AADHAAR} verify ni ho rha
+account no {ACCOUNT} me fees jama krwa do
+ifsc code {IFSC} aur acc no {ACCOUNT} bhej diya
+plz call me {PHONE} after 5
+GSTIN:{GSTIN} invoice me add krna
+{VOTER} mera voter id h, registration krdo
+mera naya no {PHONE} save krlo
+kyc pending h, aadhaar {AADHAAR} submit kr diya
+bhai {UPI} pe refund bhej dena
+ifsc {IFSC} confirm krna before payment
+PAN-{PAN}/AADHAR-{AADHAAR}/MOB-{PHONE}
+sir account {ACCOUNT} aur ifsc {IFSC} update kr dijiye
+mera bank ka code {IFSC} ye hai
+{AADHAAR} ye mera id number h, verify kro
+pan card no.{PAN} hai, pls correct it
+phone:{PHONE}|upi:{UPI}|pan:{PAN}
+ifsc-{IFSC} account-{ACCOUNT} payment bhej do
+bhai mera gst {GSTIN} active nahi ho raha
+{IFSC} se payment process kar dena
+aadhar no{AADHAAR}pan no{PAN} dono update kro
+sir fees ka refund {UPI} par bhej dena
+{PHONE} pe otp bhejna aur call bhi krna
+mera IFSC {IFSC} galat enter ho gaya h
+account:{ACCOUNT},ifsc:{IFSC},upi:{UPI}
+ye pan h mera {PAN} aur mobile {PHONE}
+kal tak kyc complete krni h, aadhaar {AADHAAR} ready h
+bhai voter id {VOTER} upload kar di
+IFSC code is {IFSC}, account is {ACCOUNT}
+{GSTIN} ko bill me daal do sir
+order {ORDER} ka refund {AMOUNT} kab aayega?
+OTP {OTP} expire ho gaya kya?
+payment {AMOUNT} ki thi on {DATE}
+mera pincode {PINCODE} hai, delivery kab hogi?
+email {EMAIL} pe confirmation bhej dena
+order id {ORDER} track kar do
+{AMOUNT} fees pending hai, last date {DATE} hai
+OTP:{OTP}, order:{ORDER}, amount:{AMOUNT}
+delivery {PINCODE} pe kar dena
+mera email {EMAIL} abhi bhi active hai
+{DATE} ko payment ki thi, status batao
+order#{ORDER} refund status check kro
+{AMOUNT} ka transaction successful hua kya?
+OTP {OTP} kisi ko mat batana
+PINCODE {PINCODE} pe parcel bhejna
+email:{EMAIL},date:{DATE},amount:{AMOUNT}
+bhai order {ORDER} cancel krna hai
+{IFSC} ye code hai, bas verify kar dena
+my account details {ACCOUNT} and IFSC {IFSC} are correct
+mera ph no{PHONE} aur pan no{PAN} note kro
+aadhaar:{AADHAAR};ifsc:{IFSC};gst:{GSTIN}
+{IFSC} / {ACCOUNT} / {PHONE} payment ke liye
+sir ye mera PAN {PAN} hai, KYC ke liye use kro
+{ORDER} ka status pending hai, refund {AMOUNT} kab milega?
+mera aadhar {AADHAAR} aur registered mob {PHONE} update kar do
+PAN no {PAN} bhej raha hu, jaldi verify karna
+account {ACCOUNT} me scholarship ke paise bhej dena
+IFSC {IFSC} sahi hai na? ek baar check kar lo
+UPI id {UPI} pe 2500 bhej dena
+GST no. {GSTIN} aur PAN {PAN} invoice par daal do
+sir KYC reject ho gayi, dobara Aadhaar {AADHAAR} upload karu?
+mera voter card {VOTER} abhi tak approve nahi hua
+{PHONE} mera naya contact number hai, purana hata do
+bank transfer ke liye a/c {ACCOUNT}, IFSC {IFSC}
+plz mera aadhaar num {AADHAAR} profile me chadha do
+pan card:{PAN}, gstin:{GSTIN}, phone:{PHONE}
+Mera IFSC code {IFSC} hai; payment isi branch me bhejna
+{UPI} par fees bhej di, receipt {PHONE} pe bhej dena
+सर मेरा आधार नंबर {AADHAAR} है, कृपया केवाईसी पूरी कर दीजिए।
+मेरा पैन {PAN} और मोबाइल {PHONE} खाते में अपडेट कर दें।
+बैंक खाते {ACCOUNT} का आईएफएससी कोड {IFSC} है।
+कृपया फीस की राशि यूपीआई {UPI} पर भेजें।
+मेरा मतदाता पहचान पत्र {VOTER} आवेदन में दर्ज करें।
+जीएसटी नंबर {GSTIN} बिल पर लिखना न भूलें।
+मेरे खाते {ACCOUNT} में छात्रावास की फीस जमा कर दीजिए।
+आधार {AADHAAR} और पैन {PAN} का सत्यापन लंबित है।
+कृपया मेरे मोबाइल नंबर {PHONE} पर संपर्क करें।
+बैंक हस्तांतरण के लिए आईएफएससी {IFSC} का उपयोग करें।
+मेरा यूपीआई पता {UPI} है, इसी पर धनराशि भेज दीजिए।
+मतदाता पहचान पत्र संख्या {VOTER} से पंजीकरण पूरा करें।
+कृपया जीएसटीआईएन {GSTIN} को व्यापारी खाते में जोड़ें।
+मेरा खाता नंबर {ACCOUNT} और शाखा कोड {IFSC} यह है।
+पैन कार्ड नंबर {PAN} में सुधार कर दीजिए।
+मेरी फीस का रिफंड {UPI} पर भेज दीजिए।
+मेरा आधार {AADHAAR} अभी सत्यापित नहीं हुआ है।
+संपर्क के लिए मेरा नया नंबर {PHONE} दर्ज करें।
+कृपया बैंक खाते {ACCOUNT} का पुनः सत्यापन करें।
+आईएफएससी {IFSC} गलत दर्ज हो गया है, इसे ठीक करें।
+My Aadhaar number is {AADHAAR}; please finish the KYC check.
+Kindly update PAN {PAN} in my profile.
+Please call me on {PHONE} regarding account verification.
+Transfer the refund to UPI ID {UPI}.
+My bank account is {ACCOUNT} and the branch IFSC is {IFSC}.
+Please add GSTIN {GSTIN} to the invoice.
+Use voter ID {VOTER} for the registration process.
+The beneficiary details are account {ACCOUNT}, IFSC {IFSC}.
+My registered mobile is {PHONE}; please change it in the bank records.
+Aadhaar {AADHAAR} and PAN {PAN} are both pending verification.
+Please process my college fee payment through {UPI}.
+My GST registration number is {GSTIN}; update the business profile.
+Kindly verify IFSC {IFSC} before releasing the transfer.
+Please deposit the amount into account {ACCOUNT}.
+My voter identification number is {VOTER}; the application is stuck.
+PAN:{PAN} Aadhaar:{AADHAAR} Phone:{PHONE} UPI:{UPI}
+IFSC={IFSC};ACCOUNT={ACCOUNT};PAYMENT={UPI}
+{AADHAAR},{PAN},{PHONE} - teeno details update kar do
+account:{ACCOUNT}ifsc:{IFSC}upi:{UPI}
+plz verify-{PAN}; call-{PHONE}; bank-{ACCOUNT}
+KYC ke liye {AADHAAR}/{PAN} chahiye, jaldi bhej raha hu
+{IFSC}{ACCOUNT} dono ek hi bank ke details hain
+My PAN is {PAN}, my Aadhaar is {AADHAAR}, and my contact is {PHONE}.
+GSTIN{GSTIN}PAN{PAN} dono invoice me add kro
+UPI:{UPI} PHONE:{PHONE} AMOUNT:{AMOUNT}
+VOTER={VOTER};AADHAAR={AADHAAR};DATE={DATE}
+ifsc code- {IFSC} / account no- {ACCOUNT} / holder details update kro
+order {ORDER} ka refund {AMOUNT} kab aayega?
+OTP {OTP} expire ho gaya kya?
+Your order number is {ORDER}; please share the delivery update.
+The invoice amount is {AMOUNT}, payable by {DATE}.
+मेरा ऑर्डर {ORDER} कब पहुँचेगा?
+ओटीपी {OTP} कितनी देर तक मान्य रहेगा?
+कुल भुगतान राशि {AMOUNT} है, अंतिम तिथि {DATE} है।
+मेरा पिनकोड {PINCODE} है, पार्सल कब आएगा?
+Send the receipt to {EMAIL} after the payment is complete.
+Please deliver order {ORDER} to PINCODE {PINCODE}.
+My email address is {EMAIL}; send the invoice there.
+order:{ORDER},otp:{OTP},amount:{AMOUNT},date:{DATE}
+{PINCODE} is the delivery area for my order {ORDER}.
+email-{EMAIL} par invoice forward kar dena
+bhai order {ORDER} ka status bata, amount {AMOUNT} deduct ho gaya
+OTP:{OTP} bas login ke liye aaya hai
+{DATE} ko {AMOUNT} ka payment scheduled hai
+पार्सल का पिनकोड {PINCODE} है और ऑर्डर नंबर {ORDER} है।
+{EMAIL} par confirmation bhejna, phone mat karna
+order id {ORDER} hai, refund amount {AMOUNT} pending hai
+Your OTP is {OTP}; the order reference is {ORDER}.
+The payment amount {AMOUNT} is due on {DATE}.
+My contact email is {EMAIL}; please update the shipping notice.
