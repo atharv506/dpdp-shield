@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | API: token maps stay in memory for 10 minutes, at most 1,000, under a random ID; responses never contain real values except `/v1/restore`; 20,000 characters per request; one worker | Nothing personal is stored on disk or logged. Several workers would not share the maps |
 | 2026-12-29 | `Entity.value` and `RedactResult.mapping` are left out of printed output (`repr=False`) | While writing the example, the whole result was passed to the AI, which showed it the real values |
 | 2026-12-29 | Our own masking and `restore` are kept instead of Presidio's anonymizer | They already do the reversible round trip with no dependency |
 | 2026-12-29 | One Presidio recognizer runs all 8 detectors, in the optional extra `presidio`; types keep our names (`IN_PHONE`, not `PHONE_NUMBER`) | `find_entities` settles overlaps between our detectors before Presidio sees them; the core stays free of dependencies |
@@ -107,6 +108,8 @@ dpdp-shield/
 │   ├── cli.py                `dpdp-shield redact` (argument or stdin, --mode, --json); __main__.py allows python -m dpdp_shield
 │   ├── masking.py            find_entities() runs detectors and drops overlaps; redact(text, mode); restore(text, mapping)
 │   ├── presidio.py           ShieldRecognizer: use our detectors inside Microsoft Presidio (extra `presidio`)
+│   ├── api.py                FastAPI app (extra `api`); run with `python -m uvicorn dpdp_shield.api:app --reload`
+│   ├── sessions.py           SessionStore: token maps in memory with a time limit
 │   └── detectors/
 │       ├── __init__.py       ALL_DETECTORS tuple; add each new detector here
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
@@ -119,6 +122,7 @@ dpdp-shield/
     ├── test_phone_order.py   order IDs are skipped, real phones near "order" are kept
     ├── test_score.py, test_fill.py, test_run.py, test_speed.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
     ├── test_presidio.py      our detectors inside Presidio's engine; skipped if Presidio is not installed (so also in CI)
+    ├── test_api.py, test_sessions.py   web API and its token-map store
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
     └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
 ```
@@ -219,6 +223,12 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Round trip (mask, pretend AI, restore) in `examples/safe_chat.py`, tested in `tests/test_safe_chat.py`
 - [x] Real values are hidden when a `RedactResult` or `Entity` is printed
 - [x] README section on using it with Presidio
+
+### Week 5 (in progress)
+
+- [x] API in `src/dpdp_shield/api.py`: `POST /v1/redact` (written by Atharv), `POST /v1/restore`, `GET /v1/entities`; tried live on 2026-12-29
+- [ ] Dockerfile written; build and run it once
+- [ ] Deploy on Render (Atharv's account) and add the link to the README
 
 ### Reading from week 1
 
