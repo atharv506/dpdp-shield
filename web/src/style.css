@@ -192,6 +192,14 @@ footer a { text-underline-offset: 4px; }
 .screens figure { margin: 0; }
 .screens figcaption { font-weight: 650; margin-bottom: 8px; }
 .screens img { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; cursor: zoom-in; }
+.zoom:focus-visible { outline: 3px solid #f0913a; outline-offset: 3px; }
+.screens .tip { grid-column: 1 / -1; margin: 0; font-size: .9rem; }
+.screens dialog { max-width: 96vw; max-height: 94vh; padding: 0; border: 0; border-radius: 12px; background: #000; cursor: zoom-out; }
+.screens dialog::backdrop { background: rgb(4 24 23 / .8); }
+.screens dialog div { max-width: 96vw; max-height: calc(94vh - 48px); overflow: auto; }
+.screens dialog img { width: 680px; max-width: none; border-radius: 0; }
+.screens .close { display: block; width: 100%; height: 48px; border: 0; background: #0b3634; color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
 article .screens { margin-top: 18px; }
 .button.light { background: #ffb866; color: var(--private-ink); }
 .button.light:hover { background: #ffc98a; }

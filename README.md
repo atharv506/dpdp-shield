@@ -12,13 +12,118 @@ Indian teams paste customer chats, KYC notes and support tickets into AI tools, 
 
 DPDP Shield helps with that one safeguard. **It does not make anyone "DPDP compliant" on its own, and it is not legal advice.**
 
-## Quick start
+## ChatGPT extension (early version)
+
+`extension/` is a Chrome extension that masks your message when you send it on chatgpt.com. These two screenshots show the same real chat, with a made-up PAN and phone number:
+
+| What you see | What ChatGPT got |
+| --- | --- |
+| ![The chat with the PAN and phone number visible, marked in orange](web/public/you-see.png) | ![The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in their place, marked in green](web/public/chatgpt-got.png) |
+
+1. You type your message as usual and press Enter or Send.
+2. The extension stops the message, finds the IDs and replaces each one with a token, such as `[IN_PAN_4]`. Then it sends the message.
+3. ChatGPT writes its reply using the tokens. It is not sent the real PAN or phone number in your message.
+4. The extension shows the real values in your message and in the reply, marked in orange.
+5. The button at the top switches between the two views, so you can check what was sent.
+
+It works inside the browser and does not use our API. The number in a token only counts up: a new value gets the next number.
+
+### Install it
+
+It is not in the Chrome Web Store, so you add it by hand. You need Chrome on a computer, and no coding:
+
+1. **[Download the zip](https://dpdp-shield-demo.onrender.com/dpdp-shield-chatgpt.zip)** (the same file is in this repo at `web/public/dpdp-shield-chatgpt.zip`).
+2. Extract it and keep the folder. Chrome uses it every time it starts.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and pick the folder you extracted.
+5. Reload ChatGPT and try it with made-up numbers first.
+
+It does not update by itself: download the new zip, replace the files, and click the reload arrow in `chrome://extensions`.
+
+To build it yourself instead, then load `extension/dist`:
 
 ```bash
-git clone <this repo>
+cd extension
+npm install
+npm run build    # npm run zip also makes the download for the website
+```
+
+### Know the limits
+
+- If it cannot mask a message, it blocks it. A long paste with IDs in it is refused, because ChatGPT may turn it into a file.
+- In ChatGPT's editable email box, real values are drawn on top of the tokens. Do not type private IDs into that box: there is no send step to mask them, and ChatGPT may save it as you type.
+- It covers typed text only, not files, photos, voice or the phone app, and it misses some IDs, like the rest of this project.
+- You type in ChatGPT's own box and the real values are shown on its page, so code on that page could still read them. The extension changes what is sent as your message.
+- Real values stay in the browser's memory until you close it. After that, old chats show the tokens.
+- It can stop working when ChatGPT changes its page. If "private ID will be masked" does not appear while you type an ID, do not send it.
+
+For developers: `npm test` loads it into your own Chrome and types into a fake ChatGPT page; nothing is sent to OpenAI.
+
+## Results
+
+Microsoft Presidio is a good free tool for finding personal data, but it has no built-in detector for UPI IDs, IFSC codes or Indian bank accounts. DPDP Shield covers all three.
+
+Both tools were tested on 73 held-out Hinglish, Hindi and English message templates, each filled with 10 sets of made-up values (730 messages).
+
+| | DPDP Shield | Presidio |
+| --- | --- | --- |
+| **All 8 types:** recall | **93.4%** | 45.8% |
+| **All 8 types:** precision | **95.9%** | 86.6% |
+| **Only the 5 types Presidio supports:** recall | **94.6%** | 94.1% |
+| **Only the 5 types Presidio supports:** precision | **94.6%** | 86.6% |
+
+Recall is the share of real IDs that were found (a miss is a leak). Precision is the share of flagged items that really were IDs.
+
+On the 5 types both tools support, the two found about the same share. Presidio raised 54 false alarms against our 20. All 20 of ours, and 40 of Presidio's, come from 4 look-alike messages (such as order and ticket codes) that we added to test voter IDs.
+
+**Speed** for one short message, on a Windows laptop:
+
+| | DPDP Shield | Presidio |
+| --- | --- | --- |
+| Typical message (p50) | 0.02 ms | 4.2 ms |
+| Slow message (p95) | 0.05 ms | 8.3 ms |
+
+This is not a like-for-like race: Presidio also runs a language model on each message, which lets it find names and places. DPDP Shield uses rules only and finds neither.
+
+<details>
+<summary>Results for each type</summary>
+
+"Slots" is how many different places in the templates hold that ID.
+
+| Type | Slots | Shield recall | Shield precision | Presidio recall | Presidio precision |
+| --- | --- | --- | --- | --- | --- |
+| Aadhaar | 8 | 100% | 100% | 87.5% | 100% |
+| PAN | 10 | 90.0% | 100% | 90.0% | 100% |
+| Phone | 10 | 90.0% | 100% | 100% | 87.7% |
+| GSTIN | 6 | 100% | 100% | 96.7% | 100% |
+| Voter ID | 3 | 100% | 60.0% | 100% | 42.9% |
+| UPI | 7 | 100% | 100% | not supported | - |
+| IFSC | 13 | 92.3% | 100% | not supported | - |
+| Bank account | 19 | 89.5% | 94.4% | not supported | - |
+
+</details>
+
+**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has only 3 slots. In the first test run it had 1, which we missed (0%). We then wrote more voter ID messages, improved the detector using the practice ones only, and ran the test two more times, once after each change (66.7%, then 100%). The same author wrote the new messages and the detector's word lists, so that score may flatter us. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
+
+To run the benchmark on the practice (dev) messages, first follow the [Quick start](#quick-start), then:
+
+```bash
+python -m benchmark.run
+python -m pip install -e ".[bench]"          # for the Presidio comparison
+python -m spacy download en_core_web_lg
+python -m benchmark.run --tool presidio
+python -m benchmark.speed                    # add --tool presidio to compare
+```
+
+## Quick start
+
+You need Python 3.11 or newer.
+
+```bash
+git clone https://github.com/atharv506/dpdp-shield
 cd dpdp-shield
 python -m pip install -e ".[dev]"
-python -m pytest
+python -m pytest        # optional: runs the tests
 ```
 
 ```python
@@ -77,63 +182,6 @@ engine.analyze("paise rahul.test@okaxis pe bhej do", language="en", entities=shi
 
 Passing `entities` is optional. Without it, Presidio's own detectors for other countries run too, and one of them reported the made-up mobile number `9876543210` as a UK health service number.
 
-## ChatGPT extension (early version)
-
-`extension/` is a Chrome extension that masks your message when you send it on chatgpt.com. These two screenshots show the same real chat, with a made-up PAN and phone number:
-
-| What you see | What ChatGPT got |
-| --- | --- |
-| ![The chat with the PAN and phone number visible, marked in orange](web/public/you-see.png) | ![The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in their place, marked in green](web/public/chatgpt-got.png) |
-
-1. You type your message as usual and press Enter or Send.
-2. The extension stops the message, finds the IDs and replaces each one with a token, such as `[IN_PAN_4]`. Then it sends the message.
-3. ChatGPT writes its reply using the tokens. It is not sent the real PAN or phone number in your message.
-4. The extension shows the real values in your message and in the reply, marked in orange.
-5. The button at the top switches between the two views, so you can check what was sent.
-
-It works inside the browser and does not use our API. The number in a token only counts up: a new value gets the next number.
-
-### Install it
-
-It is not in the Chrome Web Store, so you add it by hand. You need Chrome on a computer, and no coding:
-
-1. **[Download the zip](https://dpdp-shield-demo.onrender.com/dpdp-shield-chatgpt.zip)** (the same file is in this repo at `web/public/dpdp-shield-chatgpt.zip`).
-2. Extract it and keep the folder. Chrome uses it every time it starts.
-3. Open `chrome://extensions` and turn on **Developer mode**.
-4. Click **Load unpacked** and pick the folder you extracted.
-5. Reload ChatGPT and try it with made-up numbers first.
-
-It does not update by itself: download the new zip, replace the files, and click the reload arrow in `chrome://extensions`.
-
-To build it yourself instead, then load `extension/dist`:
-
-```bash
-cd extension
-npm install
-npm run build    # npm run zip also makes the download for the website
-```
-
-### Know the limits
-
-- If it cannot mask a message, it blocks it. A long paste with IDs in it is refused, because ChatGPT may turn it into a file.
-- In ChatGPT's editable email box, real values are drawn on top of the tokens. Do not type private IDs into that box: there is no send step to mask them, and ChatGPT may save it as you type.
-- It covers typed text only, not files, photos, voice or the phone app, and it misses some IDs, like the rest of this project.
-- You type in ChatGPT's own box and the real values are shown on its page, so code on that page could still read them. The extension changes what is sent as your message.
-- Real values stay in the browser's memory until you close it. After that, old chats show the tokens.
-- It can stop working when ChatGPT changes its page. If "private ID will be masked" does not appear while you type an ID, do not send it.
-
-For developers: `npm test` loads it into your own Chrome and types into a fake ChatGPT page; nothing is sent to OpenAI.
-
-## Website
-
-`web/` is a demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers. It is live at https://dpdp-shield-demo.onrender.com/. The [developer guide](https://dpdp-shield-demo.onrender.com/developers/) covers the API, the library and the Presidio plug-in.
-
-```bash
-cd web
-npm install
-npm run dev      # npm test runs the comparison with the Python answers
-```
-
 ## Web API
 
 Try it live: **https://dpdp-shield-i1vw.onrender.com/docs** (a free server, so the first visit can take about a minute). Use made-up numbers only.
@@ -151,60 +199,14 @@ docker build -t dpdp-shield .
 docker run --rm -p 8000:8000 dpdp-shield     # then open http://127.0.0.1:8000/docs
 ```
 
-## Results
+## Website
 
-Microsoft Presidio is a good free tool for finding personal data, but it has no built-in detector for UPI IDs, IFSC codes or Indian bank accounts. DPDP Shield covers all three.
-
-Both tools were tested on 73 held-out Hinglish, Hindi and English message templates, each filled with 10 sets of made-up values (730 messages).
-
-| | DPDP Shield | Presidio |
-| --- | --- | --- |
-| **All 8 types:** recall | **93.4%** | 45.8% |
-| **All 8 types:** precision | **95.9%** | 86.6% |
-| **Only the 5 types Presidio supports:** recall | **94.6%** | 94.1% |
-| **Only the 5 types Presidio supports:** precision | **94.6%** | 86.6% |
-
-Recall is the share of real IDs that were found (a miss is a leak). Precision is the share of flagged items that really were IDs.
-
-On the 5 types both tools support, the two found about the same share. Presidio raised 54 false alarms against our 20. All 20 of ours, and 40 of Presidio's, come from 4 look-alike messages (such as order and ticket codes) that we added to test voter IDs.
-
-**Speed** for one short message, on a Windows laptop:
-
-| | DPDP Shield | Presidio |
-| --- | --- | --- |
-| Typical message (p50) | 0.02 ms | 4.2 ms |
-| Slow message (p95) | 0.05 ms | 8.3 ms |
-
-This is not a like-for-like race: Presidio also runs a language model on each message, which lets it find names and places. DPDP Shield uses rules only and finds neither.
-
-<details>
-<summary>Results for each type</summary>
-
-"Slots" is how many different places in the templates hold that ID.
-
-| Type | Slots | Shield recall | Shield precision | Presidio recall | Presidio precision |
-| --- | --- | --- | --- | --- | --- |
-| Aadhaar | 8 | 100% | 100% | 87.5% | 100% |
-| PAN | 10 | 90.0% | 100% | 90.0% | 100% |
-| Phone | 10 | 90.0% | 100% | 100% | 87.7% |
-| GSTIN | 6 | 100% | 100% | 96.7% | 100% |
-| Voter ID | 3 | 100% | 60.0% | 100% | 42.9% |
-| UPI | 7 | 100% | 100% | not supported | - |
-| IFSC | 13 | 92.3% | 100% | not supported | - |
-| Bank account | 19 | 89.5% | 94.4% | not supported | - |
-
-</details>
-
-**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has only 3 slots. In the first test run it had 1, which we missed (0%). We then wrote more voter ID messages, improved the detector using the practice ones only, and ran the test two more times, once after each change (66.7%, then 100%). The same author wrote the new messages and the detector's word lists, so that score may flatter us. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
-
-To run the benchmark on the practice (dev) messages:
+`web/` is a demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers. It is live at https://dpdp-shield-demo.onrender.com/. The [developer guide](https://dpdp-shield-demo.onrender.com/developers/) covers the API, the library and the Presidio plug-in.
 
 ```bash
-python -m benchmark.run
-python -m pip install -e ".[bench]"          # for the Presidio comparison
-python -m spacy download en_core_web_lg
-python -m benchmark.run --tool presidio
-python -m benchmark.speed                    # add --tool presidio to compare
+cd web
+npm install
+npm run dev      # npm test runs the comparison with the Python answers
 ```
 
 ## How it works
@@ -240,14 +242,12 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 
 ## Roadmap
 
-- [x] Week 1: package, tests, CI, Aadhaar detector with Verhoeff, masking modes
-- [x] Week 2: PAN, phone, UPI, GSTIN, IFSC, voter ID detectors and a command-line tool
-- [x] Week 3: synthetic Hinglish benchmark with precision, recall and F1, compared with Presidio
-- [x] Week 4: plug detectors into Microsoft Presidio as custom recognizers
-- [x] Week 5: FastAPI service (`/v1/redact`, `/v1/restore`, `/v1/entities`)
-- [x] Week 6: web demo
-- [ ] Week 7: ML layer for names in Hinglish text
-- [ ] Week 8: results table, release v0.1.0
+- [x] Detectors for 8 types of Indian IDs, with three masking modes
+- [x] Benchmark on Hinglish, Hindi and English messages, compared with Presidio
+- [x] Presidio plug-in, web API, website and ChatGPT extension
+- [ ] Names in Hinglish text
+- [ ] Extension support for Claude
+- [ ] First release, v0.1.0
 
 ## Limitations
 

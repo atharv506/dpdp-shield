@@ -7,7 +7,7 @@ pytest.importorskip("httpx")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from dpdp_shield.api import ENTITY_NAMES, MAX_TEXT, app  # noqa: E402
+from dpdp_shield.api import ENTITY_NAMES, MAX_BODY, MAX_TEXT, app  # noqa: E402
 from dpdp_shield.detectors import ALL_DETECTORS  # noqa: E402
 
 client = TestClient(app)
@@ -54,3 +54,23 @@ def test_unknown_session():
 def test_bad_requests():
     assert redact("hi", mode="wrong").status_code == 422
     assert redact("a" * (MAX_TEXT + 1)).status_code == 422
+
+
+@pytest.mark.parametrize(
+    "body",
+    [{"txt": "pan ABCPE1234F"}, {"text": "pan ABCPE1234F", "mode": "ABCPE1234F"}, {"text": "ABCPE1234F" * MAX_TEXT}],
+)
+def test_errors_do_not_repeat_the_message(body):
+    response = client.post("/v1/redact", json=body)
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"][0] == "body"
+    assert "ABCPE1234F" not in response.text
+
+
+def test_longest_allowed_text_fits():
+    assert redact("\U0001f600" * MAX_TEXT).status_code == 200
+
+
+def test_huge_request_is_refused():
+    response = client.post("/v1/redact", content=b"x" * (MAX_BODY + 1))
+    assert (response.status_code, response.json()) == (413, {"detail": "Request is too large"})

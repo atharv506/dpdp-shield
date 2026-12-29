@@ -14,6 +14,7 @@ Three modes, chosen per call:
 
 from __future__ import annotations
 
+import re
 from bisect import bisect_left
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Literal
@@ -23,6 +24,8 @@ from dpdp_shield.entities import Entity
 
 Mode = Literal["token", "mask", "last4"]
 MODES: tuple[str, ...] = ("token", "mask", "last4")
+
+TOKEN = re.compile(r"<IN_[A-Z_]+_[0-9]+>")
 
 Detector = Callable[[str], list[Entity]]
 
@@ -87,6 +90,8 @@ def redact(
     mapping: dict[str, str] = {}
     counters: dict[str, int] = {}
     seen_values: dict[tuple[str, str], str] = {}
+    # Tokens already written in the message: reusing one would restore a real value in the wrong place.
+    taken = set(TOKEN.findall(text))
 
     pieces: list[str] = []
     cursor = 0
@@ -98,8 +103,9 @@ def redact(
             key = (e.type, _identity(e))
             token = seen_values.get(key)
             if token is None:
-                counters[e.type] = counters.get(e.type, 0) + 1
-                token = f"<{e.type}_{counters[e.type]}>"
+                while token is None or token in taken:
+                    counters[e.type] = counters.get(e.type, 0) + 1
+                    token = f"<{e.type}_{counters[e.type]}>"
                 seen_values[key] = token
                 mapping[token] = e.value
             pieces.append(token)

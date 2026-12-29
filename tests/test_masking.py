@@ -86,3 +86,9 @@ def test_printing_a_result_does_not_show_real_values():
     result = redact("pan ABCPE1234F")
     assert "ABCPE1234F" not in f"{result} {result!r} {result.entities}"
     assert result.mapping == {"<IN_PAN_1>": "ABCPE1234F"}  # still there for restore()
+
+
+def test_a_token_typed_in_the_message_is_not_reused():
+    result = redact("old <IN_PAN_1>, pan ABCPE1234F")
+    assert result.text == "old <IN_PAN_1>, pan <IN_PAN_2>"
+    assert restore(result.text, result.mapping) == "old <IN_PAN_1>, pan ABCPE1234F"

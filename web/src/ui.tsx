@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const Logo = () => (
   <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
@@ -30,17 +30,42 @@ export const Footer = () => (
   </footer>
 );
 
+/** A screenshot that opens at full size when pressed. */
+function Screen({ title, src, height, alt }: { title: string; src: string; height: number; alt: string }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <figure>
+      <figcaption>{title}</figcaption>
+      <button className="zoom" aria-label={`Enlarge: ${title}`} onClick={() => dialog.current?.showModal()}>
+        <img src={src} width="680" height={height} loading="lazy" alt={alt} />
+      </button>
+      {/* A press anywhere closes it, and so does Escape. */}
+      <dialog ref={dialog} aria-label={title} onClick={() => dialog.current?.close()}>
+        <button className="close">Close</button>
+        <div>
+          <img src={src} width="680" height={height} loading="lazy" alt={alt} />
+        </div>
+      </dialog>
+    </figure>
+  );
+}
+
 /** The same chat twice: with real values, and with the tokens ChatGPT got. */
 export const Screens = () => (
   <div className="screens">
-    <figure>
-      <figcaption>What you see</figcaption>
-      <img src="/you-see.png" width="680" height="722" loading="lazy" alt="A ChatGPT chat asking for a bank email. The PAN and phone number are visible, marked in orange." />
-    </figure>
-    <figure>
-      <figcaption>What ChatGPT got</figcaption>
-      <img src="/chatgpt-got.png" width="680" height="728" loading="lazy" alt="The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in place of the PAN and phone number." />
-    </figure>
+    <Screen
+      title="What you see"
+      src="/you-see.png"
+      height={722}
+      alt="A ChatGPT chat asking for a bank email. The PAN and phone number are visible, marked in orange."
+    />
+    <Screen
+      title="What ChatGPT got"
+      src="/chatgpt-got.png"
+      height={728}
+      alt="The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in place of the PAN and phone number."
+    />
+    <p className="tip">Press a picture to enlarge it.</p>
   </div>
 );
 

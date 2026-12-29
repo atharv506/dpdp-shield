@@ -2,7 +2,7 @@
 
 This file is the single source of truth for the project. A fresh Claude Code session (or any developer) should be able to continue the work from this file alone. **Update it in the same commit as any decision or finished step.**
 
-Last updated: 2026-12-29 (end of week 5)
+Last updated: 2026-12-29 (week 6)
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-29 (end of week 5)
 
 DPDP Shield is an open-source Python library, API and web demo that finds Indian personal data (Aadhaar, PAN, UPI IDs, phone numbers and more) in English and Hinglish text and masks it before the text reaches an AI model (ChatGPT, Claude, Gemini and so on). After the AI answers, masked values can be put back (`restore`).
 
-- **Owner:** Atharv, ECE undergraduate. Public GitHub name: **Atharv** (account `atharv506`). This project sits in the web and AI side of the portfolio.
+- **Owner:** **Atharv** (GitHub account `atharv506`), ECE undergraduate. This project sits in the web and AI side of the portfolio.
 - **What it is:** a portfolio prototype, not a product. Presidio and paid tools (Protecto, Microsoft Purview) already catch Aadhaar and PAN. The edge is three things: **UPI IDs, Hinglish context words, and published accuracy numbers on Hinglish text.**
 - **Time and money budget:** 8 weeks, about 8 to 10 hours a week, ₹0.
 - **Why now:** India's DPDP Act 2023 Rules were notified in November 2025. The main company duties (security safeguards, penalties up to ₹250 crore) start on 13 May 2027. Masking data before it goes to an AI vendor is one practical safeguard.
@@ -39,6 +39,9 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | API errors never repeat the request text, and a request over 300,000 bytes is refused (413) while it arrives | Error text can end up in a caller's logs; a 30 MB request was read in full before |
+| 2026-12-29 | `redact` skips a token number already written in the message (Python and website) | `restore` put the real PAN in place of a typed `<IN_PAN_1>` |
+| 2026-12-29 | README order: why, extension, results, then setup | Visitors should see what it does before how to install it |
 | 2026-12-29 | The website has a separate developer guide at `/developers/`. Its request, response and library examples live in `web/src/examples.json`, and `tests/test_guide_examples.py` runs them against the real code | Developers need more than one code box; tested examples cannot go out of date unnoticed |
 | 2026-12-29 | Voter ID no longer always needs a clue word: capitals score 0.6 unless an "other code" word (order, ticket, bill...) is near. Replaces the voter part of the 2026-12-27 rule | A missed ID is a leak; a false alarm only masks an order number, and it is put back in the reply |
 | 2026-12-29 | Voter ID clue words include chunav card, election id, voting card, पहचान पत्र and similar, but not "election" or "चुनाव" alone | Those were most of the misses; "election duty bill BIL2045517" must not be flagged |
@@ -293,7 +296,9 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Extension page on the website (`/extension/`) with download, install steps and limits; section on the home page; install steps in the README
 - [ ] Extension: then Claude, own text box
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
-- [ ] Put it online as a Render static site and add the link to the README
+- [x] Website link added to the README
+- [x] Checked before going public: all 41 commits scanned for keys, emails, paths and ID numbers (none private found); API and token fixes above; screenshots on the website can be enlarged
+- [ ] When the repo is public: add a GitHub link to the website
 
 ### Reading from week 1
 

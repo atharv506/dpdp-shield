@@ -206,13 +206,17 @@ export function redact(text: string, mode: Mode = "token"): Result {
   const mapping: Mapping = {};
   const tokens = new Map<string, string>();
   const counts: Record<string, number> = {};
+  // Tokens already written in the message: reusing one would restore a real value in the wrong place.
+  const taken = new Set(text.match(/<IN_[A-Z_]+_[0-9]+>/g));
   const masked = entities.map((e) => {
     if (mode === "token") {
       const key = `${e.type} ${identity(e)}`;
       let token = tokens.get(key);
       if (!token) {
-        counts[e.type] = (counts[e.type] ?? 0) + 1;
-        token = `<${e.type}_${counts[e.type]}>`;
+        do {
+          counts[e.type] = (counts[e.type] ?? 0) + 1;
+          token = `<${e.type}_${counts[e.type]}>`;
+        } while (taken.has(token));
         tokens.set(key, token);
         mapping[token] = e.value;
       }

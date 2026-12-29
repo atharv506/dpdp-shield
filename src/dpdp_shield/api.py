@@ -8,8 +8,9 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import RedirectResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from dpdp_shield import __version__, redact, restore
@@ -26,6 +27,41 @@ ENTITY_NAMES = {
     "IN_BANK_ACCOUNT": "Bank account number",
 }
 MAX_TEXT = 20_000  # characters in one request
+MAX_BODY = 300_000  # bytes in one request; JSON can use 12 bytes for one character
+
+
+class LimitBody:
+    """Refuse a huge request while it is arriving, before it fills the memory."""
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        body = bytearray()
+        more = True
+        while more:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            body += message.get("body", b"")
+            if len(body) > MAX_BODY:
+                response = JSONResponse({"detail": "Request is too large"}, 413, {"Connection": "close"})
+                return await response(scope, receive, send)
+            more = message.get("more_body", False)
+
+        replayed = False
+
+        async def replay():
+            nonlocal replayed
+            if replayed:
+                return await receive()
+            replayed = True
+            return {"type": "http.request", "body": bytes(body), "more_body": False}
+
+        await self.app(scope, replay, send)
+
 
 app = FastAPI(
     title="DPDP Shield",
@@ -37,7 +73,15 @@ app = FastAPI(
         "This is a public demo: use made-up numbers only."
     ),
 )
+app.add_middleware(LimitBody)
 sessions = SessionStore()
+
+
+@app.exception_handler(RequestValidationError)
+def bad_request(_request: Request, error: RequestValidationError) -> JSONResponse:
+    """Say what is wrong without repeating the text, which may hold real values."""
+    detail = [{key: e[key] for key in ("type", "loc", "msg")} for e in error.errors()]
+    return JSONResponse({"detail": detail}, 422)
 
 
 class RedactRequest(BaseModel):

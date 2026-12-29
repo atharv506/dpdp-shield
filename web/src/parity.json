@@ -5627,6 +5627,36 @@
   "last4": "bank XXXXXX3210 account XXXXXXXXXXXXX4567"
  },
  {
+  "text": "<IN_PAN_1> <IN_PAN_3> pan ABCPE1234F, pan XYZPE9876K",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 26,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 42,
+    "end": 52,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "<IN_PAN_1> <IN_PAN_3> pan <IN_PAN_2>, pan <IN_PAN_4>",
+  "mask": "<IN_PAN_1> <IN_PAN_3> pan XXXXXXXXXX, pan XXXXXXXXXX",
+  "last4": "<IN_PAN_1> <IN_PAN_3> pan XXXXXX234F, pan XXXXXX876K"
+ },
+ {
   "text": "A.B@ybl a.b@YBL ab@ybl call 98765 43210 ya +91 9876543210",
   "entities": [
    {

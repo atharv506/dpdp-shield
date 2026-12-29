@@ -29,6 +29,7 @@ EXTRA = (
     "ye lo ABC1234567, abc1234567 aur ABC-1234567",
     "ye lo ABC1234567 order TKT1234567",
     "bank 9876543210 account 98765432101234567",
+    "<IN_PAN_1> <IN_PAN_3> pan ABCPE1234F, pan XYZPE9876K",
     "A.B@ybl a.b@YBL ab@ybl call 98765 43210 ya +91 9876543210",
 )
 

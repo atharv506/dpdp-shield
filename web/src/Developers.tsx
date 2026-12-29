@@ -173,7 +173,8 @@ export default function Developers() {
               head={["Status", "When", "What to do"]}
               rows={[
                 [c("404"), <>The {c("session_id")} is wrong, older than 10 minutes, or the server restarted.</>, "Mask the message again."],
-                [c("422"), "A field is missing, too long or not allowed.", <>Read {c("detail")} in the response; it names the field.</>],
+                [c("413"), "The whole request is over 300,000 bytes.", "Send a shorter text."],
+                [c("422"), "A field is missing, too long or not allowed.", <>Read {c("detail")} in the response; it names the field and does not repeat your text.</>],
               ]}
             />
             <Code tabs={[{ label: "404 Not Found", code: show(examples.expired.response) }]} />
