@@ -2,7 +2,7 @@
 
 This file is the single source of truth for the project. A fresh Claude Code session (or any developer) should be able to continue the work from this file alone. **Update it in the same commit as any decision or finished step.**
 
-Last updated: 2026-12-27 (end of week 2)
+Last updated: 2026-12-29 (week 3, results published)
 
 ---
 
@@ -94,6 +94,7 @@ dpdp-shield/
 ├── LICENSE                   MIT
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
+├── benchmark/                templates.txt + messy.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), presidio_tool.py (plain Presidio)
 ├── src/dpdp_shield/
 │   ├── __init__.py           public API: redact, restore, find_entities, Entity, MODES, RedactResult, __version__
 │   ├── entities.py           Entity dataclass (type, start, end, value, score, reasons) + as_dict()
@@ -180,7 +181,8 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] Presidio comparison: `python -m benchmark.run --tool presidio` (needs the `bench` extra and `en_core_web_lg`); `to_spans` written by Atharv
 - [x] Dev result: Presidio ties on Aadhaar, GSTIN and voter ID; it has more false alarms on phone and PAN, and no recognizer for UPI, IFSC or Indian bank accounts. Dev numbers favour us, since we fixed our detectors on them
 - [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 0115a47); results below
-- [ ] Publish the results in the README (Atharv writes it); measure latency p50/p95
+- [x] Results published in the README
+- [ ] Measure latency p50/p95
 
 #### Test split results (2026-12-29)
 

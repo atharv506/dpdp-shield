@@ -2,7 +2,7 @@
 
 Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model.
 
-> **Status: early prototype (v0.0.1).** The rule-based detectors and command-line tool work. Accuracy has not been measured yet; the benchmark comes next. See the roadmap below.
+> **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 91.9% of the IDs with 98.6% precision; see [Results](#results).
 
 ## Why
 
@@ -45,6 +45,52 @@ dpdp-shield redact --json "pan ABCPE1234F"   # also shows what was found and why
 
 The number above is made up. All examples and tests in this repo use synthetic numbers only.
 
+## Results
+
+Microsoft Presidio is a good free tool for finding personal data, but it has no built-in detector for UPI IDs, IFSC codes or Indian bank accounts. DPDP Shield covers all three.
+
+Both tools were tested on 67 held-out Hinglish, Hindi and English message templates, each filled with 10 sets of made-up values (670 messages).
+
+| | DPDP Shield | Presidio |
+| --- | --- | --- |
+| **All 8 types:** recall | **91.9%** | 44.3% |
+| **All 8 types:** precision | **98.6%** | 95.9% |
+| **Only the 5 types Presidio supports:** recall | 91.4% | **93.7%** |
+| **Only the 5 types Presidio supports:** precision | **100%** | 95.9% |
+
+Recall is the share of real IDs that were found (a miss is a leak). Precision is the share of flagged items that really were IDs.
+
+On the 5 types both tools support, Presidio found slightly more but raised 14 false alarms against 0.
+
+<details>
+<summary>Results for each type</summary>
+
+"Slots" is how many different places in the templates hold that ID.
+
+| Type | Slots | Shield recall | Shield precision | Presidio recall | Presidio precision |
+| --- | --- | --- | --- | --- | --- |
+| Aadhaar | 8 | 100% | 100% | 87.5% | 100% |
+| PAN | 10 | 90.0% | 100% | 90.0% | 100% |
+| Phone | 10 | 90.0% | 100% | 100% | 87.7% |
+| GSTIN | 6 | 100% | 100% | 96.7% | 100% |
+| Voter ID | 1 | 0% | - | 100% | 100% |
+| UPI | 7 | 100% | 100% | not supported | - |
+| IFSC | 13 | 92.3% | 100% | not supported | - |
+| Bank account | 19 | 89.5% | 94.4% | not supported | - |
+
+</details>
+
+**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has a single template, so its 0% is one missed message pattern. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
+
+To run the benchmark on the practice (dev) messages:
+
+```bash
+python -m benchmark.run
+python -m pip install -e ".[bench]"          # for the Presidio comparison
+python -m spacy download en_core_web_lg
+python -m benchmark.run --tool presidio
+```
+
 ## How it works
 
 Every detector does three things:
@@ -58,11 +104,11 @@ Every detector does three things:
 | `IN_AADHAAR` | 12 digits, Verhoeff check digit | No |
 | `IN_PAN` | Structure and holder-type letter | Only if written with spaces or dashes |
 | `IN_UPI` | `name@handle` with no dot after the handle | Only if the handle is not a known one |
-| `IN_PHONE` | 10 digits starting 6 to 9, optional +91 / 0 | Only if glued to letters |
+| `IN_PHONE` | 10 digits starting 6 to 9, optional +91 / 0; skipped right after "order" | Only if glued to letters |
 | `IN_GSTIN` | State code, embedded PAN, check character | No |
 | `IN_IFSC` | 4 letters, a zero, 6 letters or digits | Only if not all capitals |
 | `IN_VOTER` | 3 letters and 7 digits | Always |
-| `IN_BANK_ACCOUNT` | 9 to 18 digits | Always |
+| `IN_BANK_ACCOUNT` | 9 to 18 digits | Always (a nearby IFSC code also counts) |
 
 Each finding says why it was flagged, for example `["pattern", "verhoeff", "context:aadhar"]`.
 
@@ -80,7 +126,7 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 
 - [x] Week 1: package, tests, CI, Aadhaar detector with Verhoeff, masking modes
 - [x] Week 2: PAN, phone, UPI, GSTIN, IFSC, voter ID detectors and a command-line tool
-- [ ] Week 3: synthetic Hinglish benchmark (about 1,000 messages) with precision, recall and F1
+- [x] Week 3: synthetic Hinglish benchmark with precision, recall and F1, compared with Presidio
 - [ ] Week 4: plug detectors into Microsoft Presidio as custom recognizers
 - [ ] Week 5: FastAPI service (`/v1/redact`, `/v1/restore`, `/v1/entities`)
 - [ ] Week 6: web demo
@@ -89,8 +135,9 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 
 ## Limitations
 
-- Prototype: it will miss some IDs and flag some harmless numbers. Accuracy is not measured yet.
+- Prototype: it misses some IDs and flags some harmless numbers (see [Results](#results)).
 - Not detected: names, addresses, emails, card numbers, bank accounts written with spaces, and IDs typed in Devanagari digits.
+- IDs typed with nothing between them, or stuck to a word (`pan noABCPE1234F`), are often missed.
 - A UPI ID with no space after a full stop (`name@ybl.kal`) looks like an email and is missed.
 - Tested on synthetic text only.
 - No images or scanned KYC documents.
