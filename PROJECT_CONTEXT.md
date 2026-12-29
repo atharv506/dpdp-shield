@@ -111,6 +111,8 @@ dpdp-shield/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
     ├── test_detectors.py     week-2 detectors on whole messages (with overlaps), fakes, hard negatives, scores, stdnum GSTIN check
+    ├── test_phone_order.py   order IDs are skipped, real phones near "order" are kept
+    ├── test_score.py, test_fill.py, test_run.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
     └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
 ```
@@ -129,6 +131,8 @@ python -m pip install -e ".[dev]"
 python -m pytest                                      # all tests
 python -m pytest --cov=dpdp_shield --cov-report=term-missing
 ```
+
+Benchmark: `python -m benchmark.run` (dev split); add `--tool presidio` to compare, `--copies 3` to go faster. `--split test` is for final numbers only.
 
 Command line: `dpdp-shield redact "mera pan ABCPE1234F hai"` (or pipe text in; `--mode mask|last4`, `--json`).
 
@@ -166,7 +170,7 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 ### Week 3 (in progress)
 
 - [x] Scoring functions `count_hits` and `metrics` in `benchmark/score.py`, written by Atharv, with `tests/test_score.py`
-- [x] Installed locally in `.venv` for the comparison: `presidio-analyzer`, `faker`, `en_core_web_lg` (not yet listed in `pyproject.toml`)
+- [x] Installed locally in `.venv` for the comparison: `presidio-analyzer` (the `bench` extra) and `en_core_web_lg`; `faker` is installed but not used
 - [x] UPI: added the `fam` handle and more context words (mostly Hindi), by Atharv; no test for them yet
 - [x] 165 message templates in `benchmark/templates.txt` (40 have no slot, so they test false alarms)
 - [x] `fill` in `benchmark/fill.py` turns a template into a message plus the exact position of each fake value, written by Atharv
