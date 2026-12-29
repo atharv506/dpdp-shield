@@ -195,7 +195,7 @@ function maskChars(value: string, keepLast = 0): string {
 }
 
 /** The value without writing differences, to spot the same ID written twice. */
-function identity(e: Entity): string {
+export function identity(e: Entity): string {
   if (e.type === "IN_UPI") return e.value.toLowerCase();
   const bare = e.value.replace(/[^\p{L}\p{N}]/gu, "").toUpperCase();
   return e.type === "IN_PHONE" ? bare.slice(-10) : bare;

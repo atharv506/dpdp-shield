@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DPDP Shield</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { width: 300px; margin: 0; font: 15px/1.5 system-ui, sans-serif; color: #10201f; background: #f3f7f6; }
+      header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #0b3634; color: #fff; font-weight: 650; }
+      main { padding: 16px; display: grid; gap: 14px; }
+      label { display: flex; justify-content: space-between; align-items: center; font-weight: 600; cursor: pointer; }
+      input { width: 20px; height: 20px; accent-color: #0e6b63; }
+      p { margin: 0; color: #4b605e; font-size: 14px; }
+      button { font: inherit; font-weight: 600; padding: 9px 14px; border: 1px solid #0e6b63; border-radius: 9px; background: #fff; color: #0e6b63; cursor: pointer; }
+      button:hover { background: #dcefeb; }
+      :focus-visible { outline: 3px solid #f0913a; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <header><img src="icon48.png" width="24" height="24" alt="" /> DPDP Shield</header>
+    <main>
+      <label>Mask my messages <input id="enabled" type="checkbox" /></label>
+      <p id="saved"></p>
+      <button id="forget">Forget saved values</button>
+      <p>Works on text you type in ChatGPT, not on files, photos or voice. It can miss some IDs.</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

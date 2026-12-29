@@ -46,6 +46,8 @@ Newest first. Add a row for every decision, with the date and the reason.
 | 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
 | 2026-12-29 | Atharv writes Python parts only; Claude writes the frontend | Their choice |
 | 2026-12-29 | Stay on Render's free plan instead of AWS's | The AWS Free plan for new accounts ends after 6 months or when its credits run out, and the app then goes offline |
+| 2026-12-29 | The ChatGPT extension is built before launch and masks when the user presses Enter or Send (changes the "after launch, with a Mask button" part of the row below) | Atharv wants to type in ChatGPT and have it masked by itself; it is the strongest showcase |
+| 2026-12-29 | Extension: uses `web/src/shield.ts`, no server. If the text is not exactly as expected after masking, the message is blocked. Real values live in `chrome.storage.session` (memory only); only the token counters are saved, so an old token never gets a new value | A silent leak is worse than a blocked message |
 | 2026-12-29 | The project is presented as a website, with the API, library and benchmark behind it. A browser extension (ChatGPT only, with a Mask button) comes after launch as version 2 | People can try a link at once; an extension must be installed and can break when the chat page changes. Detectors that run in the browser can be reused in the extension |
 | 2026-12-29 | API: token maps stay in memory for 10 minutes, at most 1,000, under a random ID; responses never contain real values except `/v1/restore`; 20,000 characters per request; one worker | Nothing personal is stored on disk or logged. Several workers would not share the maps |
 | 2026-12-29 | `Entity.value` and `RedactResult.mapping` are left out of printed output (`repr=False`) | While writing the example, the whole result was passed to the AI, which showed it the real values |
@@ -124,6 +126,7 @@ dpdp-shield/
 │       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
 │       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
 ├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (home page), src/content.ts (its text, samples and results), developers/ and src/Developers.tsx (developer guide), src/examples.json (the guide's examples), src/ui.tsx (shared header, footer and code box), export_rules.py (writes rules.json and parity.json from the Python code)
+├── extension/                Chrome extension for chatgpt.com: src/content.ts (catches send, restores replies), src/editor.ts (reads and changes the text box), src/background.ts + src/vault.ts (tokens and values), src/notice.ts, src/popup.ts, public/ (manifest, popup, icons), test/ (fake ChatGPT page driven in real Chrome); `dist/` is what Chrome loads
 └── tests/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
@@ -154,6 +157,8 @@ python -m pytest --cov=dpdp_shield --cov-report=term-missing
 ```
 
 Benchmark: `python -m benchmark.run` (dev split); add `--tool presidio` to compare, `--copies 3` to go faster. `--split test` is for final numbers only.
+
+Extension: `cd extension`, `npm install`, `npm test` (builds it, then opens real Chrome with a fake ChatGPT page; set `CHROME_PATH` if Chrome is somewhere else). CI runs only the build and `vault.test.ts`.
 
 Website: `cd web`, `npm install`, `npm run dev`; tests with `npm test`. After changing a detector, run `python -m web.export_rules` and update `web/src/shield.ts` to match.
 
@@ -273,6 +278,8 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 
 - [x] Website in `web/` (Vite, React, TypeScript), written by Claude
 - [x] Website live on Render as a Static Site (Atharv's account, Root Directory `web`, deploys from `main`): https://dpdp-shield-demo.onrender.com/, both pages tested on 2026-12-29
+- [x] ChatGPT extension, first version, written by Claude; 22 tests. Also tried on the real chatgpt.com, logged out, with a made-up PAN and the send request blocked on our side: the request held `<IN_PAN_1>`, not the PAN
+- [ ] Extension: try it logged in to ChatGPT (a different text box) with a real reply; then Claude, install steps on the website, own text box
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [ ] Put it online as a Render static site and add the link to the README
 
@@ -342,9 +349,9 @@ Build each like `aadhaar.py`: pattern + check + context words, with tests and sy
 - CI badge, coverage above 80%, CHANGELOG, tag v0.1.0. Optional: PR to Presidio with the UPI recognizer.
 - Make the repo public (Atharv's call), pin it on the profile, short LinkedIn post.
 
-### After launch: browser extension (version 2)
+### Browser extension (moved ahead of launch)
 
-- ChatGPT only, with a Mask button the user clicks before sending; reuse the in-browser detectors from week 6.
+- First version is built, see Progress. Next: logged-in ChatGPT, then Claude.
 
 ## 8. Open questions
 

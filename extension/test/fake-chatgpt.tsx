@@ -1,0 +1,82 @@
+// A stand-in for ChatGPT with the same building blocks: a ProseMirror text box, a React
+// message list, replies that arrive in pieces, and a plain textarea for editing a message.
+import { baseKeymap } from "prosemirror-commands";
+import { keymap } from "prosemirror-keymap";
+import { schema } from "prosemirror-schema-basic";
+import { type Command, EditorState } from "prosemirror-state";
+import { EditorView } from "prosemirror-view";
+import { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+
+declare global {
+  interface Window { sent: string[]; reply: (sent: string) => string; breakEditor: boolean }
+}
+window.sent = [];
+window.reply = (sent) => `Theek hai: ${sent}. Ho gaya.`;
+
+function App() {
+  const mount = useRef<HTMLDivElement>(null);
+  const view = useRef<EditorView>(null);
+  const [messages, setMessages] = useState<{ who: string; text: string }[]>([]);
+  const [draft, setDraft] = useState<string | null>(null);
+  const [empty, setEmpty] = useState(true);
+
+  const deliver = (text: string) => {
+    window.sent.push(text);
+    const full = window.reply(text);
+    setMessages((m) => [...m, { who: "user", text }, { who: "assistant", text: "" }]);
+    let n = 0;
+    const timer = setInterval(() => {
+      n += 3;
+      setMessages((m) => [...m.slice(0, -1), { who: "assistant", text: full.slice(0, n) }]);
+      if (n >= full.length) clearInterval(timer);
+    }, 5);
+  };
+  const send = () => {
+    const { state } = view.current!;
+    const text = state.doc.textBetween(0, state.doc.content.size, "\n", "\n");
+    if (!text.trim()) return true;
+    deliver(text);
+    view.current!.dispatch(state.tr.delete(0, state.doc.content.size));
+    return true;
+  };
+  const newLine: Command = (state, dispatch) => {
+    dispatch?.(state.tr.replaceSelectionWith(schema.nodes.hard_break.create()));
+    return true;
+  };
+  useEffect(() => {
+    view.current = new EditorView(mount.current, {
+      state: EditorState.create({ schema, plugins: [keymap({ Enter: send, "Shift-Enter": newLine }), keymap(baseKeymap)] }),
+      attributes: { id: "prompt-textarea" },
+      dispatchTransaction(this: EditorView, tr) {
+        if (window.breakEditor && tr.docChanged) return this.updateState(this.state); // refuses every change
+        this.updateState(this.state.apply(tr));
+        setEmpty(!this.state.doc.textContent);
+      },
+    });
+    return () => view.current!.destroy();
+  }, []);
+
+  return (
+    <main>
+      <h1>Fake ChatGPT</h1>
+      {messages.map((m, i) => (
+        <p key={i} className={m.who} data-message-author-role={m.who}>{m.text}</p>
+      ))}
+      <button id="edit" onClick={() => setDraft("")}>Edit</button>
+      {draft !== null && (
+        <div>
+          <textarea id="old" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          <div>
+            <button id="save" onClick={() => { deliver(draft); setDraft(null); }}>Send</button>
+          </div>
+        </div>
+      )}
+      <form onSubmit={(e) => { e.preventDefault(); send(); }}>
+        <div ref={mount} className="box" />
+        <button type="button" id="send" data-testid="send-button" disabled={empty} onClick={send}>Send</button>
+      </form>
+    </main>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

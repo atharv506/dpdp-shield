@@ -77,6 +77,26 @@ engine.analyze("paise rahul.test@okaxis pe bhej do", language="en", entities=shi
 
 Passing `entities` is optional. Without it, Presidio's own detectors for other countries run too, and one of them reported the made-up mobile number `9876543210` as a UK health service number.
 
+## ChatGPT extension (early version)
+
+`extension/` is a Chrome extension. When you press Enter or Send on chatgpt.com, it masks the message first, so ChatGPT is sent `<IN_PAN_1>` instead of the PAN. In the reply, you see the real value, marked in orange. It works inside the browser and does not use our API.
+
+```bash
+cd extension
+npm install
+npm run build
+```
+
+Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, pick `extension/dist`, then reload ChatGPT. On another computer you only need a copy of the `dist` folder.
+
+- If it cannot mask a message, it blocks it. A long paste with IDs in it is refused, because ChatGPT may turn it into a file.
+- It covers typed text only, not files, photos, voice or the phone app, and it misses some IDs, like the rest of this project.
+- You type in ChatGPT's own box and the real values are shown on its page, so code on that page could still read them. The extension changes what is sent as your message.
+- Real values stay in the browser's memory until you close it. After that, old chats show the tokens.
+- It can stop working when ChatGPT changes its page. If "private ID will be masked" does not appear while you type an ID, do not send it.
+
+`npm test` loads it into your own Chrome and types into a fake ChatGPT page; nothing is sent to OpenAI.
+
 ## Website
 
 `web/` is a demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers. It is live at https://dpdp-shield-demo.onrender.com/. The [developer guide](https://dpdp-shield-demo.onrender.com/developers/) covers the API, the library and the Presidio plug-in.
