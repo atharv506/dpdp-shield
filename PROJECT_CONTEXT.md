@@ -96,6 +96,7 @@ dpdp-shield/
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
 ├── benchmark/                templates.txt + messy.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
+├── examples/safe_chat.py     mask a message, ask a pretend AI, restore the reply
 ├── src/dpdp_shield/
 │   ├── __init__.py           public API: redact, restore, find_entities, Entity, MODES, RedactResult, __version__
 │   ├── entities.py           Entity dataclass (type, start, end, value, score, reasons) + as_dict()
@@ -213,7 +214,8 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 ### Week 4 (in progress)
 
 - [x] `ShieldRecognizer` in `src/dpdp_shield/presidio.py` runs all our detectors inside Presidio; `to_results` written by Atharv
-- [ ] Round trip (mask, pretend AI, restore) in `examples/safe_chat.py`
+- [x] Round trip (mask, pretend AI, restore) in `examples/safe_chat.py`, tested in `tests/test_safe_chat.py`
+- [ ] Hide real values when a `RedactResult` or `Entity` is printed: passing the whole result to an AI leaks the mapping (happened while writing the example)
 - [ ] README section on using it with Presidio
 
 ### Reading from week 1
