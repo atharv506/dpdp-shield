@@ -1,11 +1,13 @@
 // Runs inside ChatGPT. Masks a message just before it is sent, and shows real values in replies.
 import { findEntities, identity } from "../../web/src/shield";
 import type { Request } from "./background";
-import { change, EDITABLE, read, wait } from "./editor";
+import { change, EDITABLE, isMessageBox, read, wait } from "./editor";
 import { notice, typingNotice } from "./notice";
 import { forget, learn, lost, watch } from "./replies";
 
 const LONG_PASTE = 4000; // ChatGPT can turn a long paste into a file, which we can't mask
+
+const UNPROTECTED = "ChatGPT may save this box as you type, so DPDP Shield can't mask it.";
 
 let enabled = true; // until we know better, protect
 let busy = false; // masking right now
@@ -143,11 +145,13 @@ window.addEventListener(
   "paste",
   (event) => {
     const text = event.clipboardData?.getData("text/plain") ?? "";
-    if (!enabled || text.length < LONG_PASTE || !boxOf(event.target)) return;
+    const box = boxOf(event.target);
+    if (!enabled || !box || (text.length < LONG_PASTE && isMessageBox(box))) return;
     const count = findEntities(text).length;
     if (!count) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (!isMessageBox(box)) return notice(`Not pasted: this text has ${plural(count)}. ${UNPROTECTED}`, "stop", 12000);
     notice(`Not pasted: this long text has ${plural(count)}. Paste it in parts under ${LONG_PASTE} letters.`, "stop", 12000);
   },
   true,
@@ -168,6 +172,7 @@ window.addEventListener(
       if (busy || read(box) !== text) return;
       if (token) return typingNotice(`${token} is only a token, and its real value is no longer saved. Type the real value instead.`, "stop");
       const count = enabled ? findEntities(text).length : 0;
+      if (count && !isMessageBox(box)) return typingNotice(`Don't type private IDs here. ${UNPROTECTED}`, "stop");
       typingNotice(count ? `${plural(count)} will be masked when you send` : "");
     }, 200);
   },

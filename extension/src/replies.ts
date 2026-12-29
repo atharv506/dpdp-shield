@@ -1,5 +1,6 @@
 // Shows the real values in the chat, and can switch back to the tokens the AI got.
-import { EDITABLE, wait } from "./editor";
+import { type Cover, setCovers } from "./covers";
+import { EDITABLE, isMessageBox, wait } from "./editor";
 import { notice, switchButton } from "./notice";
 import { fillIn, tokensIn, type Span } from "./vault";
 
@@ -10,6 +11,7 @@ type Shown = { sent: string; real: string; sentSpans: Span[]; realSpans: Span[];
 const values = new Map<string, string>();
 const asked = new Set<string>();
 const shown = new Map<Text, Shown>();
+const covered = new Map<Text, { sent: string; covers: Cover[] }>(); // text we must not change
 const waiting = new Set<Text>();
 let showSent = false;
 let timer = 0;
@@ -28,6 +30,7 @@ export function forget(): void {
   showSent = true;
   refresh();
   shown.clear();
+  covered.clear();
   values.clear();
   asked.clear();
   showSent = false;
@@ -54,16 +57,65 @@ function drop(node: Text): void {
 
 function refresh(): void {
   for (const [node, entry] of shown) node.isConnected ? paint(node, entry) : drop(node);
+  updateCovers();
   updateButton();
 }
 
 const updateButton = () =>
-  switchButton(shown.size > 0, showSent, () => {
+  switchButton(shown.size + covered.size > 0, showSent, () => {
     showSent = !showSent;
     refresh();
   });
 
-const skip = (node: Text) => !node.parentElement || !!node.parentElement.closest(`${EDITABLE}, script, style`);
+const PROTECTED = ".ProseMirror, [contenteditable]"; // an editor, also while it is switched off
+
+/** The editor box this text is in, if any. */
+const editorOf = (node: Text) => node.parentElement?.closest(PROTECTED) ?? null;
+
+function skip(node: Text): boolean {
+  const parent = node.parentElement;
+  if (!parent || parent.closest("script, style, textarea")) return true;
+  const box = parent.closest(EDITABLE);
+  return !!box && isMessageBox(box);
+}
+
+function updateCovers(): void {
+  const all: Cover[] = [];
+  marks.sent.forEach((r) => {
+    if (covered.has((r as Range).startContainer as Text)) marks.sent.delete(r);
+  });
+  for (const [node, entry] of covered) {
+    if (!node.isConnected || node.data !== entry.sent) covered.delete(node);
+    else if (showSent) entry.covers.forEach((c) => marks.sent.add(c.range));
+    else all.push(...entry.covers);
+  }
+  setCovers(all);
+}
+
+/** Text in an editor: remember where its tokens are, and leave the text alone. */
+function cover(node: Text, box: Element, finished: boolean): void {
+  const had = covered.delete(node);
+  const { tokens, found } = fillIn(node.data, valueOf, finished);
+  const covers = tokens.map(([start, end], i) => {
+    const range = new Range();
+    range.setStart(node, start);
+    range.setEnd(node, end);
+    return { range, value: found[i], box };
+  });
+  if (covers.length) covered.set(node, { sent: node.data, covers });
+  if (had || covers.length) updateCovers();
+}
+
+/** A part of the page became an editor: take our real values out of its text again. */
+function protect(box: Element): void {
+  for (const node of textNodes(box)) {
+    const entry = shown.get(node);
+    if (!entry) continue;
+    drop(node);
+    if (node.data === entry.real) node.data = entry.sent;
+    restore(node);
+  }
+}
 
 function ask(text: string): void {
   const unknown = tokensIn(text, true).filter((t) => !values.has(t) && !asked.has(t));
@@ -93,10 +145,14 @@ function restore(node: Text, finished = false): void {
     drop(node); // the page wrote something new here
   }
   if (skip(node)) return;
+  if (covered.get(node)?.sent === node.data) return;
+  if (covered.delete(node)) updateCovers();
   if (/IN\\?_/.test(node.data)) {
     ask(node.data);
+    const box = editorOf(node);
     const { text, spans, tokens } = fillIn(node.data, valueOf, finished);
-    if (spans.length) put(node, { sent: node.data, real: text, sentSpans: tokens, realSpans: spans });
+    if (box) cover(node, box, finished);
+    else if (spans.length) put(node, { sent: node.data, real: text, sentSpans: tokens, realSpans: spans });
   }
   // Pieces of a token can sit in different nodes, so look again once the text stops changing.
   if (!finished && /[<>_\d]|IN/.test(node.data)) {
@@ -118,11 +174,12 @@ function settle(): void {
   waiting.clear();
   blocks.forEach(joinSplit);
   for (const node of shown.keys()) if (!node.isConnected) drop(node);
+  if (covered.size) updateCovers();
   updateButton();
 }
 
 function joinSplit(block: Element): void {
-  const nodes = textNodes(block).filter((n) => !skip(n) && !shown.has(n));
+  const nodes = textNodes(block).filter((n) => !skip(n) && !shown.has(n) && !editorOf(n));
   const text = nodes.map((n) => n.data).join("");
   if (nodes.length < 2 || nodes.length > 2000 || !/IN\\?_/.test(text)) return;
   ask(text);
@@ -234,9 +291,11 @@ export async function watch(ask: typeof lookUp): Promise<void> {
   new MutationObserver((changes) => {
     for (const c of changes) {
       if (c.type === "characterData") restore(c.target as Text);
+      else if (c.type === "attributes") protect(c.target as Element);
       else c.addedNodes.forEach((n) => (n instanceof Text ? restore(n) : textNodes(n).forEach((t) => restore(t))));
     }
+    if ([...covered.keys()].some((node) => !node.isConnected)) updateCovers();
     updateButton();
-  }).observe(document, { subtree: true, childList: true, characterData: true });
+  }).observe(document, { subtree: true, childList: true, characterData: true, attributeFilter: ["contenteditable"] });
   restoreAll(document.body);
 }

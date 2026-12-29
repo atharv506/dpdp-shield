@@ -1,6 +1,9 @@
 // Reads and changes the text box the user types in.
 
 export const EDITABLE = "textarea, [contenteditable='true'], [contenteditable='']";
+/** The box a new message is typed in, or a plain box for editing an old one. Both have a send step. */
+export const isMessageBox = (box: Element) =>
+  box instanceof HTMLTextAreaElement || box.id === "prompt-textarea" || !!box.closest("form");
 export type Edit = { start: number; end: number; text: string };
 
 const BLOCKS = new Set(["P", "DIV", "LI", "UL", "OL", "PRE", "BLOCKQUOTE", "H1", "H2", "H3"]);

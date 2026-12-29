@@ -311,6 +311,55 @@ test("ChatGPT's copy buttons copy real values, unless the tokens are on screen",
   expect((await copied("#copy-old")).plain).toBe(real);
 });
 
+test("an email box: real values are drawn on top, and never enter its text", async () => {
+  /** Every text drawn by the extension that Chrome says is visible. */
+  const drawn = async () => JSON.stringify(await page.accessibility.snapshot({ interestingOnly: false }));
+  await page.evaluate(() => {
+    window.email = true;
+    window.reply = () => "Dear Sir,\nPAN Number: [IN_PAN_1]\nMobile: [IN_PHONE_1]\nUPI: [IN_UPI_1] ok\nThank you";
+  });
+  await type("pan ABCPE1234F phone 9876543210 upi rahul.test@okaxis");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(() => document.querySelector(".email[contenteditable='true']"), { timeout: 4000, polling: 50 });
+  await pause(900);
+  const text = () => textOf(".email");
+  const tokens = "Dear Sir,PAN Number: [IN_PAN_1]Mobile: [IN_PHONE_1]UPI: [IN_UPI_1] okThank you";
+  expect(await text()).toBe(tokens);
+  const before = await drawn();
+  for (const value of ["ABCPE1234F", "9876543210", "rahul.test@okaxis"]) expect(before).toContain(`"name":"${value}"`);
+  if (shots) await page.screenshot({ path: `${shots}/email.png` });
+
+  // Editing the line that holds the token: what ChatGPT saves still has the token.
+  await page.click(".email p:nth-child(2)");
+  await page.keyboard.press("End");
+  await page.keyboard.type(" (verified)");
+  await pause(300);
+  const saved = await page.evaluate(() => window.saved);
+  expect(saved).toContain("PAN Number: [IN_PAN_1] (verified)");
+  expect(saved).not.toContain("ABCPE1234F");
+  expect(await drawn()).toContain('"name":"ABCPE1234F"');
+
+  // A real ID typed here can't be masked, so the user is told.
+  await page.keyboard.type(" pan XYZPE9876K");
+  await pause(400);
+  expect(await message()).toContain("Don't type private IDs here");
+
+  // Pasting one is refused.
+  const length = (await text()).length;
+  await page.$eval(".email", (box) => {
+    const data = new DataTransfer();
+    data.setData("text/plain", "phone 9123456780");
+    box.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  });
+  expect((await text()).length).toBe(length);
+
+  // The switch works here too.
+  await page.mouse.click(500, 28);
+  await pause(100);
+  expect(await drawn()).not.toContain('"name":"9876543210"');
+  if (shots) await page.screenshot({ path: `${shots}/email-sent.png` });
+});
+
 test("copying a token whose value is gone copies the token and says so", async () => {
   await page.evaluate(() => void (window.reply = () => "PAN: [IN_PAN_7] hai"));
   await type("hello");

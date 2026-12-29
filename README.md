@@ -90,6 +90,7 @@ npm run build
 Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, pick `extension/dist`, then reload ChatGPT. On another computer you only need a copy of the `dist` folder (`npm run zip` packs it).
 
 - If it cannot mask a message, it blocks it. A long paste with IDs in it is refused, because ChatGPT may turn it into a file.
+- In ChatGPT's editable email box, real values are drawn on top of the tokens. Do not type private IDs into that box: there is no send step to mask them, and ChatGPT may save it as you type.
 - It covers typed text only, not files, photos, voice or the phone app, and it misses some IDs, like the rest of this project.
 - You type in ChatGPT's own box and the real values are shown on its page, so code on that page could still read them. The extension changes what is sent as your message.
 - Real values stay in the browser's memory until you close it. After that, old chats show the tokens.

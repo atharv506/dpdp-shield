@@ -4,6 +4,7 @@
 let host: HTMLElement | null = null;
 let message: HTMLElement;
 let button: HTMLButtonElement;
+let covers: HTMLElement;
 let timer = 0;
 let aboutTyping = false;
 
@@ -20,16 +21,26 @@ function draw(): void {
         padding: 11px 16px; border-radius: 12px; pointer-events: none; }
       div[data-kind=stop] { background: #b3261e; }
       div:empty { display: none; }
+      section span { position: fixed; z-index: 1; overflow: hidden; white-space: pre; pointer-events: none;
+        background: #ffd5a3; color: #5b2c00; }
+      section b { display: inline-block; font: inherit; transform-origin: 0 50%; }
       button { padding: 7px 14px; border-radius: 10px; cursor: pointer; }
       button:hover { background: #0e6b63; }
       button[aria-pressed=true] { background: #ffd5a3; color: #5b2c00; }
       button:focus-visible { outline: 3px solid #f0913a; outline-offset: 2px; }
       button[hidden] { display: none; }
-    </style><button type="button" hidden></button><div role="status"></div>`;
+    </style><section></section><button type="button" hidden></button><div role="status"></div>`;
     message = root.querySelector("div")!;
+    covers = root.querySelector("section")!;
     button = root.querySelector("button")!;
   }
   if (!host.isConnected) document.documentElement.append(host);
+}
+
+/** A place for things drawn on top of the page, below our own messages. */
+export function layer(): HTMLElement {
+  draw();
+  return covers;
 }
 
 export function notice(text: string, kind: "info" | "stop" = "info", forMs = 0): void {
