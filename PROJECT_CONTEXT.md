@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Presidio is compared with its Indian recognizers switched on (off by default) and a minimum score of 0.3, its best on the dev split | A fair comparison; at its default of 0 it flags most 10-character words with 4 digits as a PAN |
 | 2026-12-29 | Bank account: the word "bank" or a nearby IFSC code is enough evidence | Both were behind misses in the dev messages; people usually send the IFSC with the account number |
 | 2026-12-29 | Known limit: two IDs typed with nothing between them (`{IFSC}{ACCOUNT}`) are missed | No reliable way to see where one ends |
 | 2026-12-28 | Phone: a number right after "order", "order id", "order#" or "ऑर्डर" is skipped, unless a phone word is nearby or it has +91; "संपर्क" (contact) added as a phone word | Every phone false alarm in the messy dev messages was an order ID; real phones must not be lost |
@@ -175,6 +176,9 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] Order IDs no longer flagged as phones, by Atharv: messy dev false alarms 28 -> 1, no new misses
 - [x] "bank" is a clue word for account numbers ("बैंक" not added yet), by Atharv: messy dev misses 20 -> 10
 - [ ] Causes to fix: IDs glued to a word or to each other (`pan noABCPE1234F`)
+- [x] Presidio comparison: `python -m benchmark.run --tool presidio` (needs the `bench` extra and `en_core_web_lg`); `to_spans` written by Atharv
+- [x] Dev result: Presidio ties on Aadhaar, GSTIN and voter ID; it has more false alarms on phone and PAN, and no recognizer for UPI, IFSC or Indian bank accounts. Dev numbers favour us, since we fixed our detectors on them
+- [ ] Run the test split once for both tools and publish those numbers; measure latency p50/p95
 - [ ] Look-alike hard negatives, messy messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1

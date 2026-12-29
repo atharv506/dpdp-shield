@@ -74,11 +74,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--copies", type=int, default=10, help="messages made from each template")
+    parser.add_argument("--tool", choices=("shield", "presidio"), default="shield")
     args = parser.parse_args()
+    detect = shield
+    if args.tool == "presidio":
+        from benchmark.presidio_tool import MIN_SCORE, make_presidio
+
+        detect = make_presidio(MIN_SCORE)
     for file in FILES:
         messages = make_messages(load_templates(args.split, file), args.copies)
-        print(f"\n{file}: {len(messages)} messages, {args.split} split")
-        print_table(evaluate(messages, shield))
+        print(f"\n{file}: {len(messages)} messages, {args.split} split, {args.tool}")
+        print_table(evaluate(messages, detect))
 
 
 if __name__ == "__main__":
