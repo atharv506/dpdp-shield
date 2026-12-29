@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Test split was run once; failing test messages are not inspected or tuned on. The next measured version needs new test messages | Keeps the published score fair |
 | 2026-12-29 | Presidio is compared with its Indian recognizers switched on (off by default) and a minimum score of 0.3, its best on the dev split | A fair comparison; at its default of 0 it flags most 10-character words with 4 digits as a PAN |
 | 2026-12-29 | Bank account: the word "bank" or a nearby IFSC code is enough evidence | Both were behind misses in the dev messages; people usually send the IFSC with the account number |
 | 2026-12-29 | Known limit: two IDs typed with nothing between them (`{IFSC}{ACCOUNT}`) are missed | No reliable way to see where one ends |
@@ -178,8 +179,27 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [ ] Causes to fix: IDs glued to a word or to each other (`pan noABCPE1234F`)
 - [x] Presidio comparison: `python -m benchmark.run --tool presidio` (needs the `bench` extra and `en_core_web_lg`); `to_spans` written by Atharv
 - [x] Dev result: Presidio ties on Aadhaar, GSTIN and voter ID; it has more false alarms on phone and PAN, and no recognizer for UPI, IFSC or Indian bank accounts. Dev numbers favour us, since we fixed our detectors on them
-- [ ] Run the test split once for both tools and publish those numbers; measure latency p50/p95
-- [ ] Look-alike hard negatives, messy messages, frozen test split, Presidio comparison
+- [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 0115a47); results below
+- [ ] Publish the results in the README (Atharv writes it); measure latency p50/p95
+
+#### Test split results (2026-12-29)
+
+Tidy and messy messages together. "Slots" is the number of different places an ID appears; each was filled 10 times.
+
+| Type | Slots | Shield recall | Shield precision | Presidio recall | Presidio precision |
+| --- | --- | --- | --- | --- | --- |
+| IN_AADHAAR | 8 | 1.000 | 1.000 | 0.875 | 1.000 |
+| IN_BANK_ACCOUNT | 19 | 0.895 | 0.944 | 0.000 | - |
+| IN_GSTIN | 6 | 1.000 | 1.000 | 0.967 | 1.000 |
+| IN_IFSC | 13 | 0.923 | 1.000 | 0.000 | - |
+| IN_PAN | 10 | 0.900 | 1.000 | 0.900 | 1.000 |
+| IN_PHONE | 10 | 0.900 | 1.000 | 1.000 | 0.877 |
+| IN_UPI | 7 | 1.000 | 1.000 | 0.000 | - |
+| IN_VOTER | 1 | 0.000 | - | 1.000 | 1.000 |
+| All types | 74 | 0.919 | 0.986 | 0.443 | 0.959 |
+| Only the 5 types Presidio supports | 35 | 0.914 | 1.000 | 0.937 | 0.959 |
+
+Small sample: one missed template moves a type's recall a lot (voter ID has a single template). The failing test messages were not looked at; improve detectors with new dev messages only.
 
 ### Not done yet from week 1
 
