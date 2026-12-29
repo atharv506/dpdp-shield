@@ -17,6 +17,11 @@ def redact(text, **options):
     return client.post("/v1/redact", json={"text": text, **options})
 
 
+def test_home_page_opens_the_docs():
+    response = client.get("/", follow_redirects=False)
+    assert response.headers["location"] == "/docs"
+
+
 def test_entities_lists_every_type():
     listed = client.get("/v1/entities").json()["entities"]
     assert len(listed) == len(ENTITY_NAMES) == len(ALL_DETECTORS)

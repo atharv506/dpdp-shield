@@ -2,7 +2,7 @@
 
 This file is the single source of truth for the project. A fresh Claude Code session (or any developer) should be able to continue the work from this file alone. **Update it in the same commit as any decision or finished step.**
 
-Last updated: 2026-12-29 (end of week 4)
+Last updated: 2026-12-29 (end of week 5)
 
 ---
 
@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Stay on Render's free plan instead of AWS's | The AWS Free plan for new accounts ends after 6 months or when its credits run out, and the app then goes offline |
 | 2026-12-29 | The project is presented as a website, with the API, library and benchmark behind it. A browser extension (ChatGPT only, with a Mask button) comes after launch as version 2 | People can try a link at once; an extension must be installed and can break when the chat page changes. Detectors that run in the browser can be reused in the extension |
 | 2026-12-29 | API: token maps stay in memory for 10 minutes, at most 1,000, under a random ID; responses never contain real values except `/v1/restore`; 20,000 characters per request; one worker | Nothing personal is stored on disk or logged. Several workers would not share the maps |
 | 2026-12-29 | `Entity.value` and `RedactResult.mapping` are left out of printed output (`repr=False`) | While writing the example, the whole result was passed to the AI, which showed it the real values |
@@ -225,11 +226,11 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Real values are hidden when a `RedactResult` or `Entity` is printed
 - [x] README section on using it with Presidio
 
-### Week 5 (in progress)
+### Done (week 5, 2026-12-29)
 
 - [x] API in `src/dpdp_shield/api.py`: `POST /v1/redact` (written by Atharv), `POST /v1/restore`, `GET /v1/entities`; tried live on 2026-12-29
 - [x] Dockerfile built and run on 2026-12-29 (219 MB): redact and restore work, no message text in the logs
-- [ ] Deploy on Render (Atharv's account) and add the link to the README
+- [x] Live on Render (Atharv's account, free plan, deploys from `main`): https://dpdp-shield-i1vw.onrender.com/docs, tested on 2026-12-29
 
 ### Reading from week 1
 

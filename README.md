@@ -75,6 +75,23 @@ engine.analyze("paise rahul.test@okaxis pe bhej do", language="en", entities=shi
 
 Passing `entities` is optional. Without it, Presidio's own detectors for other countries run too, and one of them reported the made-up mobile number `9876543210` as a UK health service number.
 
+## Web API
+
+Try it live: **https://dpdp-shield-i1vw.onrender.com/docs** (a free server, so the first visit can take about a minute). Use made-up numbers only.
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v1/redact` | Masks a message and returns a `session_id` |
+| `POST /v1/restore` | Puts the real values back in the AI's reply, using the `session_id` |
+| `GET /v1/entities` | Lists the ID types it can find |
+
+Real values are kept in memory for up to 10 minutes so that they can be restored, and are never written to disk or logs. To run it yourself:
+
+```bash
+docker build -t dpdp-shield .
+docker run --rm -p 8000:8000 dpdp-shield     # then open http://127.0.0.1:8000/docs
+```
+
 ## Results
 
 Microsoft Presidio is a good free tool for finding personal data, but it has no built-in detector for UPI IDs, IFSC codes or Indian bank accounts. DPDP Shield covers all three.
@@ -168,7 +185,7 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 - [x] Week 2: PAN, phone, UPI, GSTIN, IFSC, voter ID detectors and a command-line tool
 - [x] Week 3: synthetic Hinglish benchmark with precision, recall and F1, compared with Presidio
 - [x] Week 4: plug detectors into Microsoft Presidio as custom recognizers
-- [ ] Week 5: FastAPI service (`/v1/redact`, `/v1/restore`, `/v1/entities`)
+- [x] Week 5: FastAPI service (`/v1/redact`, `/v1/restore`, `/v1/entities`)
 - [ ] Week 6: web demo
 - [ ] Week 7: ML layer for names in Hinglish text
 - [ ] Week 8: results table, release v0.1.0

@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from dpdp_shield import __version__, redact, restore
@@ -38,6 +39,11 @@ class RedactRequest(BaseModel):
 class RestoreRequest(BaseModel):
     text: str = Field(max_length=MAX_TEXT)
     session_id: str
+
+
+@app.get("/", include_in_schema=False)
+def home() -> RedirectResponse:
+    return RedirectResponse("/docs")
 
 
 @app.get("/v1/entities")
