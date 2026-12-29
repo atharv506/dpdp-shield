@@ -228,7 +228,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 ### Week 5 (in progress)
 
 - [x] API in `src/dpdp_shield/api.py`: `POST /v1/redact` (written by Atharv), `POST /v1/restore`, `GET /v1/entities`; tried live on 2026-12-29
-- [ ] Dockerfile written; build and run it once
+- [x] Dockerfile built and run on 2026-12-29 (219 MB): redact and restore work, no message text in the logs
 - [ ] Deploy on Render (Atharv's account) and add the link to the README
 
 ### Reading from week 1
