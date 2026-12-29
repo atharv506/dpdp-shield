@@ -78,3 +78,11 @@ def test_overlaps_keep_higher_score_then_longer_span():
         text, [detector((0, 5, 0.6), (4, 8, 0.9), (8, 10, 0.6)), detector((12, 15, 0.8), (11, 16, 0.8))]
     )
     assert [(e.start, e.end) for e in found] == [(4, 8), (8, 10), (11, 16)]
+
+
+def test_printing_a_result_does_not_show_real_values():
+    from dpdp_shield import redact
+
+    result = redact("pan ABCPE1234F")
+    assert "ABCPE1234F" not in f"{result} {result!r} {result.entities}"
+    assert result.mapping == {"<IN_PAN_1>": "ABCPE1234F"}  # still there for restore()

@@ -43,7 +43,37 @@ dpdp-shield redact --mode last4 "call karo 98765 43210"
 dpdp-shield redact --json "pan ABCPE1234F"   # also shows what was found and why
 ```
 
+To talk to an AI safely, send it only `result.text`, and keep `result.mapping` to yourself. `examples/safe_chat.py` shows the whole trip with a pretend AI:
+
+```text
+You typed:     paise rahul.test@okaxis pe bhej do, call karo 98765 43210
+The AI sees:   paise <IN_UPI_1> pe bhej do, call karo <IN_PHONE_1>
+```
+
 The number above is made up. All examples and tests in this repo use synthetic numbers only.
+
+## Use it with Microsoft Presidio
+
+Already using Presidio? Add all of DPDP Shield's detectors to it, including UPI, IFSC and bank accounts:
+
+```bash
+python -m pip install -e ".[presidio]"
+python -m spacy download en_core_web_lg      # Presidio's default language model
+```
+
+```python
+from presidio_analyzer import AnalyzerEngine
+from dpdp_shield.presidio import ShieldRecognizer
+
+engine = AnalyzerEngine()
+engine.registry.add_recognizer(ShieldRecognizer())
+
+shield_types = ShieldRecognizer().supported_entities
+engine.analyze("paise rahul.test@okaxis pe bhej do", language="en", entities=shield_types)
+# finds IN_UPI at 6-23 with score 0.95
+```
+
+Passing `entities` is optional. Without it, Presidio's own detectors for other countries run too, and one of them reported the made-up mobile number `9876543210` as a UK health service number.
 
 ## Results
 
@@ -137,7 +167,7 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 - [x] Week 1: package, tests, CI, Aadhaar detector with Verhoeff, masking modes
 - [x] Week 2: PAN, phone, UPI, GSTIN, IFSC, voter ID detectors and a command-line tool
 - [x] Week 3: synthetic Hinglish benchmark with precision, recall and F1, compared with Presidio
-- [ ] Week 4: plug detectors into Microsoft Presidio as custom recognizers
+- [x] Week 4: plug detectors into Microsoft Presidio as custom recognizers
 - [ ] Week 5: FastAPI service (`/v1/redact`, `/v1/restore`, `/v1/entities`)
 - [ ] Week 6: web demo
 - [ ] Week 7: ML layer for names in Hinglish text

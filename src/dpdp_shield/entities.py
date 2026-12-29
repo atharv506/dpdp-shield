@@ -18,7 +18,7 @@ class Entity:
     type: str
     start: int
     end: int
-    value: str
+    value: str = field(repr=False)  # the real value: never print
     score: float
     reasons: tuple[str, ...] = field(default_factory=tuple)
 

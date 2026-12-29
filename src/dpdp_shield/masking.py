@@ -31,7 +31,7 @@ Detector = Callable[[str], list[Entity]]
 class RedactResult:
     text: str
     entities: list[Entity]
-    mapping: dict[str, str] = field(default_factory=dict)
+    mapping: dict[str, str] = field(default_factory=dict, repr=False)  # real values: never print
 
 
 def find_entities(text: str, detectors: Iterable[Detector] = ALL_DETECTORS) -> list[Entity]:

@@ -2,7 +2,7 @@
 
 This file is the single source of truth for the project. A fresh Claude Code session (or any developer) should be able to continue the work from this file alone. **Update it in the same commit as any decision or finished step.**
 
-Last updated: 2026-12-29 (end of week 3)
+Last updated: 2026-12-29 (end of week 4)
 
 ---
 
@@ -39,6 +39,8 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | `Entity.value` and `RedactResult.mapping` are left out of printed output (`repr=False`) | While writing the example, the whole result was passed to the AI, which showed it the real values |
+| 2026-12-29 | Our own masking and `restore` are kept instead of Presidio's anonymizer | They already do the reversible round trip with no dependency |
 | 2026-12-29 | One Presidio recognizer runs all 8 detectors, in the optional extra `presidio`; types keep our names (`IN_PHONE`, not `PHONE_NUMBER`) | `find_entities` settles overlaps between our detectors before Presidio sees them; the core stays free of dependencies |
 | 2026-12-29 | Test split was run once; failing test messages are not inspected or tuned on. The next measured version needs new test messages | Keeps the published score fair |
 | 2026-12-29 | Presidio is compared with its Indian recognizers switched on (off by default) and a minimum score of 0.3, its best on the dev split | A fair comparison; at its default of 0 it flags most 10-character words with 4 digits as a PAN |
@@ -211,12 +213,12 @@ Tidy and messy messages together. "Slots" is the number of different places an I
 
 Small sample: one missed template moves a type's recall a lot (voter ID has a single template). The failing test messages were not looked at; improve detectors with new dev messages only.
 
-### Week 4 (in progress)
+### Done (week 4, 2026-12-29)
 
 - [x] `ShieldRecognizer` in `src/dpdp_shield/presidio.py` runs all our detectors inside Presidio; `to_results` written by Atharv
 - [x] Round trip (mask, pretend AI, restore) in `examples/safe_chat.py`, tested in `tests/test_safe_chat.py`
-- [ ] Hide real values when a `RedactResult` or `Entity` is printed: passing the whole result to an AI leaks the mapping (happened while writing the example)
-- [ ] README section on using it with Presidio
+- [x] Real values are hidden when a `RedactResult` or `Entity` is printed
+- [x] README section on using it with Presidio
 
 ### Reading from week 1
 
