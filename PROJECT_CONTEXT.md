@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | The project is presented as a website, with the API, library and benchmark behind it. A browser extension (ChatGPT only, with a Mask button) comes after launch as version 2 | People can try a link at once; an extension must be installed and can break when the chat page changes. Detectors that run in the browser can be reused in the extension |
 | 2026-12-29 | API: token maps stay in memory for 10 minutes, at most 1,000, under a random ID; responses never contain real values except `/v1/restore`; 20,000 characters per request; one worker | Nothing personal is stored on disk or logged. Several workers would not share the maps |
 | 2026-12-29 | `Entity.value` and `RedactResult.mapping` are left out of printed output (`repr=False`) | While writing the example, the whole result was passed to the AI, which showed it the real values |
 | 2026-12-29 | Our own masking and `restore` are kept instead of Presidio's anonymizer | They already do the reversible round trip with no dependency |
@@ -295,6 +296,10 @@ Build each like `aadhaar.py`: pattern + check + context words, with tests and sy
 - README order: one line, demo GIF + link, results table, quick start, how it works, "Why not just Presidio?", limitations.
 - CI badge, coverage above 80%, CHANGELOG, tag v0.1.0. Optional: PR to Presidio with the UPI recognizer.
 - Make the repo public (Atharv's call), pin it on the profile, short LinkedIn post.
+
+### After launch: browser extension (version 2)
+
+- ChatGPT only, with a Mask button the user clicks before sending; reuse the in-browser detectors from week 6.
 
 ## 8. Open questions
 
