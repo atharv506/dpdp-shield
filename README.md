@@ -4,7 +4,11 @@ Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text befor
 
 **[Try the demo](https://dpdp-shield-demo.onrender.com/)** · **[Get the ChatGPT extension](https://dpdp-shield-demo.onrender.com/extension/)** · [Developer guide](https://dpdp-shield-demo.onrender.com/developers/) · [API docs](https://dpdp-shield-i1vw.onrender.com/docs) (free server, the first load can take a minute)
 
-> **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
+![A message with a PAN and a phone number is typed on the demo website. The AI side shows only tokens, and the reply on the user's side shows the real values again.](docs/demo.gif)
+
+*The [website demo](https://dpdp-shield-demo.onrender.com/), with made-up numbers and a pretend AI.*
+
+> **Status: early prototype (v0.1.0).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
 
 ## Why
 
@@ -245,9 +249,9 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 - [x] Detectors for 8 types of Indian IDs, with three masking modes
 - [x] Benchmark on Hinglish, Hindi and English messages, compared with Presidio
 - [x] Presidio plug-in, web API, website and ChatGPT extension
+- [x] First version, v0.1.0 ([changelog](CHANGELOG.md))
 - [ ] Names in Hinglish text
 - [ ] Extension support for Claude
-- [ ] First release, v0.1.0
 
 ## Limitations
 

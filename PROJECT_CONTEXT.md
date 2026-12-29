@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Version 0.1.0 comes before name detection, which moves to the next version | The product works and is live; names are a separate, larger piece of work |
 | 2026-12-29 | API errors never repeat the request text, and a request over 300,000 bytes is refused (413) while it arrives | Error text can end up in a caller's logs; a 30 MB request was read in full before |
 | 2026-12-29 | `redact` skips a token number already written in the message (Python and website) | `restore` put the real PAN in place of a typed `<IN_PAN_1>` |
 | 2026-12-29 | README order: why, extension, results, then setup | Visitors should see what it does before how to install it |
@@ -114,6 +115,8 @@ dpdp-shield/
 ├── README.md                 public-facing intro, quick start, roadmap, limitations
 ├── pyproject.toml            package metadata; zero runtime deps; `dpdp-shield` command; dev extra = pytest, pytest-cov, python-stdnum; pytest config
 ├── LICENSE                   MIT
+├── CHANGELOG.md              what is new in each version
+├── docs/demo.gif             the demo at the top of the README
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
 ├── benchmark/                templates.txt + messy.txt + voter.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
@@ -154,7 +157,7 @@ dpdp-shield/
 
 ## 5. How to run
 
-Repo: https://github.com/atharv506/dpdp-shield (private). Work on `main` for now; use branches and pull requests once others contribute.
+Repo: https://github.com/atharv506/dpdp-shield (public). Work on `main` for now; use branches and pull requests once others contribute.
 
 ```bash
 git clone https://github.com/atharv506/dpdp-shield
@@ -298,7 +301,9 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [x] Website link added to the README
 - [x] Checked before going public: all 41 commits scanned for keys, emails, paths and ID numbers (none private found); API and token fixes above; screenshots on the website can be enlarged
-- [x] GitHub links on the website (menu, footer, extension page, developer guide); Atharv is making the repo public
+- [x] GitHub links on the website (menu, footer, extension page, developer guide); Atharv made the repo public on 2026-12-29, and CI is green
+- [x] Demo GIF (`docs/demo.gif`, recorded on the live website), `CHANGELOG.md`, version 0.1.0
+- [ ] Publish the v0.1.0 release on GitHub
 
 ### Reading from week 1
 
