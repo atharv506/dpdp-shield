@@ -1,3 +1,4 @@
+import { GITHUB } from "./content";
 import { Footer, Header, Screens } from "./ui";
 
 const CONTENTS = [
@@ -63,7 +64,7 @@ export default function Extension() {
             </ol>
             <p className="notice">
               Extensions added this way are not checked by Google, and this one can read your chats on chatgpt.com. Download
-              it only from this website or our GitHub page.
+              it only from this website or <a href={GITHUB}>our GitHub page</a>.
             </p>
           </section>
           <section id="try">

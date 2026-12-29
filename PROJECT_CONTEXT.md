@@ -298,7 +298,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [x] Website link added to the README
 - [x] Checked before going public: all 41 commits scanned for keys, emails, paths and ID numbers (none private found); API and token fixes above; screenshots on the website can be enlarged
-- [ ] When the repo is public: add a GitHub link to the website
+- [x] GitHub links on the website (menu, footer, extension page, developer guide); Atharv is making the repo public
 
 ### Reading from week 1
 

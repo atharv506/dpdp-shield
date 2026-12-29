@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { API, NAMES } from "./content";
+import { API, GITHUB, NAMES } from "./content";
 import examples from "./examples.json";
 import { Code, Footer, Header } from "./ui";
 
@@ -215,9 +215,9 @@ export default function Developers() {
           <Section id="library">
             <p>
               The library does the same work inside your own Python app, so nothing leaves your server. It needs Python
-              3.11 or newer and has no dependencies. It is not on PyPI yet, so install it from a copy of the code:
+              3.11 or newer and has no dependencies. It is not on PyPI yet, so install it from <a href={GITHUB}>the code on GitHub</a>:
             </p>
-            <Code tabs={[{ label: "Terminal", code: "python -m pip install ." }]} />
+            <Code tabs={[{ label: "Terminal", code: `git clone ${GITHUB}\ncd dpdp-shield\npython -m pip install .` }]} />
             <Code tabs={[{ label: "Python", code: examples.library }]} />
             <p>
               {c("safe.mapping")} holds the real values. Keep it in memory, and never log it or send it to the AI.
@@ -238,7 +238,7 @@ export default function Developers() {
           </Section>
 
           <Section id="host">
-            <p>For real data, run the API on your own server. With a copy of the code and Docker:</p>
+            <p>For real data, run the API on your own server. With <a href={GITHUB}>the code from GitHub</a> and Docker:</p>
             <Code
               tabs={[{ label: "Terminal", code: "docker build -t dpdp-shield .\ndocker run --rm -p 8000:8000 dpdp-shield" }]}
             />

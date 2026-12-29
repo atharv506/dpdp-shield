@@ -206,4 +206,4 @@ article .screens { margin-top: 18px; }
 @media (max-width: 860px) { .extension { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .screens { grid-template-columns: minmax(0, 1fr); } }
 .brand svg { flex: none; }
-@media (max-width: 460px) { nav a[href="/#results"] { display: none; } } /* no room; it is on the home page anyway */
+@media (max-width: 460px) { nav a[href="/#results"], nav a[href^="https"] { display: none; } } /* no room; Results is on the home page, GitHub is in the footer */

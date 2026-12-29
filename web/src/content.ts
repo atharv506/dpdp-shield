@@ -66,6 +66,7 @@ export const RESULTS: { name: string; shield: number; presidio: number | null }[
 ];
 
 export const API = "https://dpdp-shield-i1vw.onrender.com";
+export const GITHUB = "https://github.com/atharv506/dpdp-shield";
 
 export const CODE = [
   {

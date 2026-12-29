@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { GITHUB } from "./content";
 
 const Logo = () => (
   <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
@@ -17,6 +18,7 @@ export const Header = () => (
       <a href="/extension/">Extension</a>
       <a href="/#results">Results</a>
       <a href="/developers/">Developers</a>
+      <a href={GITHUB}>GitHub</a>
     </nav>
   </header>
 );
@@ -25,7 +27,7 @@ export const Footer = () => (
   <footer>
     <p>
       A student project, tested on made-up messages only. It misses some IDs, and using it does not make anyone DPDP
-      compliant. <a href="/privacy/">Privacy</a>
+      compliant. <a href="/privacy/">Privacy</a> · <a href={GITHUB}>Code on GitHub</a>
     </p>
   </footer>
 );
