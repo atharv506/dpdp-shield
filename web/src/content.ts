@@ -62,7 +62,7 @@ export const RESULTS: { name: string; shield: number; presidio: number | null }[
   { name: "GSTIN", shield: 100, presidio: 96.7 },
   { name: "PAN", shield: 90, presidio: 90 },
   { name: "Phone", shield: 90, presidio: 100 },
-  { name: "Voter ID", shield: 0, presidio: 100 },
+  { name: "Voter ID", shield: 66.7, presidio: 100 },
 ];
 
 export const API = "https://dpdp-shield-i1vw.onrender.com";

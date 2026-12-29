@@ -251,7 +251,7 @@ export default function Developers() {
             <ul>
               <li>Send your AI only {c("text")}, never the whole response or the original message.</li>
               <li>
-                Expect some misses. In our test it found 92% of IDs, so about 1 in 12 got through. Do not make it your
+                Expect some misses. In our test it found 92% of IDs, so about 1 in 13 got through. Do not make it your
                 only protection.
               </li>
               <li>It was tested on made-up messages only, so check it on your own kind of text first.</li>

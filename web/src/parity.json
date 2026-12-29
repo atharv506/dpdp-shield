@@ -4392,6 +4392,927 @@
   "last4": "My contact email is priya740@example.com; please update the shipping notice."
  },
  {
+  "text": "bhai mera chunav card DWT2446700 hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 22,
+    "end": 32,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:chunav card"
+    ]
+   }
+  ],
+  "token": "bhai mera chunav card <IN_VOTER_1> hai",
+  "mask": "bhai mera chunav card XXXXXXXXXX hai",
+  "last4": "bhai mera chunav card XXXXXX6700 hai"
+ },
+ {
+  "text": "chunav card no VLT0472990 note kar lo",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 15,
+    "end": 25,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:chunav card"
+    ]
+   }
+  ],
+  "token": "chunav card no <IN_VOTER_1> note kar lo",
+  "mask": "chunav card no XXXXXXXXXX note kar lo",
+  "last4": "chunav card no XXXXXX2990 note kar lo"
+ },
+ {
+  "text": "mera chunaav pehchan patra AOY3240244 hai, form bhar do",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 27,
+    "end": 37,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:pehchan patra"
+    ]
+   }
+  ],
+  "token": "mera chunaav pehchan patra <IN_VOTER_1> hai, form bhar do",
+  "mask": "mera chunaav pehchan patra XXXXXXXXXX hai, form bhar do",
+  "last4": "mera chunaav pehchan patra XXXXXX0244 hai, form bhar do"
+ },
+ {
+  "text": "election id GGF4208561 se verification ho jayega kya",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 12,
+    "end": 22,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:election id"
+    ]
+   }
+  ],
+  "token": "election id <IN_VOTER_1> se verification ho jayega kya",
+  "mask": "election id XXXXXXXXXX se verification ho jayega kya",
+  "last4": "election id XXXXXX8561 se verification ho jayega kya"
+ },
+ {
+  "text": "election id bhej raha hu ZWD3779486",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 25,
+    "end": 35,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:election id"
+    ]
+   }
+  ],
+  "token": "election id bhej raha hu <IN_VOTER_1>",
+  "mask": "election id bhej raha hu XXXXXXXXXX",
+  "last4": "election id bhej raha hu XXXXXX9486"
+ },
+ {
+  "text": "mera election card ka number HPW8550274 hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 29,
+    "end": 39,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:election card"
+    ]
+   }
+  ],
+  "token": "mera election card ka number <IN_VOTER_1> hai",
+  "mask": "mera election card ka number XXXXXXXXXX hai",
+  "last4": "mera election card ka number XXXXXX0274 hai"
+ },
+ {
+  "text": "voting card EOS6345753 hai mera, address update karna hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 12,
+    "end": 22,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voting card"
+    ]
+   }
+  ],
+  "token": "voting card <IN_VOTER_1> hai mera, address update karna hai",
+  "mask": "voting card XXXXXXXXXX hai mera, address update karna hai",
+  "last4": "voting card XXXXXX5753 hai mera, address update karna hai"
+ },
+ {
+  "text": "bhaiya voting card number MAB7953159 check kar do",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 26,
+    "end": 36,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voting card"
+    ]
+   }
+  ],
+  "token": "bhaiya voting card number <IN_VOTER_1> check kar do",
+  "mask": "bhaiya voting card number XXXXXXXXXX check kar do",
+  "last4": "bhaiya voting card number XXXXXX3159 check kar do"
+ },
+ {
+  "text": "papa ka voter card UOW2595425 hai aur mummy ka YAU8878554",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 19,
+    "end": 29,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   },
+   {
+    "type": "IN_VOTER",
+    "start": 47,
+    "end": 57,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "papa ka voter card <IN_VOTER_1> hai aur mummy ka <IN_VOTER_2>",
+  "mask": "papa ka voter card XXXXXXXXXX hai aur mummy ka XXXXXXXXXX",
+  "last4": "papa ka voter card XXXXXX5425 hai aur mummy ka XXXXXX8554"
+ },
+ {
+  "text": "voterid BWO1543356 upload kar diya",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 8,
+    "end": 18,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "voterid <IN_VOTER_1> upload kar diya",
+  "mask": "voterid XXXXXXXXXX upload kar diya",
+  "last4": "voterid XXXXXX3356 upload kar diya"
+ },
+ {
+  "text": "votar id PLA2158778 hai sir",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 9,
+    "end": 19,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:votar"
+    ]
+   }
+  ],
+  "token": "votar id <IN_VOTER_1> hai sir",
+  "mask": "votar id XXXXXXXXXX hai sir",
+  "last4": "votar id XXXXXX8778 hai sir"
+ },
+ {
+  "text": "mera vooter card GVR0007216 kho gaya, duplicate chahiye",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 17,
+    "end": 27,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:vooter"
+    ]
+   }
+  ],
+  "token": "mera vooter card <IN_VOTER_1> kho gaya, duplicate chahiye",
+  "mask": "mera vooter card XXXXXXXXXX kho gaya, duplicate chahiye",
+  "last4": "mera vooter card XXXXXX7216 kho gaya, duplicate chahiye"
+ },
+ {
+  "text": "pehchan patra number IBE5127434 hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 21,
+    "end": 31,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:pehchan patra"
+    ]
+   }
+  ],
+  "token": "pehchan patra number <IN_VOTER_1> hai",
+  "mask": "pehchan patra number XXXXXXXXXX hai",
+  "last4": "pehchan patra number XXXXXX7434 hai"
+ },
+ {
+  "text": "pehchaan patra AKK1185268 ka photo bhej diya hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 15,
+    "end": 25,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:pehchaan patra"
+    ]
+   }
+  ],
+  "token": "pehchaan patra <IN_VOTER_1> ka photo bhej diya hai",
+  "mask": "pehchaan patra XXXXXXXXXX ka photo bhej diya hai",
+  "last4": "pehchaan patra XXXXXX5268 ka photo bhej diya hai"
+ },
+ {
+  "text": "matdaan ke liye mera card AAD7176529 chalega kya",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 26,
+    "end": 36,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:matdaan"
+    ]
+   }
+  ],
+  "token": "matdaan ke liye mera card <IN_VOTER_1> chalega kya",
+  "mask": "matdaan ke liye mera card XXXXXXXXXX chalega kya",
+  "last4": "matdaan ke liye mera card XXXXXX6529 chalega kya"
+ },
+ {
+  "text": "matdata pehchan patra UNF6353602 mein naam galat hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 22,
+    "end": 32,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:matdata"
+    ]
+   }
+  ],
+  "token": "matdata pehchan patra <IN_VOTER_1> mein naam galat hai",
+  "mask": "matdata pehchan patra XXXXXXXXXX mein naam galat hai",
+  "last4": "matdata pehchan patra XXXXXX3602 mein naam galat hai"
+ },
+ {
+  "text": "EPIC number ZWH8397420 daal ke status dekho",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 12,
+    "end": 22,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:epic"
+    ]
+   }
+  ],
+  "token": "EPIC number <IN_VOTER_1> daal ke status dekho",
+  "mask": "EPIC number XXXXXXXXXX daal ke status dekho",
+  "last4": "EPIC number XXXXXX7420 daal ke status dekho"
+ },
+ {
+  "text": "mera epic WAV9518975 hai, booth kaunsa hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 10,
+    "end": 20,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:epic"
+    ]
+   }
+  ],
+  "token": "mera epic <IN_VOTER_1> hai, booth kaunsa hai",
+  "mask": "mera epic XXXXXXXXXX hai, booth kaunsa hai",
+  "last4": "mera epic XXXXXX8975 hai, booth kaunsa hai"
+ },
+ {
+  "text": "vote dene ke liye card JJF6411624 le jana hai kya",
+  "entities": [],
+  "token": "vote dene ke liye card JJF6411624 le jana hai kya",
+  "mask": "vote dene ke liye card JJF6411624 le jana hai kya",
+  "last4": "vote dene ke liye card JJF6411624 le jana hai kya"
+ },
+ {
+  "text": "BLO ne bola IWX0239732 list mein nahi hai",
+  "entities": [],
+  "token": "BLO ne bola IWX0239732 list mein nahi hai",
+  "mask": "BLO ne bola IWX0239732 list mein nahi hai",
+  "last4": "BLO ne bola IWX0239732 list mein nahi hai"
+ },
+ {
+  "text": "booth pe RVY3864927 dikhaya to naam nahi mila",
+  "entities": [],
+  "token": "booth pe RVY3864927 dikhaya to naam nahi mila",
+  "mask": "booth pe RVY3864927 dikhaya to naam nahi mila",
+  "last4": "booth pe RVY3864927 dikhaya to naam nahi mila"
+ },
+ {
+  "text": "sir mera id proof CEX2768332 hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 18,
+    "end": 28,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:id proof"
+    ]
+   }
+  ],
+  "token": "sir mera id proof <IN_VOTER_1> hai",
+  "mask": "sir mera id proof XXXXXXXXXX hai",
+  "last4": "sir mera id proof XXXXXX8332 hai"
+ },
+ {
+  "text": "id proof ke liye WPY8151008 le lo",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 17,
+    "end": 27,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:id proof"
+    ]
+   }
+  ],
+  "token": "id proof ke liye <IN_VOTER_1> le lo",
+  "mask": "id proof ke liye XXXXXXXXXX le lo",
+  "last4": "id proof ke liye XXXXXX1008 le lo"
+ },
+ {
+  "text": "UVI6735202 ye mera election wala card hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 0,
+    "end": 10,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:election wala"
+    ]
+   }
+  ],
+  "token": "<IN_VOTER_1> ye mera election wala card hai",
+  "mask": "XXXXXXXXXX ye mera election wala card hai",
+  "last4": "XXXXXX5202 ye mera election wala card hai"
+ },
+ {
+  "text": "XOY4278060 is my election photo identity card number",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 0,
+    "end": 10,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:election photo"
+    ]
+   }
+  ],
+  "token": "<IN_VOTER_1> is my election photo identity card number",
+  "mask": "XXXXXXXXXX is my election photo identity card number",
+  "last4": "XXXXXX8060 is my election photo identity card number"
+ },
+ {
+  "text": "My electoral card number is CXB2941127",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 28,
+    "end": 38,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:electoral"
+    ]
+   }
+  ],
+  "token": "My electoral card number is <IN_VOTER_1>",
+  "mask": "My electoral card number is XXXXXXXXXX",
+  "last4": "My electoral card number is XXXXXX1127"
+ },
+ {
+  "text": "Electoral roll search for CXJ9922416 shows no result.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 26,
+    "end": 36,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:electoral"
+    ]
+   }
+  ],
+  "token": "Electoral roll search for <IN_VOTER_1> shows no result.",
+  "mask": "Electoral roll search for XXXXXXXXXX shows no result.",
+  "last4": "Electoral roll search for XXXXXX2416 shows no result."
+ },
+ {
+  "text": "Please check my name in the electoral roll, EPIC BAZ2543099.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 49,
+    "end": 59,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:electoral"
+    ]
+   }
+  ],
+  "token": "Please check my name in the electoral roll, EPIC <IN_VOTER_1>.",
+  "mask": "Please check my name in the electoral roll, EPIC XXXXXXXXXX.",
+  "last4": "Please check my name in the electoral roll, EPIC XXXXXX3099."
+ },
+ {
+  "text": "My voter's card ZCF6956625 has the wrong date of birth.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 16,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "My voter's card <IN_VOTER_1> has the wrong date of birth.",
+  "mask": "My voter's card XXXXXXXXXX has the wrong date of birth.",
+  "last4": "My voter's card XXXXXX6625 has the wrong date of birth."
+ },
+ {
+  "text": "Voter identity card: HGC2946693",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 21,
+    "end": 31,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "Voter identity card: <IN_VOTER_1>",
+  "mask": "Voter identity card: XXXXXXXXXX",
+  "last4": "Voter identity card: XXXXXX6693"
+ },
+ {
+  "text": "I want to change the address on my election card HII8833555.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 49,
+    "end": 59,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:election card"
+    ]
+   }
+  ],
+  "token": "I want to change the address on my election card <IN_VOTER_1>.",
+  "mask": "I want to change the address on my election card XXXXXXXXXX.",
+  "last4": "I want to change the address on my election card XXXXXX3555."
+ },
+ {
+  "text": "Elector ID GAG0500627 is linked to my old constituency.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 11,
+    "end": 21,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:elector id"
+    ]
+   }
+  ],
+  "token": "Elector ID <IN_VOTER_1> is linked to my old constituency.",
+  "mask": "Elector ID XXXXXXXXXX is linked to my old constituency.",
+  "last4": "Elector ID XXXXXX0627 is linked to my old constituency."
+ },
+ {
+  "text": "Here is my voters id MWE5709179 for the SIM card.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 21,
+    "end": 31,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "Here is my voters id <IN_VOTER_1> for the SIM card.",
+  "mask": "Here is my voters id XXXXXXXXXX for the SIM card.",
+  "last4": "Here is my voters id XXXXXX9179 for the SIM card."
+ },
+ {
+  "text": "The polling officer could not find VIC5928190 on the list.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 35,
+    "end": 45,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:polling"
+    ]
+   }
+  ],
+  "token": "The polling officer could not find <IN_VOTER_1> on the list.",
+  "mask": "The polling officer could not find XXXXXXXXXX on the list.",
+  "last4": "The polling officer could not find XXXXXX8190 on the list."
+ },
+ {
+  "text": "Identity proof submitted: IXU9876141",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 26,
+    "end": 36,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:identity proof"
+    ]
+   }
+  ],
+  "token": "Identity proof submitted: <IN_VOTER_1>",
+  "mask": "Identity proof submitted: XXXXXXXXXX",
+  "last4": "Identity proof submitted: XXXXXX6141"
+ },
+ {
+  "text": "Form 8 correction for SRG0985584 is still pending.",
+  "entities": [],
+  "token": "Form 8 correction for SRG0985584 is still pending.",
+  "mask": "Form 8 correction for SRG0985584 is still pending.",
+  "last4": "Form 8 correction for SRG0985584 is still pending."
+ },
+ {
+  "text": "NVSP portal shows KIG0645031 as inactive",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 18,
+    "end": 28,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:nvsp"
+    ]
+   }
+  ],
+  "token": "NVSP portal shows <IN_VOTER_1> as inactive",
+  "mask": "NVSP portal shows XXXXXXXXXX as inactive",
+  "last4": "NVSP portal shows XXXXXX5031 as inactive"
+ },
+ {
+  "text": "मेरा वोटर कार्ड DGV3462055 है।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 16,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:वोटर"
+    ]
+   }
+  ],
+  "token": "मेरा वोटर कार्ड <IN_VOTER_1> है।",
+  "mask": "मेरा वोटर कार्ड XXXXXXXXXX है।",
+  "last4": "मेरा वोटर कार्ड XXXXXX2055 है।"
+ },
+ {
+  "text": "वोटर आईडी नंबर QLR7244245 से लिंक करें",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 15,
+    "end": 25,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:वोटर"
+    ]
+   }
+  ],
+  "token": "वोटर आईडी नंबर <IN_VOTER_1> से लिंक करें",
+  "mask": "वोटर आईडी नंबर XXXXXXXXXX से लिंक करें",
+  "last4": "वोटर आईडी नंबर XXXXXX4245 से लिंक करें"
+ },
+ {
+  "text": "मेरा चुनाव कार्ड XXH6005817 खो गया है।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 17,
+    "end": 27,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:चुनाव कार्ड"
+    ]
+   }
+  ],
+  "token": "मेरा चुनाव कार्ड <IN_VOTER_1> खो गया है।",
+  "mask": "मेरा चुनाव कार्ड XXXXXXXXXX खो गया है।",
+  "last4": "मेरा चुनाव कार्ड XXXXXX5817 खो गया है।"
+ },
+ {
+  "text": "चुनाव पहचान पत्र WIS8377588 में पता बदलना है।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 17,
+    "end": 27,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:पहचान पत्र"
+    ]
+   }
+  ],
+  "token": "चुनाव पहचान पत्र <IN_VOTER_1> में पता बदलना है।",
+  "mask": "चुनाव पहचान पत्र XXXXXXXXXX में पता बदलना है।",
+  "last4": "चुनाव पहचान पत्र XXXXXX7588 में पता बदलना है।"
+ },
+ {
+  "text": "निर्वाचन कार्ड संख्या YOE2257067 दर्ज करें।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 22,
+    "end": 32,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:निर्वाचन"
+    ]
+   }
+  ],
+  "token": "निर्वाचन कार्ड संख्या <IN_VOTER_1> दर्ज करें।",
+  "mask": "निर्वाचन कार्ड संख्या XXXXXXXXXX दर्ज करें।",
+  "last4": "निर्वाचन कार्ड संख्या XXXXXX7067 दर्ज करें।"
+ },
+ {
+  "text": "मेरा निर्वाचन पहचान पत्र JNE7098629 है।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 25,
+    "end": 35,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:निर्वाचन"
+    ]
+   }
+  ],
+  "token": "मेरा निर्वाचन पहचान पत्र <IN_VOTER_1> है।",
+  "mask": "मेरा निर्वाचन पहचान पत्र XXXXXXXXXX है।",
+  "last4": "मेरा निर्वाचन पहचान पत्र XXXXXX8629 है।"
+ },
+ {
+  "text": "पहचान पत्र संख्या YDU8674993 है",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 18,
+    "end": 28,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:पहचान पत्र"
+    ]
+   }
+  ],
+  "token": "पहचान पत्र संख्या <IN_VOTER_1> है",
+  "mask": "पहचान पत्र संख्या XXXXXXXXXX है",
+  "last4": "पहचान पत्र संख्या XXXXXX4993 है"
+ },
+ {
+  "text": "मेरा पहचान पत्र ULE3199164 जमा कर लीजिए।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 16,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:पहचान पत्र"
+    ]
+   }
+  ],
+  "token": "मेरा पहचान पत्र <IN_VOTER_1> जमा कर लीजिए।",
+  "mask": "मेरा पहचान पत्र XXXXXXXXXX जमा कर लीजिए।",
+  "last4": "मेरा पहचान पत्र XXXXXX9164 जमा कर लीजिए।"
+ },
+ {
+  "text": "मतदान के लिए कार्ड DHG7014066 मान्य है क्या?",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 19,
+    "end": 29,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदान"
+    ]
+   }
+  ],
+  "token": "मतदान के लिए कार्ड <IN_VOTER_1> मान्य है क्या?",
+  "mask": "मतदान के लिए कार्ड XXXXXXXXXX मान्य है क्या?",
+  "last4": "मतदान के लिए कार्ड XXXXXX4066 मान्य है क्या?"
+ },
+ {
+  "text": "मतदाता सूची में VFH5252678 नहीं मिल रहा।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 16,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदाता"
+    ]
+   }
+  ],
+  "token": "मतदाता सूची में <IN_VOTER_1> नहीं मिल रहा।",
+  "mask": "मतदाता सूची में XXXXXXXXXX नहीं मिल रहा।",
+  "last4": "मतदाता सूची में XXXXXX2678 नहीं मिल रहा।"
+ },
+ {
+  "text": "इपिक नंबर ZOM8753218 गलत दिखा रहा है",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 10,
+    "end": 20,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:इपिक"
+    ]
+   }
+  ],
+  "token": "इपिक नंबर <IN_VOTER_1> गलत दिखा रहा है",
+  "mask": "इपिक नंबर XXXXXXXXXX गलत दिखा रहा है",
+  "last4": "इपिक नंबर XXXXXX3218 गलत दिखा रहा है"
+ },
+ {
+  "text": "ye lo DTO9791553",
+  "entities": [],
+  "token": "ye lo DTO9791553",
+  "mask": "ye lo DTO9791553",
+  "last4": "ye lo DTO9791553"
+ },
+ {
+  "text": "NJN0443376 check karke batao",
+  "entities": [],
+  "token": "NJN0443376 check karke batao",
+  "mask": "NJN0443376 check karke batao",
+  "last4": "NJN0443376 check karke batao"
+ },
+ {
+  "text": "order ABD4821907 kab tak aayega",
+  "entities": [],
+  "token": "order ABD4821907 kab tak aayega",
+  "mask": "order ABD4821907 kab tak aayega",
+  "last4": "order ABD4821907 kab tak aayega"
+ },
+ {
+  "text": "mera parcel QWE7305518 abhi tak nahi mila",
+  "entities": [],
+  "token": "mera parcel QWE7305518 abhi tak nahi mila",
+  "mask": "mera parcel QWE7305518 abhi tak nahi mila",
+  "last4": "mera parcel QWE7305518 abhi tak nahi mila"
+ },
+ {
+  "text": "AWB number DLV2098451 track nahi ho raha",
+  "entities": [],
+  "token": "AWB number DLV2098451 track nahi ho raha",
+  "mask": "AWB number DLV2098451 track nahi ho raha",
+  "last4": "AWB number DLV2098451 track nahi ho raha"
+ },
+ {
+  "text": "Your ticket number TKT6619204 has been raised.",
+  "entities": [],
+  "token": "Your ticket number TKT6619204 has been raised.",
+  "mask": "Your ticket number TKT6619204 has been raised.",
+  "last4": "Your ticket number TKT6619204 has been raised."
+ },
+ {
+  "text": "Invoice INV4400718 is due tomorrow.",
+  "entities": [],
+  "token": "Invoice INV4400718 is due tomorrow.",
+  "mask": "Invoice INV4400718 is due tomorrow.",
+  "last4": "Invoice INV4400718 is due tomorrow."
+ },
+ {
+  "text": "Booking reference PNX8123406 is confirmed for Sunday.",
+  "entities": [],
+  "token": "Booking reference PNX8123406 is confirmed for Sunday.",
+  "mask": "Booking reference PNX8123406 is confirmed for Sunday.",
+  "last4": "Booking reference PNX8123406 is confirmed for Sunday."
+ },
+ {
+  "text": "delivery boy ko code SHP1186402 bata dena",
+  "entities": [],
+  "token": "delivery boy ko code SHP1186402 bata dena",
+  "mask": "delivery boy ko code SHP1186402 bata dena",
+  "last4": "delivery boy ko code SHP1186402 bata dena"
+ },
+ {
+  "text": "election duty ka travel bill BIL2045517 pass kar do",
+  "entities": [],
+  "token": "election duty ka travel bill BIL2045517 pass kar do",
+  "mask": "election duty ka travel bill BIL2045517 pass kar do",
+  "last4": "election duty ka travel bill BIL2045517 pass kar do"
+ },
+ {
+  "text": "college election ka poster order PRT9034412 cancel karo",
+  "entities": [],
+  "token": "college election ka poster order PRT9034412 cancel karo",
+  "mask": "college election ka poster order PRT9034412 cancel karo",
+  "last4": "college election ka poster order PRT9034412 cancel karo"
+ },
+ {
+  "text": "Your vote for team code TMX4410982 has been counted.",
+  "entities": [],
+  "token": "Your vote for team code TMX4410982 has been counted.",
+  "mask": "Your vote for team code TMX4410982 has been counted.",
+  "last4": "Your vote for team code TMX4410982 has been counted."
+ },
+ {
+  "text": "exam roll number JEE2207815 ka result aaya kya",
+  "entities": [],
+  "token": "exam roll number JEE2207815 ka result aaya kya",
+  "mask": "exam roll number JEE2207815 ka result aaya kya",
+  "last4": "exam roll number JEE2207815 ka result aaya kya"
+ },
+ {
   "text": "",
   "entities": [],
   "token": "",

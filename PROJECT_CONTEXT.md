@@ -40,6 +40,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 | Date | Decision | Reason |
 | --- | --- | --- |
 | 2026-12-29 | The website has a separate developer guide at `/developers/`. Its request, response and library examples live in `web/src/examples.json`, and `tests/test_guide_examples.py` runs them against the real code | Developers need more than one code box; tested examples cannot go out of date unnoticed |
+| 2026-12-29 | Voter ID clue words include chunav card, election id, voting card, पहचान पत्र and similar, but not "election" or "चुनाव" alone | Those were most of the misses; "election duty bill BIL2045517" must not be flagged |
 | 2026-12-29 | Website design: a chat window beside what the AI receives; orange always means private, teal means masked; one light theme; Anek font (Latin and Devanagari). Page text and numbers are in `web/src/content.ts` | Atharv rejected the earlier yellow design; the working demo is the most convincing thing to show first |
 | 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
 | 2026-12-29 | Atharv writes Python parts only; Claude writes the frontend | Their choice |
@@ -104,7 +105,7 @@ dpdp-shield/
 ├── LICENSE                   MIT
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
-├── benchmark/                templates.txt + messy.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
+├── benchmark/                templates.txt + messy.txt + voter.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
 ├── examples/safe_chat.py     mask a message, ask a pretend AI, restore the reply
 ├── src/dpdp_shield/
 │   ├── __init__.py           public API: redact, restore, find_entities, Entity, MODES, RedactResult, __version__
@@ -207,9 +208,22 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] Dev result: Presidio ties on Aadhaar, GSTIN and voter ID; it has more false alarms on phone and PAN, and no recognizer for UPI, IFSC or Indian bank accounts. Dev numbers favour us, since we fixed our detectors on them
 - [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 73a1d30); results below
 - [x] Results published in the README
+- [x] Voter ID fix: more clue words, 67 new messages, second test run (0/1 -> 2/3 slots)
 - [x] Speed per message on the dev split (`python -m benchmark.speed`, `time_each` written by Atharv): shield p50 0.023 ms, p95 0.049 ms; Presidio p50 4.187 ms, p95 8.268 ms (Windows laptop). Presidio also runs a spaCy model, so it does more work
 
-#### Test split results (2026-12-29)
+#### Second test run, after the voter ID fix (2026-12-29, current published numbers)
+
+73 templates x 10 copies. First run had one voter ID template, missed (0%). Added `benchmark/voter.txt` (67 messages: 61 dev, 6 test), then clue words chosen from dev misses only; voter dev recall there 0.294 -> 0.882. The test was run once per tool after that. Failing test messages were not looked at. Claude wrote both the messages and the clue words, so messages from someone else would be a fairer test.
+
+| | Shield recall | Shield precision | Presidio recall | Presidio precision |
+| --- | --- | --- | --- | --- |
+| IN_VOTER (3 slots) | 0.667 | 1.000 | 1.000 | 0.429 |
+| All types (76 slots) | 0.921 | 0.986 | 0.458 | 0.866 |
+| Only the 5 types Presidio supports (37 slots) | 0.919 | 1.000 | 0.941 | 0.866 |
+
+Other types are unchanged. Presidio's false alarms went from 14 to 54: 40 come from 4 look-alike templates in `voter.txt`.
+
+#### First test run (2026-12-29)
 
 Tidy and messy messages together. "Slots" is the number of different places an ID appears; each was filled 10 times.
 
@@ -266,7 +280,7 @@ Build each like `aadhaar.py`: pattern + check + context words, with tests and sy
 | Phone (`IN_PHONE`) | 10 digits starting 6/7/8/9, optional +91 / 91 / 0 | Strip spaces and dashes first | Amounts, OTPs |
 | GSTIN (`IN_GSTIN`) | 15 chars: 2-digit state code, PAN, entity number, usually Z, check char | Embedded PAN valid; check char via python-stdnum | Invoice numbers |
 | IFSC (`IN_IFSC`) | 11 chars: 4-letter bank code, `0`, 6-char branch | 5th char is 0 | Rare |
-| Voter ID (`IN_VOTER`) | 3 letters + 7 digits | No checksum, so **require** a context word (voter, EPIC) | Many codes |
+| Voter ID (`IN_VOTER`) | 3 letters + 7 digits | No checksum, so **require** a context word (voter, EPIC, chunav card, election id, पहचान पत्र) | Many codes |
 | Bank account | Varies | Only near a/c, account, khata, IFSC | Any long number |
 
 - Hinglish context words to start with: aadhar, aadhaar, adhar, aadhaar card, pan card, pan no, mera number, mobile no, call karo, upi id, gpay, phonepe, paise bhej, khata, account no, voter card.

@@ -2,7 +2,7 @@
 
 Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model.
 
-> **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 91.9% of the IDs with 98.6% precision; see [Results](#results).
+> **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 92.1% of the IDs with 98.6% precision; see [Results](#results).
 
 ## Why
 
@@ -106,18 +106,18 @@ docker run --rm -p 8000:8000 dpdp-shield     # then open http://127.0.0.1:8000/d
 
 Microsoft Presidio is a good free tool for finding personal data, but it has no built-in detector for UPI IDs, IFSC codes or Indian bank accounts. DPDP Shield covers all three.
 
-Both tools were tested on 67 held-out Hinglish, Hindi and English message templates, each filled with 10 sets of made-up values (670 messages).
+Both tools were tested on 73 held-out Hinglish, Hindi and English message templates, each filled with 10 sets of made-up values (730 messages).
 
 | | DPDP Shield | Presidio |
 | --- | --- | --- |
-| **All 8 types:** recall | **91.9%** | 44.3% |
-| **All 8 types:** precision | **98.6%** | 95.9% |
-| **Only the 5 types Presidio supports:** recall | 91.4% | **93.7%** |
-| **Only the 5 types Presidio supports:** precision | **100%** | 95.9% |
+| **All 8 types:** recall | **92.1%** | 45.8% |
+| **All 8 types:** precision | **98.6%** | 86.6% |
+| **Only the 5 types Presidio supports:** recall | 91.9% | **94.1%** |
+| **Only the 5 types Presidio supports:** precision | **100%** | 86.6% |
 
 Recall is the share of real IDs that were found (a miss is a leak). Precision is the share of flagged items that really were IDs.
 
-On the 5 types both tools support, Presidio found slightly more but raised 14 false alarms against 0.
+On the 5 types both tools support, Presidio found slightly more but raised 54 false alarms against 0. 40 of those come from 4 look-alike messages (such as order and ticket codes) that we added to test voter IDs.
 
 **Speed** for one short message, on a Windows laptop:
 
@@ -139,14 +139,14 @@ This is not a like-for-like race: Presidio also runs a language model on each me
 | PAN | 10 | 90.0% | 100% | 90.0% | 100% |
 | Phone | 10 | 90.0% | 100% | 100% | 87.7% |
 | GSTIN | 6 | 100% | 100% | 96.7% | 100% |
-| Voter ID | 1 | 0% | - | 100% | 100% |
+| Voter ID | 3 | 66.7% | 100% | 100% | 42.9% |
 | UPI | 7 | 100% | 100% | not supported | - |
 | IFSC | 13 | 92.3% | 100% | not supported | - |
 | Bank account | 19 | 89.5% | 94.4% | not supported | - |
 
 </details>
 
-**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has a single template, so its 0% is one missed message pattern. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
+**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has only 3 slots. In the first test run it had 1, which we missed (0%). We then wrote more voter ID messages, added clue words using the practice ones only, and ran the test again. The same author wrote the new messages and the clue words, so that score may flatter us. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
 
 To run the benchmark on the practice (dev) messages:
 

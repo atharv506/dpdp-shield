@@ -77,6 +77,11 @@ def found(text):
         ("ifsc TEST1123456", []),
         # Voter ID
         ("voter card ABC1234567", [("IN_VOTER", "ABC1234567")]),
+        ("mera chunav card ABC1234567 hai", [("IN_VOTER", "ABC1234567")]),
+        ("election id ABC1234567", [("IN_VOTER", "ABC1234567")]),
+        ("मेरा पहचान पत्र ABC1234567", [("IN_VOTER", "ABC1234567")]),
+        ("election duty ka bill BIL2045517", []),
+        ("order ABC1234567 kab aayega", []),
         ("order ABC1234567", []),
         # Bank account
         ("mera khata 12345678901234", [("IN_BANK_ACCOUNT", "12345678901234")]),

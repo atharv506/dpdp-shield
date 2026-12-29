@@ -18,7 +18,16 @@ from dpdp_shield.detectors._common import (
 from dpdp_shield.entities import Entity
 
 ENTITY_TYPE = "IN_VOTER"
-CONTEXT_WORDS = ("voter", "epic", "election card", "matdata", "मतदाता", "वोटर")
+# "election" and "चुनाव" alone are left out: "election duty bill BIL2045517" is not an ID.
+CONTEXT_WORDS = (
+    "voter", "votar", "vooter", "voting card", "voting id", "epic", "इपिक",
+    "election card", "election id", "election photo", "election wala",
+    "elector id", "electoral", "polling", "nvsp",
+    "chunav card", "chunaav card", "chunav id", "chunaav id",
+    "matdata", "matdaan", "pehchan patra", "pehchaan patra",
+    "id proof", "identity proof",
+    "वोटर", "मतदाता", "मतदान", "निर्वाचन", "चुनाव कार्ड", "पहचान पत्र",
+)  # fmt: skip
 
 _VOTER_RE = re.compile(r"(?<![A-Z0-9])[A-Z]{3}[ \-]?[0-9]{7}(?![A-Z0-9])", re.IGNORECASE | re.ASCII)
 _CONTEXT_RE = context_regex(CONTEXT_WORDS)

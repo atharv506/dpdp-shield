@@ -1,0 +1,69 @@
+# Voter ID messages, one per line, added after the first test run (it had only one).
+# Written by Claude before the detector was changed. The codes typed in full are look-alikes that must NOT be flagged.
+bhai mera chunav card {VOTER} hai
+chunav card no {VOTER} note kar lo
+mera chunaav pehchan patra {VOTER} hai, form bhar do
+election id {VOTER} se verification ho jayega kya
+election id bhej raha hu {VOTER}
+mera election card ka number {VOTER} hai
+voting card {VOTER} hai mera, address update karna hai
+bhaiya voting card number {VOTER} check kar do
+papa ka voter card {VOTER} hai aur mummy ka {VOTER}
+voterid {VOTER} upload kar diya
+votar id {VOTER} hai sir
+mera vooter card {VOTER} kho gaya, duplicate chahiye
+pehchan patra number {VOTER} hai
+pehchaan patra {VOTER} ka photo bhej diya hai
+matdaan ke liye mera card {VOTER} chalega kya
+matdata pehchan patra {VOTER} mein naam galat hai
+EPIC number {VOTER} daal ke status dekho
+epic no. {VOTER} not found aa raha hai
+mera epic {VOTER} hai, booth kaunsa hai
+vote dene ke liye card {VOTER} le jana hai kya
+BLO ne bola {VOTER} list mein nahi hai
+booth pe {VOTER} dikhaya to naam nahi mila
+sir mera id proof {VOTER} hai
+id proof ke liye {VOTER} le lo
+{VOTER} ye mera election wala card hai
+{VOTER} is my election photo identity card number
+My electoral card number is {VOTER}
+Electoral roll search for {VOTER} shows no result.
+Please check my name in the electoral roll, EPIC {VOTER}.
+My voter's card {VOTER} has the wrong date of birth.
+Voter identity card: {VOTER}
+I want to change the address on my election card {VOTER}.
+Elector ID {VOTER} is linked to my old constituency.
+Here is my voters id {VOTER} for the SIM card.
+Can I vote if my card {VOTER} is damaged?
+The polling officer could not find {VOTER} on the list.
+Identity proof submitted: {VOTER}
+Form 8 correction for {VOTER} is still pending.
+NVSP portal shows {VOTER} as inactive
+मेरा वोटर कार्ड {VOTER} है।
+वोटर आईडी नंबर {VOTER} से लिंक करें
+मेरा चुनाव कार्ड {VOTER} खो गया है।
+चुनाव पहचान पत्र {VOTER} में पता बदलना है।
+निर्वाचन कार्ड संख्या {VOTER} दर्ज करें।
+मेरा निर्वाचन पहचान पत्र {VOTER} है।
+पहचान पत्र संख्या {VOTER} है
+मेरा पहचान पत्र {VOTER} जमा कर लीजिए।
+मतदान के लिए कार्ड {VOTER} मान्य है क्या?
+मतदाता सूची में {VOTER} नहीं मिल रहा।
+इपिक नंबर {VOTER} गलत दिखा रहा है
+ye lo {VOTER}
+{VOTER} check karke batao
+order ABD4821907 kab tak aayega
+mera parcel QWE7305518 abhi tak nahi mila
+AWB number DLV2098451 track nahi ho raha
+complaint no CMP5510923 ka status batao
+Your ticket number TKT6619204 has been raised.
+Invoice INV4400718 is due tomorrow.
+Coupon code WIN2025001 apply nahi ho raha
+Booking reference PNX8123406 is confirmed for Sunday.
+मेरा ऑर्डर ORD3917265 कब आएगा?
+शिकायत संख्या REF7752031 का जवाब नहीं मिला
+delivery boy ko code SHP1186402 bata dena
+election duty ka travel bill BIL2045517 pass kar do
+college election ka poster order PRT9034412 cancel karo
+Your vote for team code TMX4410982 has been counted.
+exam roll number JEE2207815 ka result aaya kya
