@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
-import { API, CODE, explain, NAMES, pretendAi, RESULTS, SAMPLES } from "./content";
+import { CODE, explain, NAMES, pretendAi, RESULTS, SAMPLES } from "./content";
 import { redact, restore, type Entity, type Mode } from "./shield";
+import { Code, Footer, Header } from "./ui";
 
 const MODES: { value: Mode; label: string }[] = [
   { value: "token", label: "Token" },
@@ -23,13 +24,6 @@ function withIds(text: string, entities: Entity[], draw: (e: Entity, i: number) 
 const Private = ({ children }: { children: ReactNode }) => <mark>{children}</mark>;
 const Masked = ({ children }: { children: string }) => (
   <span className="masked">{children.replace(/^<|>$/g, "")}</span>
-);
-
-const Logo = () => (
-  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-    <path d="M16 2 28 6.5V15c0 7.4-4.9 12.6-12 15C8.9 27.6 4 22.4 4 15V6.5Z" fill="#ffb866" />
-    <rect x="9" y="12.5" width="14" height="6" rx="1.5" fill="#0b3634" />
-  </svg>
 );
 
 const SendIcon = () => (
@@ -201,51 +195,11 @@ function Bar({ value, className }: { value: number | null; className: string }) 
   );
 }
 
-function Code() {
-  const [tab, setTab] = useState(0);
-  const [copied, setCopied] = useState(false);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(CODE[tab].code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      setCopied(false); // the browser refused; the code can still be selected by hand
-    }
-  }
-  return (
-    <div className="code">
-      <div className="tabs">
-        {CODE.map((c, i) => (
-          <button key={c.label} aria-pressed={tab === i} onClick={() => setTab(i)}>
-            {c.label}
-          </button>
-        ))}
-        <button className="copy" onClick={copy}>
-          {copied ? "Copied" : "Copy"}
-        </button>
-      </div>
-      <pre tabIndex={0}>
-        <code>{CODE[tab].code}</code>
-      </pre>
-    </div>
-  );
-}
-
 export default function App() {
   return (
     <>
       <div className="top">
-        <header>
-          <a className="brand" href="#top">
-            <Logo />
-            DPDP Shield
-          </a>
-          <nav>
-            <a href="#results">Results</a>
-            <a href="#use">For developers</a>
-          </nav>
-        </header>
+        <Header />
         <div className="intro" id="top">
           <h1>Chat with AI. Keep your Aadhaar to yourself.</h1>
           <p>
@@ -296,24 +250,26 @@ export default function App() {
           <div className="text">
             <h2>Add it to your own app</h2>
             <p>
-              Use the Python library, call the web API, or plug the detectors into Presidio. The library has no
-              dependencies.
+              Mask a message, send the masked text to any AI, then restore the reply. It takes two calls, and it works
+              with ChatGPT, Claude, Gemini or your own model.
             </p>
-            <a className="button" href={`${API}/docs`}>
-              Try the API
+            <dl className="ways">
+              <dt>Python library</dt>
+              <dd>Runs inside your app with no dependencies, so messages stay on your server.</dd>
+              <dt>Web API</dt>
+              <dd>Call it from any language. Try it with made-up numbers, or run your own copy with Docker.</dd>
+              <dt>Presidio plug-in</dt>
+              <dd>Adds UPI IDs, IFSC codes and bank accounts to Microsoft Presidio.</dd>
+            </dl>
+            <a className="button" href="/developers/">
+              Read the developer guide
             </a>
-            <p className="note">The API is on a free server, so its first answer can take about a minute.</p>
           </div>
-          <Code />
+          <Code tabs={CODE} />
         </section>
       </main>
 
-      <footer>
-        <p>
-          A student project, tested on made-up messages only. It misses some IDs, and using it does not make anyone DPDP
-          compliant.
-        </p>
-      </footer>
+      <Footer />
     </>
   );
 }

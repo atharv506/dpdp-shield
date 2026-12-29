@@ -39,7 +39,8 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
-| 2026-12-29 | Website design: a chat window beside what the AI receives; orange always means private, teal means masked; one light theme; Anek font (Latin and Devanagari). Page text and numbers are in `web/src/content.ts` | Atharv rejected the first two designs; the working demo is the most convincing thing to show first |
+| 2026-12-29 | The website has a separate developer guide at `/developers/`. Its request, response and library examples live in `web/src/examples.json`, and `tests/test_guide_examples.py` runs them against the real code | Developers need more than one code box; tested examples cannot go out of date unnoticed |
+| 2026-12-29 | Website design: a chat window beside what the AI receives; orange always means private, teal means masked; one light theme; Anek font (Latin and Devanagari). Page text and numbers are in `web/src/content.ts` | Atharv rejected the earlier yellow design; the working demo is the most convincing thing to show first |
 | 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
 | 2026-12-29 | Atharv writes Python parts only; Claude writes the frontend | Their choice |
 | 2026-12-29 | Stay on Render's free plan instead of AWS's | The AWS Free plan for new accounts ends after 6 months or when its credits run out, and the app then goes offline |
@@ -120,7 +121,7 @@ dpdp-shield/
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
 │       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
 │       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
-├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (the page), src/content.ts (its text, samples and results), export_rules.py (writes rules.json and parity.json from the Python code)
+├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (home page), src/content.ts (its text, samples and results), developers/ and src/Developers.tsx (developer guide), src/examples.json (the guide's examples), src/ui.tsx (shared header, footer and code box), export_rules.py (writes rules.json and parity.json from the Python code)
 └── tests/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
@@ -129,6 +130,7 @@ dpdp-shield/
     ├── test_score.py, test_fill.py, test_run.py, test_speed.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
     ├── test_presidio.py      our detectors inside Presidio's engine; skipped if Presidio is not installed (so also in CI)
     ├── test_api.py, test_sessions.py   web API and its token-map store
+    ├── test_guide_examples.py  developer guide examples match the real API and library
     ├── test_web_rules.py     website word lists and expected answers match the Python code
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
     └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
@@ -242,6 +244,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 ### Week 6 (in progress)
 
 - [x] Website in `web/` (Vite, React, TypeScript), written by Claude
+- [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [ ] Put it online as a Render static site and add the link to the README
 
 ### Reading from week 1

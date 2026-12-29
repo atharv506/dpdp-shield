@@ -1,0 +1,29 @@
+{
+  "redact": {
+    "request": { "text": "mera pan ABCPE1234F hai, call karo 9876543210", "mode": "token" },
+    "response": {
+      "text": "mera pan <IN_PAN_1> hai, call karo <IN_PHONE_1>",
+      "entities": [
+        { "type": "IN_PAN", "start": 9, "end": 19, "score": 0.95, "reasons": ["pattern", "structure", "context:pan"] },
+        { "type": "IN_PHONE", "start": 35, "end": 45, "score": 0.95, "reasons": ["pattern", "context:call"] }
+      ],
+      "session_id": "Xw2U1HMIGT-ZRfWlkUrMVceFOFmh0Ecu"
+    }
+  },
+  "restore": {
+    "request": {
+      "text": "PAN <IN_PAN_1> note kar liya, <IN_PHONE_1> pe call karenge.",
+      "session_id": "Xw2U1HMIGT-ZRfWlkUrMVceFOFmh0Ecu"
+    },
+    "response": { "text": "PAN ABCPE1234F note kar liya, 9876543210 pe call karenge." }
+  },
+  "expired": { "status": 404, "response": { "detail": "Unknown or expired session_id" } },
+  "modes": [
+    { "mode": "token", "text": "pan <IN_PAN_1>, upi <IN_UPI_1>" },
+    { "mode": "mask", "text": "pan XXXXXXXXXX, upi XXXXX.XXXX@XXXXXX" },
+    { "mode": "last4", "text": "pan XXXXXX234F, upi XXXXX.XXXX@okaxis" }
+  ],
+  "modesInput": "pan ABCPE1234F, upi rahul.test@okaxis",
+  "library": "from dpdp_shield import redact, restore\n\nmessage = \"mera pan ABCPE1234F hai\"\n\nsafe = redact(message)          # mode=\"mask\" or \"last4\" also work\nreply = ask_ai(safe.text)       # your own AI call; sees <IN_PAN_1>\nanswer = restore(reply, safe.mapping)\n\nfor e in safe.entities:\n    print(e.type, e.start, e.end, e.score, e.reasons)",
+  "presidio": "from presidio_analyzer import AnalyzerEngine\nfrom dpdp_shield.presidio import ShieldRecognizer\n\nshield = ShieldRecognizer()\nengine = AnalyzerEngine()\nengine.registry.add_recognizer(shield)\n\nengine.analyze(\n    \"paise rahul.test@okaxis pe bhej do\",\n    language=\"en\",\n    entities=shield.supported_entities,\n)"
+}

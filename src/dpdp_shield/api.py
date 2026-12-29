@@ -27,18 +27,31 @@ ENTITY_NAMES = {
 }
 MAX_TEXT = 20_000  # characters in one request
 
-app = FastAPI(title="DPDP Shield", version=__version__)
+app = FastAPI(
+    title="DPDP Shield",
+    version=__version__,
+    description=(
+        "Masks Indian personal data in a message before you send it to an AI, and puts it back in the reply.\n\n"
+        "1. Send the message to `/v1/redact` and pass only the returned `text` to your AI.\n"
+        "2. Send the AI's reply and the `session_id` to `/v1/restore` within 10 minutes.\n\n"
+        "This is a public demo: use made-up numbers only."
+    ),
+)
 sessions = SessionStore()
 
 
 class RedactRequest(BaseModel):
-    text: str = Field(max_length=MAX_TEXT)
-    mode: Literal["token", "mask", "last4"] = "token"
+    text: str = Field(
+        max_length=MAX_TEXT, description="The message to mask.", examples=["mera pan ABCPE1234F hai, call 9876543210"]
+    )
+    mode: Literal["token", "mask", "last4"] = Field(
+        "token", description="`token` can be restored later; `mask` and `last4` cannot."
+    )
 
 
 class RestoreRequest(BaseModel):
-    text: str = Field(max_length=MAX_TEXT)
-    session_id: str
+    text: str = Field(max_length=MAX_TEXT, description="The AI's reply, with tokens in it.", examples=["Got <IN_PAN_1>"])
+    session_id: str = Field(description="The `session_id` that `/v1/redact` returned. Works for 10 minutes.")
 
 
 @app.get("/", include_in_schema=False)

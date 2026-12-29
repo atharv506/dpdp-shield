@@ -77,7 +77,7 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 ## Website
 
-`web/` is a one-page demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers.
+`web/` is a demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers. The developer guide, at `/developers/`, covers the API, the library and the Presidio plug-in.
 
 ```bash
 cd web
