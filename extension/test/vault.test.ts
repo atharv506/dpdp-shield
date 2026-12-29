@@ -27,6 +27,7 @@ test.each([
   ["[IN_PAN_7]", "[IN_PAN_7]"], // not ours
   ["MY_IN_PAN_1 x", "MY_IN_PAN_1 x"],
   ["[IN_PAN_1", "[IN_PAN_1"], // still being written
+  ["pan \\<IN_PAN_1> aur \\[IN\\_PAN\\_12\\] x", "pan ABCPE1234F aur XYZPE9876K x"], // a copied message
   ["pan <IN_PAN_1> hai", "pan ABCPE1234F hai"], // the AI changed the brackets
   ["PAN: <escape><IN_PAN_1></escape>, ok", "PAN: ABCPE1234F, ok"], // seen on the real ChatGPT
   ["PAN: <escape>[IN_PAN_12]</escape>", "PAN: XYZPE9876K"],

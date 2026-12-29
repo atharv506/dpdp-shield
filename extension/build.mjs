@@ -5,7 +5,7 @@ import { build } from "esbuild";
 rmSync("dist", { recursive: true, force: true });
 cpSync("public", "dist", { recursive: true });
 await build({
-  entryPoints: ["src/content.ts", "src/background.ts", "src/popup.ts"],
+  entryPoints: ["src/content.ts", "src/page.ts", "src/background.ts", "src/popup.ts"],
   outdir: "dist",
   bundle: true,
   format: "iife",

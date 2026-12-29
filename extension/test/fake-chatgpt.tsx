@@ -69,6 +69,19 @@ function App() {
           {window.split ? m.text.split(/(\[|\]|_| )/).map((w, k) => <span key={k}>{w}</span>) : m.text}
         </p>
       ))}
+      <button id="copy" onClick={() => navigator.clipboard.writeText(messages.at(-1)!.text)}>Copy</button>
+      <button
+        id="copy-rich"
+        onClick={() => {
+          const { text } = messages.at(-1)!;
+          const blob = (type: string, t: string) => new Blob([t], { type });
+          void navigator.clipboard.write([
+            new ClipboardItem({ "text/plain": blob("text/plain", text), "text/html": blob("text/html", `<b>${text}</b>`) }),
+          ]);
+        }}
+      >
+        Copy
+      </button>
       <button id="edit" onClick={() => setDraft("")}>Edit</button>
       {draft !== null && (
         <div>

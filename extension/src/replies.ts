@@ -93,7 +93,7 @@ function restore(node: Text, finished = false): void {
     drop(node); // the page wrote something new here
   }
   if (skip(node)) return;
-  if (node.data.includes("IN_")) {
+  if (/IN\\?_/.test(node.data)) {
     ask(node.data);
     const { text, spans, tokens } = fillIn(node.data, valueOf, finished);
     if (spans.length) put(node, { sent: node.data, real: text, sentSpans: tokens, realSpans: spans });
@@ -124,7 +124,7 @@ function settle(): void {
 function joinSplit(block: Element): void {
   const nodes = textNodes(block).filter((n) => !skip(n) && !shown.has(n));
   const text = nodes.map((n) => n.data).join("");
-  if (nodes.length < 2 || nodes.length > 2000 || !text.includes("IN_")) return;
+  if (nodes.length < 2 || nodes.length > 2000 || !/IN\\?_/.test(text)) return;
   ask(text);
   const { tokens, found } = fillIn(text, valueOf, true);
   tokens.forEach(([start, end], i) => {
@@ -161,6 +161,36 @@ function restoreAll(root: Node): void {
   else textNodes(root).forEach((n) => restore(n));
   updateButton();
 }
+
+/** The tokens in this text whose real value is gone. */
+export async function lost(text: string): Promise<string[]> {
+  const tokens = [...new Set(tokensIn(text, true))].filter((t) => !values.has(t));
+  if (!tokens.length) return [];
+  const found = (await lookUp(tokens)) ?? {};
+  for (const [token, value] of Object.entries(found)) values.set(token, value);
+  return tokens.filter((t) => !values.has(t));
+}
+
+/** Copy with real values. False means there was nothing to change, so the page should copy as usual. */
+async function copy(texts: Record<string, string>): Promise<boolean> {
+  if (showSent) return false; // the user is looking at what ChatGPT got, so copy that
+  await lost(Object.values(texts).join("\n"));
+  let changed = false;
+  const blobs = Object.entries(texts).map(([type, text]) => {
+    const filled = fillIn(text, valueOf, true);
+    changed ||= filled.found.length > 0;
+    return [type, new Blob([filled.text], { type })];
+  });
+  if (changed) await navigator.clipboard.write([new ClipboardItem(Object.fromEntries(blobs))]);
+  return changed;
+}
+
+document.addEventListener("dpdp-shield-copy", (event) => {
+  const { id, texts } = JSON.parse((event as CustomEvent<string>).detail);
+  const answer = (ok: boolean) =>
+    document.dispatchEvent(new CustomEvent("dpdp-shield-copied", { detail: JSON.stringify({ id, ok }) }));
+  copy(texts).then(answer, () => answer(false));
+});
 
 /** Start watching the page. `ask` gets real values from the background script. */
 export async function watch(ask: typeof lookUp): Promise<void> {

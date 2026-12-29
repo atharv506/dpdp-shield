@@ -79,7 +79,7 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 ## ChatGPT extension (early version)
 
-`extension/` is a Chrome extension. When you press Enter or Send on chatgpt.com, it masks the message first, so ChatGPT is sent `[IN_PAN_1]` instead of the PAN. In the reply, you see the real value, marked in orange. **Show what ChatGPT got** switches the chat to the tokens, so you can check. It works inside the browser and does not use our API.
+`extension/` is a Chrome extension. When you press Enter or Send on chatgpt.com, it masks the message first, so ChatGPT is sent `[IN_PAN_1]` instead of the PAN. In the reply, you see the real value, marked in orange. **Show what ChatGPT got** switches the chat to the tokens, so you can check. ChatGPT's copy buttons copy the real values too, unless you have switched to the tokens. It works inside the browser and does not use our API.
 
 ```bash
 cd extension

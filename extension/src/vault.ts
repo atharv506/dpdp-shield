@@ -26,16 +26,19 @@ export function assign(items: Item[], values: Values, counters: Counters): strin
 // Finds "[IN_PAN_1]", and also "<IN_PAN_1>" or a bare "IN_PAN_1", in case the AI changes the brackets.
 // ChatGPT sometimes puts <escape> tags around a token; they are removed with it.
 // While a reply is still being written, "IN_PAN_1" may become "IN_PAN_12", so an unfinished token does not count.
-const NAME = "(IN_[A-Z_]+_\\d+)";
+// Copied messages can have a backslash before "<", "[" or "_".
+const NAME = "(IN(?:\\\\?_[A-Z]+)+\\\\?_\\d+)";
 const pattern = (bare: string) =>
-  new RegExp(`(?:<escape>)?(?:[<\\[]${NAME}[>\\]]|${bare})(?:</escape>)?`, "g");
-const WRITING = pattern(`(?<![\\w<\\[])${NAME}(?=[^\\w>\\]])`);
+  new RegExp(`(?:<escape>)?(?:\\\\?[<\\[]${NAME}\\\\?[>\\]]|${bare})(?:</escape>)?`, "g");
+const WRITING = pattern(`(?<![\\w<\\[])${NAME}(?=[^\\w>\\]\\\\])`);
 const FINISHED = pattern(`(?<!\\w)${NAME}(?!\\w)`);
+
+const tokenOf = (m: RegExpMatchArray) => `[${(m[1] ?? m[2]).replaceAll("\\", "")}]`;
 
 export type Span = [start: number, end: number];
 
 export const tokensIn = (text: string, finished = false): string[] =>
-  [...text.matchAll(finished ? FINISHED : WRITING)].map((m) => `[${m[1] ?? m[2]}]`);
+  [...text.matchAll(finished ? FINISHED : WRITING)].map(tokenOf);
 
 /** Put real values back. `tokens` says where the tokens were, `spans` where the `found` values are now. */
 export function fillIn(text: string, valueOf: (token: string) => string | undefined, finished = false) {
@@ -45,7 +48,7 @@ export function fillIn(text: string, valueOf: (token: string) => string | undefi
   let out = "";
   let cursor = 0;
   for (const m of text.matchAll(finished ? FINISHED : WRITING)) {
-    const value = valueOf(`[${m[1] ?? m[2]}]`);
+    const value = valueOf(tokenOf(m));
     if (value === undefined) continue;
     out += text.slice(cursor, m.index);
     tokens.push([m.index, m.index + m[0].length]);

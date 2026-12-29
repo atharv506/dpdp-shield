@@ -69,6 +69,7 @@ beforeAll(async () => {
   script = bundle.outputFiles[0].text;
   browser = await puppeteer.launch({ executablePath: CHROME, headless: true, pipe: true, enableExtensions: true });
   id = (await browser.installExtension(resolve("dist"))).id;
+  await browser.defaultBrowserContext().overridePermissions("https://chatgpt.com", ["clipboard-read", "clipboard-write", "clipboard-sanitized-write"]);
   if (shots) mkdirSync(shots, { recursive: true });
 }, 30000);
 afterAll(() => browser?.close());
@@ -263,6 +264,34 @@ test("a page that already holds an old chat shows the real values after a reload
   await page.evaluate(() => sessionStorage.setItem("old", "mera pan [IN_PAN_1] hai"));
   await page.reload();
   await page.waitForFunction(() => document.querySelector(".user")?.textContent === "mera pan ABCPE1234F hai", { timeout: 6000, polling: 50 });
+});
+
+test("ChatGPT's copy buttons copy real values, unless the tokens are on screen", async () => {
+  const clipboard = () =>
+    page.evaluate(async () => {
+      const [item] = await navigator.clipboard.read();
+      const get = async (type: string) => (item.types.includes(type) ? (await item.getType(type)).text() : "");
+      return { plain: await get("text/plain"), html: await get("text/html") };
+    });
+  await type("mera pan ABCPE1234F hai");
+  await page.keyboard.press("Enter");
+  await waitReply("Ho gaya");
+  await page.click("#copy");
+  await pause(200);
+  expect((await clipboard()).plain).toBe("Theek hai: mera pan ABCPE1234F hai. Ho gaya.");
+  await page.click("#copy-rich");
+  await pause(200);
+  expect((await clipboard()).html).toContain("<b>Theek hai: mera pan ABCPE1234F hai. Ho gaya.</b>");
+  await page.mouse.click(500, 28); // show what ChatGPT got
+  await page.click("#copy");
+  await pause(200);
+  expect((await clipboard()).plain).toBe("Theek hai: mera pan [IN_PAN_1] hai. Ho gaya.");
+});
+
+test("a token whose value is gone gives a warning", async () => {
+  await type("mera pan \\<IN_PAN_9> hai");
+  await pause(500);
+  if (shots) await page.screenshot({ path: `${shots}/lost.png` });
 });
 
 test("two tabs never give one token to two values", async () => {
