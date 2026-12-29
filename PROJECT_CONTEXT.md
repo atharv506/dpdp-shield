@@ -272,6 +272,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 ### Week 6 (in progress)
 
 - [x] Website in `web/` (Vite, React, TypeScript), written by Claude
+- [x] Website live on Render as a Static Site (Atharv's account, Root Directory `web`, deploys from `main`): https://dpdp-shield-demo.onrender.com/, both pages tested on 2026-12-29
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [ ] Put it online as a Render static site and add the link to the README
 

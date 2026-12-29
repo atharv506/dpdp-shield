@@ -2,6 +2,8 @@
 
 Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model.
 
+**[Try the demo](https://dpdp-shield-demo.onrender.com/)** · [Developer guide](https://dpdp-shield-demo.onrender.com/developers/) · [API docs](https://dpdp-shield-i1vw.onrender.com/docs) (free server, the first load can take a minute)
+
 > **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
 
 ## Why
@@ -77,7 +79,7 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 ## Website
 
-`web/` is a demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers. The developer guide, at `/developers/`, covers the API, the library and the Presidio plug-in.
+`web/` is a demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers. It is live at https://dpdp-shield-demo.onrender.com/. The [developer guide](https://dpdp-shield-demo.onrender.com/developers/) covers the API, the library and the Presidio plug-in.
 
 ```bash
 cd web
