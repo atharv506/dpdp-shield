@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
-    "zip": "npm run build && cd dist && python -m zipfile -c ../dpdp-shield-chatgpt.zip .",
+    "zip": "npm run build && cd dist && python -m zipfile -c ../../web/public/dpdp-shield-chatgpt.zip .",
     "test": "npm run build && vitest run"
   },
   "devDependencies": {

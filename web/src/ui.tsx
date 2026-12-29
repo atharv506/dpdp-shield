@@ -14,6 +14,7 @@ export const Header = () => (
       DPDP Shield
     </a>
     <nav>
+      <a href="/extension/">Extension</a>
       <a href="/#results">Results</a>
       <a href="/developers/">Developers</a>
     </nav>
@@ -27,6 +28,20 @@ export const Footer = () => (
       compliant. <a href="/privacy/">Privacy</a>
     </p>
   </footer>
+);
+
+/** The same chat twice: with real values, and with the tokens ChatGPT got. */
+export const Screens = () => (
+  <div className="screens">
+    <figure>
+      <figcaption>What you see</figcaption>
+      <img src="/you-see.png" width="680" height="722" loading="lazy" alt="A ChatGPT chat asking for a bank email. The PAN and phone number are visible, marked in orange." />
+    </figure>
+    <figure>
+      <figcaption>What ChatGPT got</figcaption>
+      <img src="/chatgpt-got.png" width="680" height="728" loading="lazy" alt="The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in place of the PAN and phone number." />
+    </figure>
+  </div>
 );
 
 /** Code samples with one tab each and a Copy button. */

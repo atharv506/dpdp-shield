@@ -185,3 +185,17 @@ article pre { min-height: 0; padding-block: 14px 20px; }
 @media (max-width: 520px) { .scroll table { min-width: 480px; } }
 main.guide.plain { grid-template-columns: minmax(0, 760px); }
 footer a { text-underline-offset: 4px; }
+
+/* Extension */
+.extension { margin-top: clamp(72px, 9vw, 120px); display: grid; grid-template-columns: 4fr 7fr; gap: 32px 56px; align-items: start; }
+.screens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.screens figure { margin: 0; }
+.screens figcaption { font-weight: 650; margin-bottom: 8px; }
+.screens img { display: block; width: 100%; height: auto; border-radius: 12px; background: #000; }
+article .screens { margin-top: 18px; }
+.button.light { background: #ffb866; color: var(--private-ink); }
+.button.light:hover { background: #ffc98a; }
+@media (max-width: 860px) { .extension { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .screens { grid-template-columns: minmax(0, 1fr); } }
+.brand svg { flex: none; }
+@media (max-width: 460px) { nav a[href="/#results"] { display: none; } } /* no room; it is on the home page anyway */

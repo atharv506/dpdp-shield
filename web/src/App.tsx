@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { CODE, explain, NAMES, pretendAi, RESULTS, SAMPLES } from "./content";
 import { redact, restore, type Entity, type Mode } from "./shield";
-import { Code, Footer, Header } from "./ui";
+import { Code, Footer, Header, Screens } from "./ui";
 
 const MODES: { value: Mode; label: string }[] = [
   { value: "token", label: "Token" },
@@ -211,6 +211,20 @@ export default function App() {
 
       <main>
         <Demo />
+
+        <section className="extension" id="extension">
+          <div className="text">
+            <h2>Use it inside ChatGPT</h2>
+            <p>
+              Our free Chrome extension masks your message when you press send. This is one real chat, with a made-up PAN
+              and phone number.
+            </p>
+            <a className="button" href="/extension/">
+              Get the extension
+            </a>
+          </div>
+          <Screens />
+        </section>
 
         <section className="results" id="results">
           <div className="text">

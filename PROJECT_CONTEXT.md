@@ -46,6 +46,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 | 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
 | 2026-12-29 | Atharv writes Python parts only; Claude writes the frontend | Their choice |
 | 2026-12-29 | Stay on Render's free plan instead of AWS's | The AWS Free plan for new accounts ends after 6 months or when its credits run out, and the app then goes offline |
+| 2026-12-29 | No Chrome Web Store (Atharv does not want to pay the fee). People download a zip from the website and use Load unpacked. The zip is committed in `web/public/`, and `tests/test_extension_zip.py` fails if it is older than the code | Works while the repo is private, needs no coding; the cost is no automatic updates |
 | 2026-12-29 | In editable boxes (ChatGPT's email box) real values are drawn on top of the tokens (`src/covers.ts`) and never written into the text; pasting an ID there is refused | ChatGPT may save what is in the box, so a real value written there could be sent to it |
 | 2026-12-29 | ChatGPT's copy buttons copy real values (`src/page.ts` catches the copy, `src/replies.ts` writes it); a pasted token with no saved value shows a warning | Atharv copied an old message and got tokens, so there was nothing to mask or restore |
 | 2026-12-29 | Extension tokens are `[IN_PAN_1]`, not `<IN_PAN_1>` (library, API and website keep `<...>`) | On the real site ChatGPT put `<escape>` tags around `<IN_PAN_1>` in an email |
@@ -129,8 +130,7 @@ dpdp-shield/
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
 │       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
 │       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
-├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (home page), src/content.ts (its text, samples and results), developers/ and src/Developers.tsx (developer guide), src/examples.json (the guide's examples), src/ui.tsx (shared header, footer and code box), export_rules.py (writes rules.json and parity.json from the Python code)
-├── docs/                     README screenshots (made-up numbers only)
+├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (home page), src/content.ts (its text, samples and results), developers/ and src/Developers.tsx (developer guide), src/examples.json (the guide's examples), src/ui.tsx (shared header, footer, screenshots and code box), extension/ and src/Extension.tsx (install page), privacy/ and src/Privacy.tsx, public/ (extension zip and screenshots), export_rules.py (writes rules.json and parity.json from the Python code)
 ├── extension/                Chrome extension for chatgpt.com: src/content.ts (catches send, restores replies), src/editor.ts (reads and changes the text box), src/background.ts + src/vault.ts (tokens and values), src/replies.ts (real values in the chat, and the switch), src/covers.ts (real values drawn over editable boxes), src/page.ts (catches copy buttons), src/notice.ts, src/popup.ts, public/ (manifest, popup, icons), test/ (fake ChatGPT page driven in real Chrome); `dist/` is what Chrome loads
 └── tests/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
@@ -140,6 +140,7 @@ dpdp-shield/
     ├── test_score.py, test_fill.py, test_run.py, test_speed.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
     ├── test_presidio.py      our detectors inside Presidio's engine; skipped if Presidio is not installed (so also in CI)
     ├── test_api.py, test_sessions.py   web API and its token-map store
+    ├── test_extension_zip.py   the extension download matches the code; after changing the extension run `npm run zip`
     ├── test_guide_examples.py  developer guide examples match the real API and library
     ├── test_web_rules.py     website word lists and expected answers match the Python code
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
@@ -285,11 +286,12 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Website live on Render as a Static Site (Atharv's account, Root Directory `web`, deploys from `main`): https://dpdp-shield-demo.onrender.com/, both pages tested on 2026-12-29
 - [x] ChatGPT extension, first version, written by Claude; 22 tests. Also tried on the real chatgpt.com, logged out, with a made-up PAN and the send request blocked on our side: the request held `<IN_PAN_1>`, not the PAN
 - [x] Extension works on logged-in ChatGPT (tested by Atharv, 2026-12-29): the PAN was masked and the reply arrived. In a second test the reply contained the token: ChatGPT called it a masked placeholder, and the real value was shown to the user
-- [x] Extension: "Show what ChatGPT got" button, tokens split over several page elements, privacy page (`/privacy/`), store text (`extension/STORE.md`), `npm run zip`
+- [x] Extension: "Show what ChatGPT got" button, tokens split over several page elements, privacy page (`/privacy/`), `npm run zip`
 - [x] Full flow confirmed by Atharv on logged-in ChatGPT with version 0.1.1: PAN and phone masked, real values shown in ChatGPT's email, no `<escape>` tags
-- [x] Extension 0.1.4: real values are drawn over tokens in ChatGPT's email box, and the switch works there. Confirmed by Atharv on logged-in ChatGPT; those two screenshots are in the README (`docs/`)
+- [x] Extension 0.1.4: real values are drawn over tokens in ChatGPT's email box, and the switch works there. Confirmed by Atharv on logged-in ChatGPT; those two screenshots are in the README and on the website (`web/public/`)
 - [ ] Extension: copy buttons on the real site. Atharv got tokens from an email's copy button (version and cause not confirmed). 0.1.3 handles three ways of copying and shows a message after each copy; check it in a new chat
-- [ ] Extension: store screenshots, publish (needs Atharv's Chrome Web Store account); then Claude, install steps on the website, own text box
+- [x] Extension page on the website (`/extension/`) with download, install steps and limits; section on the home page; install steps in the README
+- [ ] Extension: then Claude, own text box
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [ ] Put it online as a Render static site and add the link to the README
 

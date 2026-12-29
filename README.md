@@ -2,7 +2,7 @@
 
 Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model.
 
-**[Try the demo](https://dpdp-shield-demo.onrender.com/)** · [Developer guide](https://dpdp-shield-demo.onrender.com/developers/) · [API docs](https://dpdp-shield-i1vw.onrender.com/docs) (free server, the first load can take a minute)
+**[Try the demo](https://dpdp-shield-demo.onrender.com/)** · **[Get the ChatGPT extension](https://dpdp-shield-demo.onrender.com/extension/)** · [Developer guide](https://dpdp-shield-demo.onrender.com/developers/) · [API docs](https://dpdp-shield-i1vw.onrender.com/docs) (free server, the first load can take a minute)
 
 > **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
 
@@ -83,7 +83,7 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 | What you see | What ChatGPT got |
 | --- | --- |
-| ![The chat with the PAN and phone number visible, marked in orange](docs/you-see.png) | ![The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in their place, marked in green](docs/chatgpt-got.png) |
+| ![The chat with the PAN and phone number visible, marked in orange](web/public/you-see.png) | ![The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in their place, marked in green](web/public/chatgpt-got.png) |
 
 1. You type your message as usual and press Enter or Send.
 2. The extension stops the message, finds the IDs and replaces each one with a token, such as `[IN_PAN_4]`. Then it sends the message.
@@ -93,15 +93,27 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 It works inside the browser and does not use our API. The number in a token only counts up: a new value gets the next number.
 
-To install it:
+### Install it
+
+It is not in the Chrome Web Store, so you add it by hand. You need Chrome on a computer, and no coding:
+
+1. **[Download the zip](https://dpdp-shield-demo.onrender.com/dpdp-shield-chatgpt.zip)** (the same file is in this repo at `web/public/dpdp-shield-chatgpt.zip`).
+2. Extract it and keep the folder. Chrome uses it every time it starts.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and pick the folder you extracted.
+5. Reload ChatGPT and try it with made-up numbers first.
+
+It does not update by itself: download the new zip, replace the files, and click the reload arrow in `chrome://extensions`.
+
+To build it yourself instead, then load `extension/dist`:
 
 ```bash
 cd extension
 npm install
-npm run build
+npm run build    # npm run zip also makes the download for the website
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, pick `extension/dist`, then reload ChatGPT. On another computer you only need a copy of the `dist` folder (`npm run zip` packs it).
+### Know the limits
 
 - If it cannot mask a message, it blocks it. A long paste with IDs in it is refused, because ChatGPT may turn it into a file.
 - In ChatGPT's editable email box, real values are drawn on top of the tokens. Do not type private IDs into that box: there is no send step to mask them, and ChatGPT may save it as you type.
@@ -110,7 +122,7 @@ Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**,
 - Real values stay in the browser's memory until you close it. After that, old chats show the tokens.
 - It can stop working when ChatGPT changes its page. If "private ID will be masked" does not appear while you type an ID, do not send it.
 
-`npm test` loads it into your own Chrome and types into a fake ChatGPT page; nothing is sent to OpenAI.
+For developers: `npm test` loads it into your own Chrome and types into a fake ChatGPT page; nothing is sent to OpenAI.
 
 ## Website
 
