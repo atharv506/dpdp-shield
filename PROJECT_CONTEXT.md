@@ -296,7 +296,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Extension: "Show what ChatGPT got" button, tokens split over several page elements, privacy page (`/privacy/`), `npm run zip`
 - [x] Full flow confirmed by Atharv on logged-in ChatGPT with version 0.1.1: PAN and phone masked, real values shown in ChatGPT's email, no `<escape>` tags
 - [x] Extension 0.1.4: real values are drawn over tokens in ChatGPT's email box, and the switch works there. Confirmed by Atharv on logged-in ChatGPT; those two screenshots are in the README and on the website (`web/public/`)
-- [ ] Extension: copy buttons on the real site. Atharv got tokens from the email copy icon with 0.1.4 (2026-12-29). 0.1.5 fixes five ways of copying that gave tokens in our tests (`extension/test/copy-ways.ts`), mostly pages that stop the copy event. The real cause is not confirmed: Atharv must test 0.1.5 on the site
+- [x] Extension: copy buttons on the real site. Atharv got tokens from the email copy icon in Chrome with an earlier version (probably 0.1.4). 0.1.5 fixes five ways of copying that gave tokens in our tests (`extension/test/copy-ways.ts`). Confirmed by Atharv on logged-in ChatGPT in Brave (2026-12-29): the copied email had the real PAN and phone. Not yet repeated in Chrome
 - [x] Extension page on the website (`/extension/`) with download, install steps and limits; section on the home page; install steps in the README
 - [ ] Extension: then Claude, own text box
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
