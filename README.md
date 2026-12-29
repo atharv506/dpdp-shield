@@ -79,7 +79,21 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 ## ChatGPT extension (early version)
 
-`extension/` is a Chrome extension. When you press Enter or Send on chatgpt.com, it masks the message first, so ChatGPT is sent `[IN_PAN_1]` instead of the PAN. In the reply, you see the real value, marked in orange. **Show what ChatGPT got** switches the chat to the tokens, so you can check. ChatGPT's copy buttons copy the real values too, unless you have switched to the tokens. It works inside the browser and does not use our API.
+`extension/` is a Chrome extension that masks your message when you send it on chatgpt.com. These two screenshots show the same real chat, with a made-up PAN and phone number:
+
+| What you see | What ChatGPT got |
+| --- | --- |
+| ![The chat with the PAN and phone number visible, marked in orange](docs/you-see.png) | ![The same chat with the tokens IN_PAN_4 and IN_PHONE_4 in their place, marked in green](docs/chatgpt-got.png) |
+
+1. You type your message as usual and press Enter or Send.
+2. The extension stops the message, finds the IDs and replaces each one with a token, such as `[IN_PAN_4]`. Then it sends the message.
+3. ChatGPT writes its reply using the tokens. It is not sent the real PAN or phone number in your message.
+4. The extension shows the real values in your message and in the reply, marked in orange.
+5. The button at the top switches between the two views, so you can check what was sent.
+
+It works inside the browser and does not use our API. The number in a token only counts up: a new value gets the next number.
+
+To install it:
 
 ```bash
 cd extension
