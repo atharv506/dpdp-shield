@@ -1,0 +1,4674 @@
+[
+ {
+  "text": "bhai mera aadhar 4914 1777 6311 hai, kal tak KYC complete kar dena",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 17,
+    "end": 31,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhar"
+    ]
+   }
+  ],
+  "token": "bhai mera aadhar <IN_AADHAAR_1> hai, kal tak KYC complete kar dena",
+  "mask": "bhai mera aadhar XXXX XXXX XXXX hai, kal tak KYC complete kar dena",
+  "last4": "bhai mera aadhar XXXX XXXX 6311 hai, kal tak KYC complete kar dena"
+ },
+ {
+  "text": "sir mera PAN AVLAS7994G verify nahi ho raha, please update kar dijiye",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 13,
+    "end": 23,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "sir mera PAN <IN_PAN_1> verify nahi ho raha, please update kar dijiye",
+  "mask": "sir mera PAN XXXXXXXXXX verify nahi ho raha, please update kar dijiye",
+  "last4": "sir mera PAN XXXXXX994G verify nahi ho raha, please update kar dijiye"
+ },
+ {
+  "text": "meri KYC pending hai, Aadhaar 5915 0008 0638 aur PAN SNTLO6916I submit kar diye hain",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 30,
+    "end": 44,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:kyc"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 53,
+    "end": 63,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "meri KYC pending hai, Aadhaar <IN_AADHAAR_1> aur PAN <IN_PAN_1> submit kar diye hain",
+  "mask": "meri KYC pending hai, Aadhaar XXXX XXXX XXXX aur PAN XXXXXXXXXX submit kar diye hain",
+  "last4": "meri KYC pending hai, Aadhaar XXXX XXXX 0638 aur PAN XXXXXX916I submit kar diye hain"
+ },
+ {
+  "text": "bhai account verification ke liye mera number 7799499167 use kar lena",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 46,
+    "end": 56,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mera number"
+    ]
+   }
+  ],
+  "token": "bhai account verification ke liye mera number <IN_PHONE_1> use kar lena",
+  "mask": "bhai account verification ke liye mera number XXXXXXXXXX use kar lena",
+  "last4": "bhai account verification ke liye mera number XXXXXX9167 use kar lena"
+ },
+ {
+  "text": "re-KYC karwani hai, mera registered mobile 8137794863 change ho gaya hai",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 43,
+    "end": 53,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mobile"
+    ]
+   }
+  ],
+  "token": "re-KYC karwani hai, mera registered mobile <IN_PHONE_1> change ho gaya hai",
+  "mask": "re-KYC karwani hai, mera registered mobile XXXXXXXXXX change ho gaya hai",
+  "last4": "re-KYC karwani hai, mera registered mobile XXXXXX4863 change ho gaya hai"
+ },
+ {
+  "text": "sir mera bank account 88550274157634 KYC ke wajah se block ho gaya hai",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 22,
+    "end": 36,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank account"
+    ]
+   }
+  ],
+  "token": "sir mera bank account <IN_BANK_ACCOUNT_1> KYC ke wajah se block ho gaya hai",
+  "mask": "sir mera bank account XXXXXXXXXXXXXX KYC ke wajah se block ho gaya hai",
+  "last4": "sir mera bank account XXXXXXXXXX7634 KYC ke wajah se block ho gaya hai"
+ },
+ {
+  "text": "e-KYC complete karne ke liye Aadhaar 3286 5707 0491 link karna hai",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 37,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:e-kyc"
+    ]
+   }
+  ],
+  "token": "e-KYC complete karne ke liye Aadhaar <IN_AADHAAR_1> link karna hai",
+  "mask": "e-KYC complete karne ke liye Aadhaar XXXX XXXX XXXX link karna hai",
+  "last4": "e-KYC complete karne ke liye Aadhaar XXXX XXXX 0491 link karna hai"
+ },
+ {
+  "text": "mera PAN PQEFZ9719U aur Aadhaar 5685 9574 8905 dono verify kar do",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 9,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 32,
+    "end": 46,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "mera PAN <IN_PAN_1> aur Aadhaar <IN_AADHAAR_1> dono verify kar do",
+  "mask": "mera PAN XXXXXXXXXX aur Aadhaar XXXX XXXX XXXX dono verify kar do",
+  "last4": "mera PAN XXXXXX719U aur Aadhaar XXXX XXXX 8905 dono verify kar do"
+ },
+ {
+  "text": "bhai document verification ke liye voter ID JWY9517294 upload kar di hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 44,
+    "end": 54,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "bhai document verification ke liye voter ID <IN_VOTER_1> upload kar di hai",
+  "mask": "bhai document verification ke liye voter ID XXXXXXXXXX upload kar di hai",
+  "last4": "bhai document verification ke liye voter ID XXXXXX7294 upload kar di hai"
+ },
+ {
+  "text": "sir KYC rejection ka reason bata dijiye, mera PAN OFNLV5976K correct hai",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 50,
+    "end": 60,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "sir KYC rejection ka reason bata dijiye, mera PAN <IN_PAN_1> correct hai",
+  "mask": "sir KYC rejection ka reason bata dijiye, mera PAN XXXXXXXXXX correct hai",
+  "last4": "sir KYC rejection ka reason bata dijiye, mera PAN XXXXXX976K correct hai"
+ },
+ {
+  "text": "bhai college fees test-402@okaxis pe bhej di hai, check kar lena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 18,
+    "end": 33,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "bhai college fees <IN_UPI_1> pe bhej di hai, check kar lena",
+  "mask": "bhai college fees XXXX-XXX@XXXXXX pe bhej di hai, check kar lena",
+  "last4": "bhai college fees XXXX-XXX@okaxis pe bhej di hai, check kar lena"
+ },
+ {
+  "text": "sir admission fees pay karne ke liye account 35105890908472 use karna",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 45,
+    "end": 59,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "sir admission fees pay karne ke liye account <IN_BANK_ACCOUNT_1> use karna",
+  "mask": "sir admission fees pay karne ke liye account XXXXXXXXXXXXXX use karna",
+  "last4": "sir admission fees pay karne ke liye account XXXXXXXXXX8472 use karna"
+ },
+ {
+  "text": "meri semester fees pending hai, UPI rahul.301@ybl pe payment kar dena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 36,
+    "end": 49,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "meri semester fees pending hai, UPI <IN_UPI_1> pe payment kar dena",
+  "mask": "meri semester fees pending hai, UPI XXXXX.XXX@XXX pe payment kar dena",
+  "last4": "meri semester fees pending hai, UPI XXXXX.XXX@ybl pe payment kar dena"
+ },
+ {
+  "text": "bhai late fees kal tak jama karni hai",
+  "entities": [],
+  "token": "bhai late fees kal tak jama karni hai",
+  "mask": "bhai late fees kal tak jama karni hai",
+  "last4": "bhai late fees kal tak jama karni hai"
+ },
+ {
+  "text": "sir payment successful ho gayi hai, transaction verify kar dijiye",
+  "entities": [],
+  "token": "sir payment successful ho gayi hai, transaction verify kar dijiye",
+  "mask": "sir payment successful ho gayi hai, transaction verify kar dijiye",
+  "last4": "sir payment successful ho gayi hai, transaction verify kar dijiye"
+ },
+ {
+  "text": "exam fees submit karne ke liye bank account 99662741337227 update karna hai",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 44,
+    "end": 58,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank account"
+    ]
+   }
+  ],
+  "token": "exam fees submit karne ke liye bank account <IN_BANK_ACCOUNT_1> update karna hai",
+  "mask": "exam fees submit karne ke liye bank account XXXXXXXXXXXXXX update karna hai",
+  "last4": "exam fees submit karne ke liye bank account XXXXXXXXXX7227 update karna hai"
+ },
+ {
+  "text": "bhai hostel fees transfer kar di, confirmation 7949230945 pe bhej dena",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 47,
+    "end": 57,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "bhai hostel fees transfer kar di, confirmation <IN_PHONE_1> pe bhej dena",
+  "mask": "bhai hostel fees transfer kar di, confirmation XXXXXXXXXX pe bhej dena",
+  "last4": "bhai hostel fees transfer kar di, confirmation XXXXXX0945 pe bhej dena"
+ },
+ {
+  "text": "mera account number 75297526353602 hai aur IFSC ZWHW0397420 hai",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 20,
+    "end": 34,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account number"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 48,
+    "end": 59,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "mera account number <IN_BANK_ACCOUNT_1> hai aur IFSC <IN_IFSC_1> hai",
+  "mask": "mera account number XXXXXXXXXXXXXX hai aur IFSC XXXXXXXXXXX hai",
+  "last4": "mera account number XXXXXXXXXX3602 hai aur IFSC XXXXXXX7420 hai"
+ },
+ {
+  "text": "bhai paise test.951@okaxis pe bhej do, call karo 6332641162",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 11,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:paise"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 49,
+    "end": 59,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:call"
+    ]
+   }
+  ],
+  "token": "bhai paise <IN_UPI_1> pe bhej do, call karo <IN_PHONE_1>",
+  "mask": "bhai paise XXXX.XXX@XXXXXX pe bhej do, call karo XXXXXXXXXX",
+  "last4": "bhai paise XXXX.XXX@okaxis pe bhej do, call karo XXXXXX1162"
+ },
+ {
+  "text": "sir beneficiary account 80642188514203 update kar dijiye",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 24,
+    "end": 38,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "sir beneficiary account <IN_BANK_ACCOUNT_1> update kar dijiye",
+  "mask": "sir beneficiary account XXXXXXXXXXXXXX update kar dijiye",
+  "last4": "sir beneficiary account XXXXXXXXXX4203 update kar dijiye"
+ },
+ {
+  "text": "bank transfer ke liye IFSC OXVN0750011 confirm kar dena",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 27,
+    "end": 38,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:bank"
+    ]
+   }
+  ],
+  "token": "bank transfer ke liye IFSC <IN_IFSC_1> confirm kar dena",
+  "mask": "bank transfer ke liye IFSC XXXXXXXXXXX confirm kar dena",
+  "last4": "bank transfer ke liye IFSC XXXXXXX0011 confirm kar dena"
+ },
+ {
+  "text": "mera registered mobile 7235231297 banking app mein update karna hai",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 23,
+    "end": 33,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mobile"
+    ]
+   }
+  ],
+  "token": "mera registered mobile <IN_PHONE_1> banking app mein update karna hai",
+  "mask": "mera registered mobile XXXXXXXXXX banking app mein update karna hai",
+  "last4": "mera registered mobile XXXXXX1297 banking app mein update karna hai"
+ },
+ {
+  "text": "bhai NEFT transfer ke liye details 81510087836735 aur FCGX0594278 hain",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 35,
+    "end": 49,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:ifsc code"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 54,
+    "end": 65,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "bhai NEFT transfer ke liye details <IN_BANK_ACCOUNT_1> aur <IN_IFSC_1> hain",
+  "mask": "bhai NEFT transfer ke liye details XXXXXXXXXXXXXX aur XXXXXXXXXXX hain",
+  "last4": "bhai NEFT transfer ke liye details XXXXXXXXXX6735 aur XXXXXXX4278 hain"
+ },
+ {
+  "text": "UPI transaction pending hai, meri ID test018@okaxis check karo",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 37,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "UPI transaction pending hai, meri ID <IN_UPI_1> check karo",
+  "mask": "UPI transaction pending hai, meri ID XXXXXXX@XXXXXX check karo",
+  "last4": "UPI transaction pending hai, meri ID XXXXXXX@okaxis check karo"
+ },
+ {
+  "text": "account holder verification ke liye PAN EUPCD0656E submit karna hai",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 40,
+    "end": 50,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "account holder verification ke liye PAN <IN_PAN_1> submit karna hai",
+  "mask": "account holder verification ke liye PAN XXXXXXXXXX submit karna hai",
+  "last4": "account holder verification ke liye PAN XXXXXX656E submit karna hai"
+ },
+ {
+  "text": "bhai voter ID GTC9399224 se registration complete karwa do",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 14,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "bhai voter ID <IN_VOTER_1> se registration complete karwa do",
+  "mask": "bhai voter ID XXXXXXXXXX se registration complete karwa do",
+  "last4": "bhai voter ID XXXXXX9224 se registration complete karwa do"
+ },
+ {
+  "text": "mera GSTIN 07QBAGS3402I7ZT invoice mein add kar dena",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 11,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   }
+  ],
+  "token": "mera GSTIN <IN_GSTIN_1> invoice mein add kar dena",
+  "mask": "mera GSTIN XXXXXXXXXXXXXXX invoice mein add kar dena",
+  "last4": "mera GSTIN XXXXXXXXXXXI7ZT invoice mein add kar dena"
+ },
+ {
+  "text": "sir PAN card number KBITZ5133C update kar dijiye",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 20,
+    "end": 30,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan card"
+    ]
+   }
+  ],
+  "token": "sir PAN card number <IN_PAN_1> update kar dijiye",
+  "mask": "sir PAN card number XXXXXXXXXX update kar dijiye",
+  "last4": "sir PAN card number XXXXXX133C update kar dijiye"
+ },
+ {
+  "text": "Aadhaar linking ke liye number 5987 5428 3432 submit karna hai",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 31,
+    "end": 45,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "Aadhaar linking ke liye number <IN_AADHAAR_1> submit karna hai",
+  "mask": "Aadhaar linking ke liye number XXXX XXXX XXXX submit karna hai",
+  "last4": "Aadhaar linking ke liye number XXXX XXXX 3432 submit karna hai"
+ },
+ {
+  "text": "voter ID correction ke liye application GCH9466933 submit kar di hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 40,
+    "end": 50,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "voter ID correction ke liye application <IN_VOTER_1> submit kar di hai",
+  "mask": "voter ID correction ke liye application XXXXXXXXXX submit kar di hai",
+  "last4": "voter ID correction ke liye application XXXXXX6933 submit kar di hai"
+ },
+ {
+  "text": "government scheme ke liye Aadhaar 7259 4351 8998 required hai",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 34,
+    "end": 48,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "government scheme ke liye Aadhaar <IN_AADHAAR_1> required hai",
+  "mask": "government scheme ke liye Aadhaar XXXX XXXX XXXX required hai",
+  "last4": "government scheme ke liye Aadhaar XXXX XXXX 8998 required hai"
+ },
+ {
+  "text": "sir mera PAN CFVJB9765O bank account se link nahi ho raha",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 13,
+    "end": 23,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "sir mera PAN <IN_PAN_1> bank account se link nahi ho raha",
+  "mask": "sir mera PAN XXXXXXXXXX bank account se link nahi ho raha",
+  "last4": "sir mera PAN XXXXXX765O bank account se link nahi ho raha"
+ },
+ {
+  "text": "मेरा आधार नंबर 3100 4577 2187 है, कृपया सत्यापन पूरा कर दीजिए।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 15,
+    "end": 29,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   }
+  ],
+  "token": "मेरा आधार नंबर <IN_AADHAAR_1> है, कृपया सत्यापन पूरा कर दीजिए।",
+  "mask": "मेरा आधार नंबर XXXX XXXX XXXX है, कृपया सत्यापन पूरा कर दीजिए।",
+  "last4": "मेरा आधार नंबर XXXX XXXX 2187 है, कृपया सत्यापन पूरा कर दीजिए।"
+ },
+ {
+  "text": "मेरा पैन कार्ड नंबर CYECZ5376V बैंक खाते से जोड़ दें।",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 20,
+    "end": 30,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   }
+  ],
+  "token": "मेरा पैन कार्ड नंबर <IN_PAN_1> बैंक खाते से जोड़ दें।",
+  "mask": "मेरा पैन कार्ड नंबर XXXXXXXXXX बैंक खाते से जोड़ दें।",
+  "last4": "मेरा पैन कार्ड नंबर XXXXXX376V बैंक खाते से जोड़ दें।"
+ },
+ {
+  "text": "मेरा केवाईसी सत्यापन अभी लंबित है।",
+  "entities": [],
+  "token": "मेरा केवाईसी सत्यापन अभी लंबित है।",
+  "mask": "मेरा केवाईसी सत्यापन अभी लंबित है।",
+  "last4": "मेरा केवाईसी सत्यापन अभी लंबित है।"
+ },
+ {
+  "text": "कृपया मेरे पंजीकृत मोबाइल नंबर 8378612577 को अपडेट करें।",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 31,
+    "end": 41,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:मोबाइल"
+    ]
+   }
+  ],
+  "token": "कृपया मेरे पंजीकृत मोबाइल नंबर <IN_PHONE_1> को अपडेट करें।",
+  "mask": "कृपया मेरे पंजीकृत मोबाइल नंबर XXXXXXXXXX को अपडेट करें।",
+  "last4": "कृपया मेरे पंजीकृत मोबाइल नंबर XXXXXX2577 को अपडेट करें।"
+ },
+ {
+  "text": "आधार संख्या 5246 8203 4173 के माध्यम से ई-केवाईसी पूरी करें।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 12,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   }
+  ],
+  "token": "आधार संख्या <IN_AADHAAR_1> के माध्यम से ई-केवाईसी पूरी करें।",
+  "mask": "आधार संख्या XXXX XXXX XXXX के माध्यम से ई-केवाईसी पूरी करें।",
+  "last4": "आधार संख्या XXXX XXXX 4173 के माध्यम से ई-केवाईसी पूरी करें।"
+ },
+ {
+  "text": "बैंक खाते 75584332064503 का पुनः सत्यापन करवाना है।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 10,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाते"
+    ]
+   }
+  ],
+  "token": "बैंक खाते <IN_BANK_ACCOUNT_1> का पुनः सत्यापन करवाना है।",
+  "mask": "बैंक खाते XXXXXXXXXXXXXX का पुनः सत्यापन करवाना है।",
+  "last4": "बैंक खाते XXXXXXXXXX4503 का पुनः सत्यापन करवाना है।"
+ },
+ {
+  "text": "मेरा पैन नंबर PDZGK2266K गलत दर्ज हो गया है।",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 14,
+    "end": 24,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   }
+  ],
+  "token": "मेरा पैन नंबर <IN_PAN_1> गलत दर्ज हो गया है।",
+  "mask": "मेरा पैन नंबर XXXXXXXXXX गलत दर्ज हो गया है।",
+  "last4": "मेरा पैन नंबर XXXXXX266K गलत दर्ज हो गया है।"
+ },
+ {
+  "text": "कृपया मेरे आधार और पैन का मिलान करें।",
+  "entities": [],
+  "token": "कृपया मेरे आधार और पैन का मिलान करें।",
+  "mask": "कृपया मेरे आधार और पैन का मिलान करें।",
+  "last4": "कृपया मेरे आधार और पैन का मिलान करें।"
+ },
+ {
+  "text": "मेरा खाता अधूरे केवाईसी के कारण बंद हो गया है।",
+  "entities": [],
+  "token": "मेरा खाता अधूरे केवाईसी के कारण बंद हो गया है।",
+  "mask": "मेरा खाता अधूरे केवाईसी के कारण बंद हो गया है।",
+  "last4": "मेरा खाता अधूरे केवाईसी के कारण बंद हो गया है।"
+ },
+ {
+  "text": "मेरी परीक्षा फीस अभी तक जमा नहीं हुई है।",
+  "entities": [],
+  "token": "मेरी परीक्षा फीस अभी तक जमा नहीं हुई है।",
+  "mask": "मेरी परीक्षा फीस अभी तक जमा नहीं हुई है।",
+  "last4": "मेरी परीक्षा फीस अभी तक जमा नहीं हुई है।"
+ },
+ {
+  "text": "बैंक खाते 22055646724424 में शुल्क की राशि भेज दीजिए।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 10,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाते"
+    ]
+   }
+  ],
+  "token": "बैंक खाते <IN_BANK_ACCOUNT_1> में शुल्क की राशि भेज दीजिए।",
+  "mask": "बैंक खाते XXXXXXXXXXXXXX में शुल्क की राशि भेज दीजिए।",
+  "last4": "बैंक खाते XXXXXXXXXX4424 में शुल्क की राशि भेज दीजिए।"
+ },
+ {
+  "text": "मेरी पंजीकरण फीस वापस कर दीजिए।",
+  "entities": [],
+  "token": "मेरी पंजीकरण फीस वापस कर दीजिए।",
+  "mask": "मेरी पंजीकरण फीस वापस कर दीजिए।",
+  "last4": "मेरी पंजीकरण फीस वापस कर दीजिए।"
+ },
+ {
+  "text": "छात्रावास की फीस यूपीआई test-929@upi से जमा कर दी गई है।",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 24,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:यूपीआई"
+    ]
+   }
+  ],
+  "token": "छात्रावास की फीस यूपीआई <IN_UPI_1> से जमा कर दी गई है।",
+  "mask": "छात्रावास की फीस यूपीआई XXXX-XXX@XXX से जमा कर दी गई है।",
+  "last4": "छात्रावास की फीस यूपीआई XXXX-XXX@upi से जमा कर दी गई है।"
+ },
+ {
+  "text": "कृपया मेरा भुगतान वापस बैंक खाते 96357222517401 में भेजें।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 33,
+    "end": 47,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाते"
+    ]
+   }
+  ],
+  "token": "कृपया मेरा भुगतान वापस बैंक खाते <IN_BANK_ACCOUNT_1> में भेजें।",
+  "mask": "कृपया मेरा भुगतान वापस बैंक खाते XXXXXXXXXXXXXX में भेजें।",
+  "last4": "कृपया मेरा भुगतान वापस बैंक खाते XXXXXXXXXX7401 में भेजें।"
+ },
+ {
+  "text": "फीस जमा करने की अंतिम तिथि कल है।",
+  "entities": [],
+  "token": "फीस जमा करने की अंतिम तिथि कल है।",
+  "mask": "फीस जमा करने की अंतिम तिथि कल है।",
+  "last4": "फीस जमा करने की अंतिम तिथि कल है।"
+ },
+ {
+  "text": "भुगतान के लिए आईएफएससी कोड PNJE0497743 का उपयोग करें।",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 27,
+    "end": 38,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "भुगतान के लिए आईएफएससी कोड <IN_IFSC_1> का उपयोग करें।",
+  "mask": "भुगतान के लिए आईएफएससी कोड XXXXXXXXXXX का उपयोग करें।",
+  "last4": "भुगतान के लिए आईएफएससी कोड XXXXXXX7743 का उपयोग करें।"
+ },
+ {
+  "text": "मेरा बैंक खाता नंबर 63859502170996 है।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 20,
+    "end": 34,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाता नंबर"
+    ]
+   }
+  ],
+  "token": "मेरा बैंक खाता नंबर <IN_BANK_ACCOUNT_1> है।",
+  "mask": "मेरा बैंक खाता नंबर XXXXXXXXXXXXXX है।",
+  "last4": "मेरा बैंक खाता नंबर XXXXXXXXXX0996 है।"
+ },
+ {
+  "text": "मेरे खाते का आईएफएससी कोड ZRCW0289939 है।",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 26,
+    "end": 37,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "मेरे खाते का आईएफएससी कोड <IN_IFSC_1> है।",
+  "mask": "मेरे खाते का आईएफएससी कोड XXXXXXXXXXX है।",
+  "last4": "मेरे खाते का आईएफएससी कोड XXXXXXX9939 है।"
+ },
+ {
+  "text": "मेरा मतदाता पहचान पत्र नंबर LQM2459623 है।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 28,
+    "end": 38,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदाता"
+    ]
+   }
+  ],
+  "token": "मेरा मतदाता पहचान पत्र नंबर <IN_VOTER_1> है।",
+  "mask": "मेरा मतदाता पहचान पत्र नंबर XXXXXXXXXX है।",
+  "last4": "मेरा मतदाता पहचान पत्र नंबर XXXXXX9623 है।"
+ },
+ {
+  "text": "कृपया मेरे संपर्क नंबर 6955092211 पर कॉल करें।",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 23,
+    "end": 33,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:संपर्क नंबर"
+    ]
+   }
+  ],
+  "token": "कृपया मेरे संपर्क नंबर <IN_PHONE_1> पर कॉल करें।",
+  "mask": "कृपया मेरे संपर्क नंबर XXXXXXXXXX पर कॉल करें।",
+  "last4": "कृपया मेरे संपर्क नंबर XXXXXX2211 पर कॉल करें।"
+ },
+ {
+  "text": "मेरा पैन कार्ड अभी तक नहीं बना है।",
+  "entities": [],
+  "token": "मेरा पैन कार्ड अभी तक नहीं बना है।",
+  "mask": "मेरा पैन कार्ड अभी तक नहीं बना है।",
+  "last4": "मेरा पैन कार्ड अभी तक नहीं बना है।"
+ },
+ {
+  "text": "मतदाता पहचान पत्र में सुधार करवाना है।",
+  "entities": [],
+  "token": "मतदाता पहचान पत्र में सुधार करवाना है।",
+  "mask": "मतदाता पहचान पत्र में सुधार करवाना है।",
+  "last4": "मतदाता पहचान पत्र में सुधार करवाना है।"
+ },
+ {
+  "text": "मुझे नया बैंक खाता खुलवाना है।",
+  "entities": [],
+  "token": "मुझे नया बैंक खाता खुलवाना है।",
+  "mask": "मुझे नया बैंक खाता खुलवाना है।",
+  "last4": "मुझे नया बैंक खाता खुलवाना है।"
+ },
+ {
+  "text": "आधार कार्ड से सरकारी योजना के लिए पंजीकरण करें।",
+  "entities": [],
+  "token": "आधार कार्ड से सरकारी योजना के लिए पंजीकरण करें।",
+  "mask": "आधार कार्ड से सरकारी योजना के लिए पंजीकरण करें।",
+  "last4": "आधार कार्ड से सरकारी योजना के लिए पंजीकरण करें।"
+ },
+ {
+  "text": "मेरा जीएसटी पंजीकरण अभी लंबित है।",
+  "entities": [],
+  "token": "मेरा जीएसटी पंजीकरण अभी लंबित है।",
+  "mask": "मेरा जीएसटी पंजीकरण अभी लंबित है।",
+  "last4": "मेरा जीएसटी पंजीकरण अभी लंबित है।"
+ },
+ {
+  "text": "My Aadhaar number is 5449 4728 5766. Please complete my KYC.",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 21,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "My Aadhaar number is <IN_AADHAAR_1>. Please complete my KYC.",
+  "mask": "My Aadhaar number is XXXX XXXX XXXX. Please complete my KYC.",
+  "last4": "My Aadhaar number is XXXX XXXX 5766. Please complete my KYC."
+ },
+ {
+  "text": "My PAN number TOJGV1996X needs to be updated.",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 14,
+    "end": 24,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan number"
+    ]
+   }
+  ],
+  "token": "My PAN number <IN_PAN_1> needs to be updated.",
+  "mask": "My PAN number XXXXXXXXXX needs to be updated.",
+  "last4": "My PAN number XXXXXX996X needs to be updated."
+ },
+ {
+  "text": "Your KYC verification is pending.",
+  "entities": [],
+  "token": "Your KYC verification is pending.",
+  "mask": "Your KYC verification is pending.",
+  "last4": "Your KYC verification is pending."
+ },
+ {
+  "text": "My account has been restricted due to incomplete KYC.",
+  "entities": [],
+  "token": "My account has been restricted due to incomplete KYC.",
+  "mask": "My account has been restricted due to incomplete KYC.",
+  "last4": "My account has been restricted due to incomplete KYC."
+ },
+ {
+  "text": "Please submit voter ID AOA2676038 for identity verification.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 23,
+    "end": 33,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "Please submit voter ID <IN_VOTER_1> for identity verification.",
+  "mask": "Please submit voter ID XXXXXXXXXX for identity verification.",
+  "last4": "Please submit voter ID XXXXXX6038 for identity verification."
+ },
+ {
+  "text": "My GSTIN 28RTIBL8242L5ZC needs to be verified.",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 9,
+    "end": 24,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   }
+  ],
+  "token": "My GSTIN <IN_GSTIN_1> needs to be verified.",
+  "mask": "My GSTIN XXXXXXXXXXXXXXX needs to be verified.",
+  "last4": "My GSTIN XXXXXXXXXXXL5ZC needs to be verified."
+ },
+ {
+  "text": "Please transfer the admission fees to UPI ID neha-764@upi.",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 45,
+    "end": 57,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "Please transfer the admission fees to UPI ID <IN_UPI_1>.",
+  "mask": "Please transfer the admission fees to UPI ID XXXX-XXX@XXX.",
+  "last4": "Please transfer the admission fees to UPI ID XXXX-XXX@upi."
+ },
+ {
+  "text": "My semester fee payment is still pending.",
+  "entities": [],
+  "token": "My semester fee payment is still pending.",
+  "mask": "My semester fee payment is still pending.",
+  "last4": "My semester fee payment is still pending."
+ },
+ {
+  "text": "Kindly process the refund to bank account 73596777196597.",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 42,
+    "end": 56,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank account"
+    ]
+   }
+  ],
+  "token": "Kindly process the refund to bank account <IN_BANK_ACCOUNT_1>.",
+  "mask": "Kindly process the refund to bank account XXXXXXXXXXXXXX.",
+  "last4": "Kindly process the refund to bank account XXXXXXXXXX6597."
+ },
+ {
+  "text": "Please send the payment confirmation to 8746156593.",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 40,
+    "end": 50,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "Please send the payment confirmation to <IN_PHONE_1>.",
+  "mask": "Please send the payment confirmation to XXXXXXXXXX.",
+  "last4": "Please send the payment confirmation to XXXXXX6593."
+ },
+ {
+  "text": "The registration fee must be paid before the deadline.",
+  "entities": [],
+  "token": "The registration fee must be paid before the deadline.",
+  "mask": "The registration fee must be paid before the deadline.",
+  "last4": "The registration fee must be paid before the deadline."
+ },
+ {
+  "text": "My transaction to test476@upi has failed.",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 18,
+    "end": 29,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "My transaction to <IN_UPI_1> has failed.",
+  "mask": "My transaction to XXXXXXX@XXX has failed.",
+  "last4": "My transaction to XXXXXXX@upi has failed."
+ },
+ {
+  "text": "Please verify the fee payment associated with account 56466978786327.",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 54,
+    "end": 68,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "Please verify the fee payment associated with account <IN_BANK_ACCOUNT_1>.",
+  "mask": "Please verify the fee payment associated with account XXXXXXXXXXXXXX.",
+  "last4": "Please verify the fee payment associated with account XXXXXXXXXX6327."
+ },
+ {
+  "text": "The late payment penalty is still outstanding.",
+  "entities": [],
+  "token": "The late payment penalty is still outstanding.",
+  "mask": "The late payment penalty is still outstanding.",
+  "last4": "The late payment penalty is still outstanding."
+ },
+ {
+  "text": "Use IFSC code WODV0440574 for the bank transfer.",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 14,
+    "end": 25,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "Use IFSC code <IN_IFSC_1> for the bank transfer.",
+  "mask": "Use IFSC code XXXXXXXXXXX for the bank transfer.",
+  "last4": "Use IFSC code XXXXXXX0574 for the bank transfer."
+ },
+ {
+  "text": "Please refund the examination fees to rahul_059@ybl.",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 38,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "Please refund the examination fees to <IN_UPI_1>.",
+  "mask": "Please refund the examination fees to XXXXX_XXX@XXX.",
+  "last4": "Please refund the examination fees to XXXXX_XXX@ybl."
+ },
+ {
+  "text": "The IFSC code associated with my account is RKRP0228208.",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 44,
+    "end": 55,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "The IFSC code associated with my account is <IN_IFSC_1>.",
+  "mask": "The IFSC code associated with my account is XXXXXXXXXXX.",
+  "last4": "The IFSC code associated with my account is XXXXXXX8208."
+ },
+ {
+  "text": "Please update GSTIN 34MOBGQ6033S9ZF on the invoice.",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 20,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   }
+  ],
+  "token": "Please update GSTIN <IN_GSTIN_1> on the invoice.",
+  "mask": "Please update GSTIN XXXXXXXXXXXXXXX on the invoice.",
+  "last4": "Please update GSTIN XXXXXXXXXXXS9ZF on the invoice."
+ },
+ {
+  "text": "My voter identification number is HPG5178329.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 34,
+    "end": 44,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "My voter identification number is <IN_VOTER_1>.",
+  "mask": "My voter identification number is XXXXXXXXXX.",
+  "last4": "My voter identification number is XXXXXX8329."
+ },
+ {
+  "text": "Please contact me at 7808634771.",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 21,
+    "end": 31,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:contact"
+    ]
+   }
+  ],
+  "token": "Please contact me at <IN_PHONE_1>.",
+  "mask": "Please contact me at XXXXXXXXXX.",
+  "last4": "Please contact me at XXXXXX4771."
+ },
+ {
+  "text": "I need to update my PAN details WPPCP2714G.",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 32,
+    "end": 42,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "I need to update my PAN details <IN_PAN_1>.",
+  "mask": "I need to update my PAN details XXXXXXXXXX.",
+  "last4": "I need to update my PAN details XXXXXX714G."
+ },
+ {
+  "text": "My business GST registration number is 34DDSHI2663K2ZJ.",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 39,
+    "end": 54,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gst"
+    ]
+   }
+  ],
+  "token": "My business GST registration number is <IN_GSTIN_1>.",
+  "mask": "My business GST registration number is XXXXXXXXXXXXXXX.",
+  "last4": "My business GST registration number is XXXXXXXXXXXK2ZJ."
+ },
+ {
+  "text": "Please update my voter ID information using SSH1340105.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 44,
+    "end": 54,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "Please update my voter ID information using <IN_VOTER_1>.",
+  "mask": "Please update my voter ID information using XXXXXXXXXX.",
+  "last4": "Please update my voter ID information using XXXXXX0105."
+ },
+ {
+  "text": "bro KYC reject ho gayi, PAN RMNTL3549R dobara submit karna padega",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 28,
+    "end": 38,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "bro KYC reject ho gayi, PAN <IN_PAN_1> dobara submit karna padega",
+  "mask": "bro KYC reject ho gayi, PAN XXXXXXXXXX dobara submit karna padega",
+  "last4": "bro KYC reject ho gayi, PAN XXXXXX549R dobara submit karna padega"
+ },
+ {
+  "text": "bhai fees bhar di hai rahul.034@ybl pe, ek baar confirm kar",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 22,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "bhai fees bhar di hai <IN_UPI_1> pe, ek baar confirm kar",
+  "mask": "bhai fees bhar di hai XXXXX.XXX@XXX pe, ek baar confirm kar",
+  "last4": "bhai fees bhar di hai XXXXX.XXX@ybl pe, ek baar confirm kar"
+ },
+ {
+  "text": "sir OTP verification ke liye number 9792253424 update kar do",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 36,
+    "end": 46,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "sir OTP verification ke liye number <IN_PHONE_1> update kar do",
+  "mask": "sir OTP verification ke liye number XXXXXXXXXX update kar do",
+  "last4": "sir OTP verification ke liye number XXXXXX3424 update kar do"
+ },
+ {
+  "text": "hey please check my Aadhaar 3310 0075 6940, verification stuck hai",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 28,
+    "end": 42,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "hey please check my Aadhaar <IN_AADHAAR_1>, verification stuck hai",
+  "mask": "hey please check my Aadhaar XXXX XXXX XXXX, verification stuck hai",
+  "last4": "hey please check my Aadhaar XXXX XXXX 6940, verification stuck hai"
+ },
+ {
+  "text": "yaar account 43871901603148 mein payment receive nahi hui",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 13,
+    "end": 27,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "yaar account <IN_BANK_ACCOUNT_1> mein payment receive nahi hui",
+  "mask": "yaar account XXXXXXXXXXXXXX mein payment receive nahi hui",
+  "last4": "yaar account XXXXXXXXXX3148 mein payment receive nahi hui"
+ },
+ {
+  "text": "bhai refund abhi tak nahi aaya, UPI rahul519@okaxis check karna",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 36,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "bhai refund abhi tak nahi aaya, UPI <IN_UPI_1> check karna",
+  "mask": "bhai refund abhi tak nahi aaya, UPI XXXXXXXX@XXXXXX check karna",
+  "last4": "bhai refund abhi tak nahi aaya, UPI XXXXXXXX@okaxis check karna"
+ },
+ {
+  "text": "mera GSTIN 08CAQGR7087V8ZC galat show ho raha hai website pe",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 11,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   }
+  ],
+  "token": "mera GSTIN <IN_GSTIN_1> galat show ho raha hai website pe",
+  "mask": "mera GSTIN XXXXXXXXXXXXXXX galat show ho raha hai website pe",
+  "last4": "mera GSTIN XXXXXXXXXXXV8ZC galat show ho raha hai website pe"
+ },
+ {
+  "text": "sir IFSC KQZQ0209536 confirm kar dena transfer se pehle",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 9,
+    "end": 20,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "sir IFSC <IN_IFSC_1> confirm kar dena transfer se pehle",
+  "mask": "sir IFSC XXXXXXXXXXX confirm kar dena transfer se pehle",
+  "last4": "sir IFSC XXXXXXX9536 confirm kar dena transfer se pehle"
+ },
+ {
+  "text": "bro mera voter ID ONB3418467 application pending hai",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 18,
+    "end": 28,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "bro mera voter ID <IN_VOTER_1> application pending hai",
+  "mask": "bro mera voter ID XXXXXXXXXX application pending hai",
+  "last4": "bro mera voter ID XXXXXX8467 application pending hai"
+ },
+ {
+  "text": "KYC ke liye PAN GZDFW1185W aur Aadhaar 2187 8515 0280 dono chahiye kya?",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 16,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 39,
+    "end": 53,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:kyc"
+    ]
+   }
+  ],
+  "token": "KYC ke liye PAN <IN_PAN_1> aur Aadhaar <IN_AADHAAR_1> dono chahiye kya?",
+  "mask": "KYC ke liye PAN XXXXXXXXXX aur Aadhaar XXXX XXXX XXXX dono chahiye kya?",
+  "last4": "KYC ke liye PAN XXXXXX185W aur Aadhaar XXXX XXXX 0280 dono chahiye kya?"
+ },
+ {
+  "text": "payment ka screenshot bhej diya hai, account 14137805080037 check kar lo",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 45,
+    "end": 59,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "payment ka screenshot bhej diya hai, account <IN_BANK_ACCOUNT_1> check kar lo",
+  "mask": "payment ka screenshot bhej diya hai, account XXXXXXXXXXXXXX check kar lo",
+  "last4": "payment ka screenshot bhej diya hai, account XXXXXXXXXX0037 check kar lo"
+ },
+ {
+  "text": "fees ki last date aaj hai, payment priya-788@ybl pe kar dena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 35,
+    "end": 48,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:payment"
+    ]
+   }
+  ],
+  "token": "fees ki last date aaj hai, payment <IN_UPI_1> pe kar dena",
+  "mask": "fees ki last date aaj hai, payment XXXXX-XXX@XXX pe kar dena",
+  "last4": "fees ki last date aaj hai, payment XXXXX-XXX@ybl pe kar dena"
+ },
+ {
+  "text": "bhai account verification ke liye HLGO0337951 aur 85585509971334 bhej raha hu",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 34,
+    "end": 45,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 50,
+    "end": 64,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:ifsc code"
+    ]
+   }
+  ],
+  "token": "bhai account verification ke liye <IN_IFSC_1> aur <IN_BANK_ACCOUNT_1> bhej raha hu",
+  "mask": "bhai account verification ke liye XXXXXXXXXXX aur XXXXXXXXXXXXXX bhej raha hu",
+  "last4": "bhai account verification ke liye XXXXXXX7951 aur XXXXXXXXXX1334 bhej raha hu"
+ },
+ {
+  "text": "please check mera GST registration 09BHUPI9420H6ZP, abhi tak approve nahi hua",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 35,
+    "end": 50,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gst"
+    ]
+   }
+  ],
+  "token": "please check mera GST registration <IN_GSTIN_1>, abhi tak approve nahi hua",
+  "mask": "please check mera GST registration XXXXXXXXXXXXXXX, abhi tak approve nahi hua",
+  "last4": "please check mera GST registration XXXXXXXXXXXH6ZP, abhi tak approve nahi hua"
+ },
+ {
+  "text": "URGENT: Complete KYC using Aadhaar 6588 0812 5558 before the deadline.",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 35,
+    "end": 49,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:kyc"
+    ]
+   }
+  ],
+  "token": "URGENT: Complete KYC using Aadhaar <IN_AADHAAR_1> before the deadline.",
+  "mask": "URGENT: Complete KYC using Aadhaar XXXX XXXX XXXX before the deadline.",
+  "last4": "URGENT: Complete KYC using Aadhaar XXXX XXXX 5558 before the deadline."
+ },
+ {
+  "text": "bhai aaj last date hai, fees rahul_949@upi pe abhi transfer kar do",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 29,
+    "end": 42,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "bhai aaj last date hai, fees <IN_UPI_1> pe abhi transfer kar do",
+  "mask": "bhai aaj last date hai, fees XXXXX_XXX@XXX pe abhi transfer kar do",
+  "last4": "bhai aaj last date hai, fees XXXXX_XXX@upi pe abhi transfer kar do"
+ },
+ {
+  "text": "कृपया कल तक अपना आधार 8190 2087 9439 सत्यापित करवा लें।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 22,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   }
+  ],
+  "token": "कृपया कल तक अपना आधार <IN_AADHAAR_1> सत्यापित करवा लें।",
+  "mask": "कृपया कल तक अपना आधार XXXX XXXX XXXX सत्यापित करवा लें।",
+  "last4": "कृपया कल तक अपना आधार XXXX XXXX 9439 सत्यापित करवा लें।"
+ },
+ {
+  "text": "sir payment deadline aaj hai, account 63964495116591 mein transfer kar dena",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 38,
+    "end": 52,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "sir payment deadline aaj hai, account <IN_BANK_ACCOUNT_1> mein transfer kar dena",
+  "mask": "sir payment deadline aaj hai, account XXXXXXXXXXXXXX mein transfer kar dena",
+  "last4": "sir payment deadline aaj hai, account XXXXXXXXXX6591 mein transfer kar dena"
+ },
+ {
+  "text": "अंतिम तिथि से पहले पंजीकरण शुल्क जमा करें।",
+  "entities": [],
+  "token": "अंतिम तिथि से पहले पंजीकरण शुल्क जमा करें।",
+  "mask": "अंतिम तिथि से पहले पंजीकरण शुल्क जमा करें।",
+  "last4": "अंतिम तिथि से पहले पंजीकरण शुल्क जमा करें।"
+ },
+ {
+  "text": "bhai mera KYC pending hai aur account 79689672056872 block ho gaya",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 38,
+    "end": 52,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "bhai mera KYC pending hai aur account <IN_BANK_ACCOUNT_1> block ho gaya",
+  "mask": "bhai mera KYC pending hai aur account XXXXXXXXXXXXXX block ho gaya",
+  "last4": "bhai mera KYC pending hai aur account XXXXXXXXXX6872 block ho gaya"
+ },
+ {
+  "text": "Please update your registered phone number 7545948224 immediately.",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 43,
+    "end": 53,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:phone"
+    ]
+   }
+  ],
+  "token": "Please update your registered phone number <IN_PHONE_1> immediately.",
+  "mask": "Please update your registered phone number XXXXXXXXXX immediately.",
+  "last4": "Please update your registered phone number XXXXXX8224 immediately."
+ },
+ {
+  "text": "कल तक जीएसटी नंबर 16LJXFU6971S5ZP अपडेट करना अनिवार्य है।",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 18,
+    "end": 33,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:जीएसटी"
+    ]
+   }
+  ],
+  "token": "कल तक जीएसटी नंबर <IN_GSTIN_1> अपडेट करना अनिवार्य है।",
+  "mask": "कल तक जीएसटी नंबर XXXXXXXXXXXXXXX अपडेट करना अनिवार्य है।",
+  "last4": "कल तक जीएसटी नंबर XXXXXXXXXXXS5ZP अपडेट करना अनिवार्य है।"
+ },
+ {
+  "text": "Your payment is overdue. Please use UPI priya775@paytm.",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 40,
+    "end": 54,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:payment"
+    ]
+   }
+  ],
+  "token": "Your payment is overdue. Please use UPI <IN_UPI_1>.",
+  "mask": "Your payment is overdue. Please use UPI XXXXXXXX@XXXXX.",
+  "last4": "Your payment is overdue. Please use UPI XXXXXXXX@paytm."
+ },
+ {
+  "text": "सर मेरा पैन BQNTP7981B आज ही अपडेट कर दीजिए।",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 12,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   }
+  ],
+  "token": "सर मेरा पैन <IN_PAN_1> आज ही अपडेट कर दीजिए।",
+  "mask": "सर मेरा पैन XXXXXXXXXX आज ही अपडेट कर दीजिए।",
+  "last4": "सर मेरा पैन XXXXXX981B आज ही अपडेट कर दीजिए।"
+ },
+ {
+  "text": "URGENT: Please verify IFSC WLEH0601387 before processing the transaction.",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 27,
+    "end": 38,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "URGENT: Please verify IFSC <IN_IFSC_1> before processing the transaction.",
+  "mask": "URGENT: Please verify IFSC XXXXXXXXXXX before processing the transaction.",
+  "last4": "URGENT: Please verify IFSC XXXXXXX1387 before processing the transaction."
+ },
+ {
+  "text": "भुगतान की अंतिम तिथि आज है, कृपया राशि जमा करें।",
+  "entities": [],
+  "token": "भुगतान की अंतिम तिथि आज है, कृपया राशि जमा करें।",
+  "mask": "भुगतान की अंतिम तिथि आज है, कृपया राशि जमा करें।",
+  "last4": "भुगतान की अंतिम तिथि आज है, कृपया राशि जमा करें।"
+ },
+ {
+  "text": "Your voter ID ZOO5558946 needs verification before registration closes.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 14,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "Your voter ID <IN_VOTER_1> needs verification before registration closes.",
+  "mask": "Your voter ID XXXXXXXXXX needs verification before registration closes.",
+  "last4": "Your voter ID XXXXXX8946 needs verification before registration closes."
+ },
+ {
+  "text": "My Aadhaar is 6742 8792 8243, PAN is ZTOHK0158H, and phone number is 6898347374.",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 14,
+    "end": 28,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 37,
+    "end": 47,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 69,
+    "end": 79,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:phone"
+    ]
+   }
+  ],
+  "token": "My Aadhaar is <IN_AADHAAR_1>, PAN is <IN_PAN_1>, and phone number is <IN_PHONE_1>.",
+  "mask": "My Aadhaar is XXXX XXXX XXXX, PAN is XXXXXXXXXX, and phone number is XXXXXXXXXX.",
+  "last4": "My Aadhaar is XXXX XXXX 8243, PAN is XXXXXX158H, and phone number is XXXXXX7374."
+ },
+ {
+  "text": "mera account 63841198317949 hai aur IFSC HKHI0928944, payment priya.920@okaxis pe bhej do",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 13,
+    "end": 27,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 41,
+    "end": 52,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 62,
+    "end": 78,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:payment"
+    ]
+   }
+  ],
+  "token": "mera account <IN_BANK_ACCOUNT_1> hai aur IFSC <IN_IFSC_1>, payment <IN_UPI_1> pe bhej do",
+  "mask": "mera account XXXXXXXXXXXXXX hai aur IFSC XXXXXXXXXXX, payment XXXXX.XXX@XXXXXX pe bhej do",
+  "last4": "mera account XXXXXXXXXX7949 hai aur IFSC XXXXXXX8944, payment XXXXX.XXX@okaxis pe bhej do"
+ },
+ {
+  "text": "मेरा आधार 6271 6201 6906, पैन FKBBT9005R और मोबाइल नंबर 6961870268 अपडेट करें।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 10,
+    "end": 24,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 30,
+    "end": 40,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 56,
+    "end": 66,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:मोबाइल"
+    ]
+   }
+  ],
+  "token": "मेरा आधार <IN_AADHAAR_1>, पैन <IN_PAN_1> और मोबाइल नंबर <IN_PHONE_1> अपडेट करें।",
+  "mask": "मेरा आधार XXXX XXXX XXXX, पैन XXXXXXXXXX और मोबाइल नंबर XXXXXXXXXX अपडेट करें।",
+  "last4": "मेरा आधार XXXX XXXX 6906, पैन XXXXXX005R और मोबाइल नंबर XXXXXX0268 अपडेट करें।"
+ },
+ {
+  "text": "Please verify GSTIN 08HNXBP7329M3ZF and bank account 76712795868976.",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 20,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 53,
+    "end": 67,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank account"
+    ]
+   }
+  ],
+  "token": "Please verify GSTIN <IN_GSTIN_1> and bank account <IN_BANK_ACCOUNT_1>.",
+  "mask": "Please verify GSTIN XXXXXXXXXXXXXXX and bank account XXXXXXXXXXXXXX.",
+  "last4": "Please verify GSTIN XXXXXXXXXXXM3ZF and bank account XXXXXXXXXX8976."
+ },
+ {
+  "text": "bhai PAN CTSHY7963Z aur Aadhaar 6087 4138 4438 link karwa do, KYC pending hai",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 9,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 32,
+    "end": 46,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "bhai PAN <IN_PAN_1> aur Aadhaar <IN_AADHAAR_1> link karwa do, KYC pending hai",
+  "mask": "bhai PAN XXXXXXXXXX aur Aadhaar XXXX XXXX XXXX link karwa do, KYC pending hai",
+  "last4": "bhai PAN XXXXXX963Z aur Aadhaar XXXX XXXX 4438 link karwa do, KYC pending hai"
+ },
+ {
+  "text": "मेरा बैंक खाता 71246908592434 और आईएफएससी MPGE0775415 भुगतान के लिए उपयोग करें।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 15,
+    "end": 29,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाता"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 42,
+    "end": 53,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:बैंक"
+    ]
+   }
+  ],
+  "token": "मेरा बैंक खाता <IN_BANK_ACCOUNT_1> और आईएफएससी <IN_IFSC_1> भुगतान के लिए उपयोग करें।",
+  "mask": "मेरा बैंक खाता XXXXXXXXXXXXXX और आईएफएससी XXXXXXXXXXX भुगतान के लिए उपयोग करें।",
+  "last4": "मेरा बैंक खाता XXXXXXXXXX2434 और आईएफएससी XXXXXXX5415 भुगतान के लिए उपयोग करें।"
+ },
+ {
+  "text": "My voter ID is NDT9264186, and my Aadhaar number is 5180 9213 9380.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 15,
+    "end": 25,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 52,
+    "end": 66,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "My voter ID is <IN_VOTER_1>, and my Aadhaar number is <IN_AADHAAR_1>.",
+  "mask": "My voter ID is XXXXXXXXXX, and my Aadhaar number is XXXX XXXX XXXX.",
+  "last4": "My voter ID is XXXXXX4186, and my Aadhaar number is XXXX XXXX 9380."
+ },
+ {
+  "text": "Please update PAN RIIAV9300V, GSTIN 15THQHG1386S7ZC, and contact number 6131815309.",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 18,
+    "end": 28,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_GSTIN",
+    "start": 36,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 72,
+    "end": 82,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:contact"
+    ]
+   }
+  ],
+  "token": "Please update PAN <IN_PAN_1>, GSTIN <IN_GSTIN_1>, and contact number <IN_PHONE_1>.",
+  "mask": "Please update PAN XXXXXXXXXX, GSTIN XXXXXXXXXXXXXXX, and contact number XXXXXXXXXX.",
+  "last4": "Please update PAN XXXXXX300V, GSTIN XXXXXXXXXXXS7ZC, and contact number XXXXXX5309."
+ },
+ {
+  "text": "मेरा पैन IHBAC4915Y और बैंक खाता 69626253938686 सत्यापित कर दीजिए।",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 9,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 33,
+    "end": 47,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाता"
+    ]
+   }
+  ],
+  "token": "मेरा पैन <IN_PAN_1> और बैंक खाता <IN_BANK_ACCOUNT_1> सत्यापित कर दीजिए।",
+  "mask": "मेरा पैन XXXXXXXXXX और बैंक खाता XXXXXXXXXXXXXX सत्यापित कर दीजिए।",
+  "last4": "मेरा पैन XXXXXX915Y और बैंक खाता XXXXXXXXXX8686 सत्यापित कर दीजिए।"
+ },
+ {
+  "text": "Aadhaar 6619 9879 6867 se KYC complete karni hai aur refund priya-505@ybl pe chahiye",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 8,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 60,
+    "end": 73,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "Aadhaar <IN_AADHAAR_1> se KYC complete karni hai aur refund <IN_UPI_1> pe chahiye",
+  "mask": "Aadhaar XXXX XXXX XXXX se KYC complete karni hai aur refund XXXXX-XXX@XXX pe chahiye",
+  "last4": "Aadhaar XXXX XXXX 6867 se KYC complete karni hai aur refund XXXXX-XXX@ybl pe chahiye"
+ },
+ {
+  "text": "मेरा मतदाता पहचान पत्र EFL5225441 और मोबाइल नंबर 8093585564 दर्ज करें।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 23,
+    "end": 33,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदाता"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 49,
+    "end": 59,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:मोबाइल"
+    ]
+   }
+  ],
+  "token": "मेरा मतदाता पहचान पत्र <IN_VOTER_1> और मोबाइल नंबर <IN_PHONE_1> दर्ज करें।",
+  "mask": "मेरा मतदाता पहचान पत्र XXXXXXXXXX और मोबाइल नंबर XXXXXXXXXX दर्ज करें।",
+  "last4": "मेरा मतदाता पहचान पत्र XXXXXX5441 और मोबाइल नंबर XXXXXX5564 दर्ज करें।"
+ },
+ {
+  "text": "The account 31918288381834 is linked with IFSC DPHR0760996 and UPI test475@paytm.",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 12,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 47,
+    "end": 58,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 67,
+    "end": 80,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "The account <IN_BANK_ACCOUNT_1> is linked with IFSC <IN_IFSC_1> and UPI <IN_UPI_1>.",
+  "mask": "The account XXXXXXXXXXXXXX is linked with IFSC XXXXXXXXXXX and UPI XXXXXXX@XXXXX.",
+  "last4": "The account XXXXXXXXXX1834 is linked with IFSC XXXXXXX0996 and UPI XXXXXXX@paytm."
+ },
+ {
+  "text": "मेरा आधार 8456 6970 1707 और मतदाता पहचान पत्र QSV8557575 पंजीकरण के लिए आवश्यक हैं।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 10,
+    "end": 24,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   },
+   {
+    "type": "IN_VOTER",
+    "start": 46,
+    "end": 56,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदाता"
+    ]
+   }
+  ],
+  "token": "मेरा आधार <IN_AADHAAR_1> और मतदाता पहचान पत्र <IN_VOTER_1> पंजीकरण के लिए आवश्यक हैं।",
+  "mask": "मेरा आधार XXXX XXXX XXXX और मतदाता पहचान पत्र XXXXXXXXXX पंजीकरण के लिए आवश्यक हैं।",
+  "last4": "मेरा आधार XXXX XXXX 1707 और मतदाता पहचान पत्र XXXXXX7575 पंजीकरण के लिए आवश्यक हैं।"
+ },
+ {
+  "text": "bhai mera Aadhaar card ghar pe reh gaya",
+  "entities": [],
+  "token": "bhai mera Aadhaar card ghar pe reh gaya",
+  "mask": "bhai mera Aadhaar card ghar pe reh gaya",
+  "last4": "bhai mera Aadhaar card ghar pe reh gaya"
+ },
+ {
+  "text": "Please complete your KYC verification tomorrow.",
+  "entities": [],
+  "token": "Please complete your KYC verification tomorrow.",
+  "mask": "Please complete your KYC verification tomorrow.",
+  "last4": "Please complete your KYC verification tomorrow."
+ },
+ {
+  "text": "मुझे अपना पैन कार्ड बनवाना है।",
+  "entities": [],
+  "token": "मुझे अपना पैन कार्ड बनवाना है।",
+  "mask": "मुझे अपना पैन कार्ड बनवाना है।",
+  "last4": "मुझे अपना पैन कार्ड बनवाना है।"
+ },
+ {
+  "text": "Your payment is pending.",
+  "entities": [],
+  "token": "Your payment is pending.",
+  "mask": "Your payment is pending.",
+  "last4": "Your payment is pending."
+ },
+ {
+  "text": "college fees kal tak jama kar dena",
+  "entities": [],
+  "token": "college fees kal tak jama kar dena",
+  "mask": "college fees kal tak jama kar dena",
+  "last4": "college fees kal tak jama kar dena"
+ },
+ {
+  "text": "I forgot my bank account number.",
+  "entities": [],
+  "token": "I forgot my bank account number.",
+  "mask": "I forgot my bank account number.",
+  "last4": "I forgot my bank account number."
+ },
+ {
+  "text": "I need to apply for a voter ID.",
+  "entities": [],
+  "token": "I need to apply for a voter ID.",
+  "mask": "I need to apply for a voter ID.",
+  "last4": "I need to apply for a voter ID."
+ },
+ {
+  "text": "मेरा बैंक खाता अभी सक्रिय नहीं हुआ है।",
+  "entities": [],
+  "token": "मेरा बैंक खाता अभी सक्रिय नहीं हुआ है।",
+  "mask": "मेरा बैंक खाता अभी सक्रिय नहीं हुआ है।",
+  "last4": "मेरा बैंक खाता अभी सक्रिय नहीं हुआ है।"
+ },
+ {
+  "text": "Your KYC documents have been rejected.",
+  "entities": [],
+  "token": "Your KYC documents have been rejected.",
+  "mask": "Your KYC documents have been rejected.",
+  "last4": "Your KYC documents have been rejected."
+ },
+ {
+  "text": "मेरा आधार कार्ड अभी तक नहीं आया है।",
+  "entities": [],
+  "token": "मेरा आधार कार्ड अभी तक नहीं आया है।",
+  "mask": "मेरा आधार कार्ड अभी तक नहीं आया है।",
+  "last4": "मेरा आधार कार्ड अभी तक नहीं आया है।"
+ },
+ {
+  "text": "bhai mera UPI kaam nahi kar raha",
+  "entities": [],
+  "token": "bhai mera UPI kaam nahi kar raha",
+  "mask": "bhai mera UPI kaam nahi kar raha",
+  "last4": "bhai mera UPI kaam nahi kar raha"
+ },
+ {
+  "text": "My PAN card application is still pending.",
+  "entities": [],
+  "token": "My PAN card application is still pending.",
+  "mask": "My PAN card application is still pending.",
+  "last4": "My PAN card application is still pending."
+ },
+ {
+  "text": "सर मेरा जीएसटी पंजीकरण अभी पूरा नहीं हुआ है।",
+  "entities": [],
+  "token": "सर मेरा जीएसटी पंजीकरण अभी पूरा नहीं हुआ है।",
+  "mask": "सर मेरा जीएसटी पंजीकरण अभी पूरा नहीं हुआ है।",
+  "last4": "सर मेरा जीएसटी पंजीकरण अभी पूरा नहीं हुआ है।"
+ },
+ {
+  "text": "ye lo OUBBM2202L",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 6,
+    "end": 16,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "structure"
+    ]
+   }
+  ],
+  "token": "ye lo <IN_PAN_1>",
+  "mask": "ye lo XXXXXXXXXX",
+  "last4": "ye lo XXXXXX202L"
+ },
+ {
+  "text": "adhr no 8317 0669 0747 h bhej diya",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 8,
+    "end": 22,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "verhoeff"
+    ]
+   }
+  ],
+  "token": "adhr no <IN_AADHAAR_1> h bhej diya",
+  "mask": "adhr no XXXX XXXX XXXX h bhej diya",
+  "last4": "adhr no XXXX XXXX 0747 h bhej diya"
+ },
+ {
+  "text": "order id 4513060869 abhi tak nahi aaya",
+  "entities": [],
+  "token": "order id 4513060869 abhi tak nahi aaya",
+  "mask": "order id 4513060869 abhi tak nahi aaya",
+  "last4": "order id 4513060869 abhi tak nahi aaya"
+ },
+ {
+  "text": "adhr no 8812 4158 6830 h, kal tak kyc krwa dena",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 8,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:kyc"
+    ]
+   }
+  ],
+  "token": "adhr no <IN_AADHAAR_1> h, kal tak kyc krwa dena",
+  "mask": "adhr no XXXX XXXX XXXX h, kal tak kyc krwa dena",
+  "last4": "adhr no XXXX XXXX 6830 h, kal tak kyc krwa dena"
+ },
+ {
+  "text": "fone kr 8294938474, urgent kaam h",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 8,
+    "end": 18,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "fone kr <IN_PHONE_1>, urgent kaam h",
+  "mask": "fone kr XXXXXXXXXX, urgent kaam h",
+  "last4": "fone kr XXXXXX8474, urgent kaam h"
+ },
+ {
+  "text": "ye lo JWUHC2835R, update krdo pls",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 6,
+    "end": 16,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "structure"
+    ]
+   }
+  ],
+  "token": "ye lo <IN_PAN_1>, update krdo pls",
+  "mask": "ye lo XXXXXXXXXX, update krdo pls",
+  "last4": "ye lo XXXXXX835R, update krdo pls"
+ },
+ {
+  "text": "aadhar-3286 5707 0491 pan-PQEFZ9719U dono link krdo",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 7,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhar"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 26,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "aadhar-<IN_AADHAAR_1> pan-<IN_PAN_1> dono link krdo",
+  "mask": "aadhar-XXXX XXXX XXXX pan-XXXXXXXXXX dono link krdo",
+  "last4": "aadhar-XXXX XXXX 0491 pan-XXXXXX719U dono link krdo"
+ },
+ {
+  "text": "mera ifsc OWGN0954259 h, transfer kr dena",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 10,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "mera ifsc <IN_IFSC_1> h, transfer kr dena",
+  "mask": "mera ifsc XXXXXXXXXXX h, transfer kr dena",
+  "last4": "mera ifsc XXXXXXX4259 h, transfer kr dena"
+ },
+ {
+  "text": "IFSC:AUVX0785540, acc:65154335664021",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 5,
+    "end": 16,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 22,
+    "end": 36,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "IFSC:<IN_IFSC_1>, acc:<IN_BANK_ACCOUNT_1>",
+  "mask": "IFSC:XXXXXXXXXXX, acc:XXXXXXXXXXXXXX",
+  "last4": "IFSC:XXXXXXX5540, acc:XXXXXXXXXX4021"
+ },
+ {
+  "text": "bhai paise priya778@upi pe bhej de aur call 8090847227 pe krna",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 11,
+    "end": 23,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:paise"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 44,
+    "end": 54,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:call"
+    ]
+   }
+  ],
+  "token": "bhai paise <IN_UPI_1> pe bhej de aur call <IN_PHONE_1> pe krna",
+  "mask": "bhai paise XXXXXXXX@XXX pe bhej de aur call XXXXXXXXXX pe krna",
+  "last4": "bhai paise XXXXXXXX@upi pe bhej de aur call XXXXXX7227 pe krna"
+ },
+ {
+  "text": "sir mera pan no IBEPY3025R galat aa rha h",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 16,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan no"
+    ]
+   }
+  ],
+  "token": "sir mera pan no <IN_PAN_1> galat aa rha h",
+  "mask": "sir mera pan no XXXXXXXXXX galat aa rha h",
+  "last4": "sir mera pan no XXXXXX025R galat aa rha h"
+ },
+ {
+  "text": "adhaar 6757 7104 6563 verify ni ho rha",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 7,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:adhaar"
+    ]
+   }
+  ],
+  "token": "adhaar <IN_AADHAAR_1> verify ni ho rha",
+  "mask": "adhaar XXXX XXXX XXXX verify ni ho rha",
+  "last4": "adhaar XXXX XXXX 6563 verify ni ho rha"
+ },
+ {
+  "text": "account no 42279949230945 me fees jama krwa do",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 11,
+    "end": 25,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account no"
+    ]
+   }
+  ],
+  "token": "account no <IN_BANK_ACCOUNT_1> me fees jama krwa do",
+  "mask": "account no XXXXXXXXXXXXXX me fees jama krwa do",
+  "last4": "account no XXXXXXXXXX0945 me fees jama krwa do"
+ },
+ {
+  "text": "GSTIN:28VZQPL8925N1ZP invoice me add krna",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 6,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   }
+  ],
+  "token": "GSTIN:<IN_GSTIN_1> invoice me add krna",
+  "mask": "GSTIN:XXXXXXXXXXXXXXX invoice me add krna",
+  "last4": "GSTIN:XXXXXXXXXXXN1ZP invoice me add krna"
+ },
+ {
+  "text": "KOI6029838 mera voter id h, registration krdo",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 0,
+    "end": 10,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "<IN_VOTER_1> mera voter id h, registration krdo",
+  "mask": "XXXXXXXXXX mera voter id h, registration krdo",
+  "last4": "XXXXXX9838 mera voter id h, registration krdo"
+ },
+ {
+  "text": "mera naya no 8921515852 save krlo",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 13,
+    "end": 23,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "mera naya no <IN_PHONE_1> save krlo",
+  "mask": "mera naya no XXXXXXXXXX save krlo",
+  "last4": "mera naya no XXXXXX5852 save krlo"
+ },
+ {
+  "text": "kyc pending h, aadhaar 9298 0635 1391 submit kr diya",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 23,
+    "end": 37,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:kyc"
+    ]
+   }
+  ],
+  "token": "kyc pending h, aadhaar <IN_AADHAAR_1> submit kr diya",
+  "mask": "kyc pending h, aadhaar XXXX XXXX XXXX submit kr diya",
+  "last4": "kyc pending h, aadhaar XXXX XXXX 1391 submit kr diya"
+ },
+ {
+  "text": "bhai test.493@paytm pe refund bhej dena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 5,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "bhai <IN_UPI_1> pe refund bhej dena",
+  "mask": "bhai XXXX.XXX@XXXXX pe refund bhej dena",
+  "last4": "bhai XXXX.XXX@paytm pe refund bhej dena"
+ },
+ {
+  "text": "ifsc NAPK0218851 confirm krna before payment",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 5,
+    "end": 16,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "ifsc <IN_IFSC_1> confirm krna before payment",
+  "mask": "ifsc XXXXXXXXXXX confirm krna before payment",
+  "last4": "ifsc XXXXXXX8851 confirm krna before payment"
+ },
+ {
+  "text": "PAN-FRVPI7033W/AADHAR-9831 0122 2838/MOB-8768332869",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 4,
+    "end": 14,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 22,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhar"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 41,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mob"
+    ]
+   }
+  ],
+  "token": "PAN-<IN_PAN_1>/AADHAR-<IN_AADHAAR_1>/MOB-<IN_PHONE_1>",
+  "mask": "PAN-XXXXXXXXXX/AADHAR-XXXX XXXX XXXX/MOB-XXXXXXXXXX",
+  "last4": "PAN-XXXXXX033W/AADHAR-XXXX XXXX 2838/MOB-XXXXXX2869"
+ },
+ {
+  "text": "sir account 81510087836735 aur ifsc FCGX0594278 update kr dijiye",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 12,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 36,
+    "end": 47,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "sir account <IN_BANK_ACCOUNT_1> aur ifsc <IN_IFSC_1> update kr dijiye",
+  "mask": "sir account XXXXXXXXXXXXXX aur ifsc XXXXXXXXXXX update kr dijiye",
+  "last4": "sir account XXXXXXXXXX6735 aur ifsc XXXXXXX4278 update kr dijiye"
+ },
+ {
+  "text": "mera bank ka code ARCC0802941 ye hai",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 18,
+    "end": 29,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:bank"
+    ]
+   }
+  ],
+  "token": "mera bank ka code <IN_IFSC_1> ye hai",
+  "mask": "mera bank ka code XXXXXXXXXXX ye hai",
+  "last4": "mera bank ka code XXXXXXX2941 ye hai"
+ },
+ {
+  "text": "4321 6684 8476 ye mera id number h, verify kro",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 0,
+    "end": 14,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "verhoeff"
+    ]
+   }
+  ],
+  "token": "<IN_AADHAAR_1> ye mera id number h, verify kro",
+  "mask": "XXXX XXXX XXXX ye mera id number h, verify kro",
+  "last4": "XXXX XXXX 8476 ye mera id number h, verify kro"
+ },
+ {
+  "text": "phone:8160092543|upi:rahul-991@okaxis|pan:UUXLR3526G",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 6,
+    "end": 16,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:phone"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 21,
+    "end": 37,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 42,
+    "end": 52,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "phone:<IN_PHONE_1>|upi:<IN_UPI_1>|pan:<IN_PAN_1>",
+  "mask": "phone:XXXXXXXXXX|upi:XXXXX-XXX@XXXXXX|pan:XXXXXXXXXX",
+  "last4": "phone:XXXXXX2543|upi:XXXXX-XXX@okaxis|pan:XXXXXX526G"
+ },
+ {
+  "text": "bhai mera gst 35HGCGC3406T2ZM active nahi ho raha",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 14,
+    "end": 29,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gst"
+    ]
+   }
+  ],
+  "token": "bhai mera gst <IN_GSTIN_1> active nahi ho raha",
+  "mask": "bhai mera gst XXXXXXXXXXXXXXX active nahi ho raha",
+  "last4": "bhai mera gst XXXXXXXXXXXT2ZM active nahi ho raha"
+ },
+ {
+  "text": "QQYK0333883 se payment process kar dena",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 0,
+    "end": 11,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "<IN_IFSC_1> se payment process kar dena",
+  "mask": "XXXXXXXXXXX se payment process kar dena",
+  "last4": "XXXXXXX3883 se payment process kar dena"
+ },
+ {
+  "text": "sir fees ka refund rahul202@ybl par bhej dena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 19,
+    "end": 31,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "sir fees ka refund <IN_UPI_1> par bhej dena",
+  "mask": "sir fees ka refund XXXXXXXX@XXX par bhej dena",
+  "last4": "sir fees ka refund XXXXXXXX@ybl par bhej dena"
+ },
+ {
+  "text": "6287007348 pe otp bhejna aur call bhi krna",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 0,
+    "end": 10,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:call"
+    ]
+   }
+  ],
+  "token": "<IN_PHONE_1> pe otp bhejna aur call bhi krna",
+  "mask": "XXXXXXXXXX pe otp bhejna aur call bhi krna",
+  "last4": "XXXXXX7348 pe otp bhejna aur call bhi krna"
+ },
+ {
+  "text": "mera IFSC CUIN0611183 galat enter ho gaya h",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 10,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "mera IFSC <IN_IFSC_1> galat enter ho gaya h",
+  "mask": "mera IFSC XXXXXXXXXXX galat enter ho gaya h",
+  "last4": "mera IFSC XXXXXXX1183 galat enter ho gaya h"
+ },
+ {
+  "text": "ye pan h mera VPDFD8428X aur mobile 6786659922",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 14,
+    "end": 24,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 36,
+    "end": 46,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mobile"
+    ]
+   }
+  ],
+  "token": "ye pan h mera <IN_PAN_1> aur mobile <IN_PHONE_1>",
+  "mask": "ye pan h mera XXXXXXXXXX aur mobile XXXXXXXXXX",
+  "last4": "ye pan h mera XXXXXX428X aur mobile XXXXXX9922"
+ },
+ {
+  "text": "bhai voter id NBW2764424 upload kar di",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 14,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "bhai voter id <IN_VOTER_1> upload kar di",
+  "mask": "bhai voter id XXXXXXXXXX upload kar di",
+  "last4": "bhai voter id XXXXXX4424 upload kar di"
+ },
+ {
+  "text": "35AVELA7428Q7ZA ko bill me daal do sir",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 0,
+    "end": 15,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "check_char"
+    ]
+   }
+  ],
+  "token": "<IN_GSTIN_1> ko bill me daal do sir",
+  "mask": "XXXXXXXXXXXXXXX ko bill me daal do sir",
+  "last4": "XXXXXXXXXXXQ7ZA ko bill me daal do sir"
+ },
+ {
+  "text": "order 570285873358 ka refund ₹6,916,442 kab aayega?",
+  "entities": [],
+  "token": "order 570285873358 ka refund ₹6,916,442 kab aayega?",
+  "mask": "order 570285873358 ka refund ₹6,916,442 kab aayega?",
+  "last4": "order 570285873358 ka refund ₹6,916,442 kab aayega?"
+ },
+ {
+  "text": "mera pincode 659926 hai, delivery kab hogi?",
+  "entities": [],
+  "token": "mera pincode 659926 hai, delivery kab hogi?",
+  "mask": "mera pincode 659926 hai, delivery kab hogi?",
+  "last4": "mera pincode 659926 hai, delivery kab hogi?"
+ },
+ {
+  "text": "email rahul944@example.com pe confirmation bhej dena",
+  "entities": [],
+  "token": "email rahul944@example.com pe confirmation bhej dena",
+  "mask": "email rahul944@example.com pe confirmation bhej dena",
+  "last4": "email rahul944@example.com pe confirmation bhej dena"
+ },
+ {
+  "text": "order id 479119896225 track kar do",
+  "entities": [],
+  "token": "order id 479119896225 track kar do",
+  "mask": "order id 479119896225 track kar do",
+  "last4": "order id 479119896225 track kar do"
+ },
+ {
+  "text": "OTP:497743, order:6385950217, amount:Rs. 8,186,819",
+  "entities": [],
+  "token": "OTP:497743, order:6385950217, amount:Rs. 8,186,819",
+  "mask": "OTP:497743, order:6385950217, amount:Rs. 8,186,819",
+  "last4": "OTP:497743, order:6385950217, amount:Rs. 8,186,819"
+ },
+ {
+  "text": "delivery 416412 pe kar dena",
+  "entities": [],
+  "token": "delivery 416412 pe kar dena",
+  "mask": "delivery 416412 pe kar dena",
+  "last4": "delivery 416412 pe kar dena"
+ },
+ {
+  "text": "mera email rahul388@example.com abhi bhi active hai",
+  "entities": [],
+  "token": "mera email rahul388@example.com abhi bhi active hai",
+  "mask": "mera email rahul388@example.com abhi bhi active hai",
+  "last4": "mera email rahul388@example.com abhi bhi active hai"
+ },
+ {
+  "text": "24/09/2020 ko payment ki thi, status batao",
+  "entities": [],
+  "token": "24/09/2020 ko payment ki thi, status batao",
+  "mask": "24/09/2020 ko payment ki thi, status batao",
+  "last4": "24/09/2020 ko payment ki thi, status batao"
+ },
+ {
+  "text": "order#4550922112 refund status check kro",
+  "entities": [],
+  "token": "order#4550922112 refund status check kro",
+  "mask": "order#4550922112 refund status check kro",
+  "last4": "order#4550922112 refund status check kro"
+ },
+ {
+  "text": "PINCODE 589050 pe parcel bhejna",
+  "entities": [],
+  "token": "PINCODE 589050 pe parcel bhejna",
+  "mask": "PINCODE 589050 pe parcel bhejna",
+  "last4": "PINCODE 589050 pe parcel bhejna"
+ },
+ {
+  "text": "email:priya989@example.com,date:22/12/2022,amount:₹8,394,940",
+  "entities": [],
+  "token": "email:priya989@example.com,date:22/12/2022,amount:₹8,394,940",
+  "mask": "email:priya989@example.com,date:22/12/2022,amount:₹8,394,940",
+  "last4": "email:priya989@example.com,date:22/12/2022,amount:₹8,394,940"
+ },
+ {
+  "text": "bhai order 6535350443 cancel krna hai",
+  "entities": [],
+  "token": "bhai order 6535350443 cancel krna hai",
+  "mask": "bhai order 6535350443 cancel krna hai",
+  "last4": "bhai order 6535350443 cancel krna hai"
+ },
+ {
+  "text": "my account details 86597974615659 and IFSC IQZS0909292 are correct",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 19,
+    "end": 33,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account details"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 43,
+    "end": 54,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "my account details <IN_BANK_ACCOUNT_1> and IFSC <IN_IFSC_1> are correct",
+  "mask": "my account details XXXXXXXXXXXXXX and IFSC XXXXXXXXXXX are correct",
+  "last4": "my account details XXXXXXXXXX5659 and IFSC XXXXXXX9292 are correct"
+ },
+ {
+  "text": "mera ph no6466978786 aur pan noXUKPH5726M note kro",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 10,
+    "end": 20,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ph"
+    ]
+   }
+  ],
+  "token": "mera ph no<IN_PHONE_1> aur pan noXUKPH5726M note kro",
+  "mask": "mera ph noXXXXXXXXXX aur pan noXUKPH5726M note kro",
+  "last4": "mera ph noXXXXXX8786 aur pan noXUKPH5726M note kro"
+ },
+ {
+  "text": "aadhaar:6727 8048 1961;ifsc:BBLE0710623;gst:34GIBPR3404M9ZW",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 8,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 28,
+    "end": 39,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   },
+   {
+    "type": "IN_GSTIN",
+    "start": 44,
+    "end": 59,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gst"
+    ]
+   }
+  ],
+  "token": "aadhaar:<IN_AADHAAR_1>;ifsc:<IN_IFSC_1>;gst:<IN_GSTIN_1>",
+  "mask": "aadhaar:XXXX XXXX XXXX;ifsc:XXXXXXXXXXX;gst:XXXXXXXXXXXXXXX",
+  "last4": "aadhaar:XXXX XXXX 1961;ifsc:XXXXXXX0623;gst:XXXXXXXXXXXM9ZW"
+ },
+ {
+  "text": "sir ye mera PAN EQSPH0815P hai, KYC ke liye use kro",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 16,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "sir ye mera PAN <IN_PAN_1> hai, KYC ke liye use kro",
+  "mask": "sir ye mera PAN XXXXXXXXXX hai, KYC ke liye use kro",
+  "last4": "sir ye mera PAN XXXXXX815P hai, KYC ke liye use kro"
+ },
+ {
+  "text": "4334267262 ka status pending hai, refund Rs. 4,395,462 kab milega?",
+  "entities": [],
+  "token": "4334267262 ka status pending hai, refund Rs. 4,395,462 kab milega?",
+  "mask": "4334267262 ka status pending hai, refund Rs. 4,395,462 kab milega?",
+  "last4": "4334267262 ka status pending hai, refund Rs. 4,395,462 kab milega?"
+ },
+ {
+  "text": "mera aadhar 9822 2754 6313 aur registered mob 7731340105 update kar do",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 12,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhar"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 46,
+    "end": 56,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mob"
+    ]
+   }
+  ],
+  "token": "mera aadhar <IN_AADHAAR_1> aur registered mob <IN_PHONE_1> update kar do",
+  "mask": "mera aadhar XXXX XXXX XXXX aur registered mob XXXXXXXXXX update kar do",
+  "last4": "mera aadhar XXXX XXXX 6313 aur registered mob XXXXXX0105 update kar do"
+ },
+ {
+  "text": "UPI id rahul_789@oksbi pe 2500 bhej dena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 7,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "UPI id <IN_UPI_1> pe 2500 bhej dena",
+  "mask": "UPI id XXXXX_XXX@XXXXX pe 2500 bhej dena",
+  "last4": "UPI id XXXXX_XXX@oksbi pe 2500 bhej dena"
+ },
+ {
+  "text": "mera voter card PIV1603431 abhi tak approve nahi hua",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 16,
+    "end": 26,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "mera voter card <IN_VOTER_1> abhi tak approve nahi hua",
+  "mask": "mera voter card XXXXXXXXXX abhi tak approve nahi hua",
+  "last4": "mera voter card XXXXXX3431 abhi tak approve nahi hua"
+ },
+ {
+  "text": "7225342412 mera naya contact number hai, purana hata do",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 0,
+    "end": 10,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:contact"
+    ]
+   }
+  ],
+  "token": "<IN_PHONE_1> mera naya contact number hai, purana hata do",
+  "mask": "XXXXXXXXXX mera naya contact number hai, purana hata do",
+  "last4": "XXXXXX2412 mera naya contact number hai, purana hata do"
+ },
+ {
+  "text": "Mera IFSC code CAAM0882118 hai; payment isi branch me bhejna",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 15,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "Mera IFSC code <IN_IFSC_1> hai; payment isi branch me bhejna",
+  "mask": "Mera IFSC code XXXXXXXXXXX hai; payment isi branch me bhejna",
+  "last4": "Mera IFSC code XXXXXXX2118 hai; payment isi branch me bhejna"
+ },
+ {
+  "text": "rahul385@oksbi par fees bhej di, receipt 9206305519 pe bhej dena",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 0,
+    "end": 14,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 41,
+    "end": 51,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "<IN_UPI_1> par fees bhej di, receipt <IN_PHONE_1> pe bhej dena",
+  "mask": "XXXXXXXX@XXXXX par fees bhej di, receipt XXXXXXXXXX pe bhej dena",
+  "last4": "XXXXXXXX@oksbi par fees bhej di, receipt XXXXXX5519 pe bhej dena"
+ },
+ {
+  "text": "सर मेरा आधार नंबर 3613 0724 3761 है, कृपया केवाईसी पूरी कर दीजिए।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 18,
+    "end": 32,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   }
+  ],
+  "token": "सर मेरा आधार नंबर <IN_AADHAAR_1> है, कृपया केवाईसी पूरी कर दीजिए।",
+  "mask": "सर मेरा आधार नंबर XXXX XXXX XXXX है, कृपया केवाईसी पूरी कर दीजिए।",
+  "last4": "सर मेरा आधार नंबर XXXX XXXX 3761 है, कृपया केवाईसी पूरी कर दीजिए।"
+ },
+ {
+  "text": "मेरा पैन QZQFG5404P और मोबाइल 7365503418 खाते में अपडेट कर दें।",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 9,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 30,
+    "end": 40,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:मोबाइल"
+    ]
+   }
+  ],
+  "token": "मेरा पैन <IN_PAN_1> और मोबाइल <IN_PHONE_1> खाते में अपडेट कर दें।",
+  "mask": "मेरा पैन XXXXXXXXXX और मोबाइल XXXXXXXXXX खाते में अपडेट कर दें।",
+  "last4": "मेरा पैन XXXXXX404P और मोबाइल XXXXXX3418 खाते में अपडेट कर दें।"
+ },
+ {
+  "text": "बैंक खाते 79026901002406 का आईएफएससी कोड XNNC0310687 है।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 10,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाते"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 41,
+    "end": 52,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "बैंक खाते <IN_BANK_ACCOUNT_1> का आईएफएससी कोड <IN_IFSC_1> है।",
+  "mask": "बैंक खाते XXXXXXXXXXXXXX का आईएफएससी कोड XXXXXXXXXXX है।",
+  "last4": "बैंक खाते XXXXXXXXXX2406 का आईएफएससी कोड XXXXXXX0687 है।"
+ },
+ {
+  "text": "कृपया फीस की राशि यूपीआई rahul-080@paytm पर भेजें।",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 25,
+    "end": 40,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:यूपीआई"
+    ]
+   }
+  ],
+  "token": "कृपया फीस की राशि यूपीआई <IN_UPI_1> पर भेजें।",
+  "mask": "कृपया फीस की राशि यूपीआई XXXXX-XXX@XXXXX पर भेजें।",
+  "last4": "कृपया फीस की राशि यूपीआई XXXXX-XXX@paytm पर भेजें।"
+ },
+ {
+  "text": "मेरा मतदाता पहचान पत्र AJT3178834 आवेदन में दर्ज करें।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 23,
+    "end": 33,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदाता"
+    ]
+   }
+  ],
+  "token": "मेरा मतदाता पहचान पत्र <IN_VOTER_1> आवेदन में दर्ज करें।",
+  "mask": "मेरा मतदाता पहचान पत्र XXXXXXXXXX आवेदन में दर्ज करें।",
+  "last4": "मेरा मतदाता पहचान पत्र XXXXXX8834 आवेदन में दर्ज करें।"
+ },
+ {
+  "text": "जीएसटी नंबर 16OIIJY8237P2Z4 बिल पर लिखना न भूलें।",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 12,
+    "end": 27,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:जीएसटी"
+    ]
+   }
+  ],
+  "token": "जीएसटी नंबर <IN_GSTIN_1> बिल पर लिखना न भूलें।",
+  "mask": "जीएसटी नंबर XXXXXXXXXXXXXXX बिल पर लिखना न भूलें।",
+  "last4": "जीएसटी नंबर XXXXXXXXXXXP2Z4 बिल पर लिखना न भूलें।"
+ },
+ {
+  "text": "मेरे खाते 36497875882135 में छात्रावास की फीस जमा कर दीजिए।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 10,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाते"
+    ]
+   }
+  ],
+  "token": "मेरे खाते <IN_BANK_ACCOUNT_1> में छात्रावास की फीस जमा कर दीजिए।",
+  "mask": "मेरे खाते XXXXXXXXXXXXXX में छात्रावास की फीस जमा कर दीजिए।",
+  "last4": "मेरे खाते XXXXXXXXXX2135 में छात्रावास की फीस जमा कर दीजिए।"
+ },
+ {
+  "text": "आधार 3652 9104 8564 और पैन IHTPN4888N का सत्यापन लंबित है।",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 5,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:आधार"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 27,
+    "end": 37,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   }
+  ],
+  "token": "आधार <IN_AADHAAR_1> और पैन <IN_PAN_1> का सत्यापन लंबित है।",
+  "mask": "आधार XXXX XXXX XXXX और पैन XXXXXXXXXX का सत्यापन लंबित है।",
+  "last4": "आधार XXXX XXXX 8564 और पैन XXXXXX888N का सत्यापन लंबित है।"
+ },
+ {
+  "text": "कृपया मेरे मोबाइल नंबर 7377542437 पर संपर्क करें।",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 23,
+    "end": 33,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:मोबाइल"
+    ]
+   }
+  ],
+  "token": "कृपया मेरे मोबाइल नंबर <IN_PHONE_1> पर संपर्क करें।",
+  "mask": "कृपया मेरे मोबाइल नंबर XXXXXXXXXX पर संपर्क करें।",
+  "last4": "कृपया मेरे मोबाइल नंबर XXXXXX2437 पर संपर्क करें।"
+ },
+ {
+  "text": "बैंक हस्तांतरण के लिए आईएफएससी JXCP0004822 का उपयोग करें।",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 31,
+    "end": 42,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:बैंक"
+    ]
+   }
+  ],
+  "token": "बैंक हस्तांतरण के लिए आईएफएससी <IN_IFSC_1> का उपयोग करें।",
+  "mask": "बैंक हस्तांतरण के लिए आईएफएससी XXXXXXXXXXX का उपयोग करें।",
+  "last4": "बैंक हस्तांतरण के लिए आईएफएससी XXXXXXX4822 का उपयोग करें।"
+ },
+ {
+  "text": "मेरा यूपीआई पता amit-973@upi है, इसी पर धनराशि भेज दीजिए।",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 16,
+    "end": 28,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:यूपीआई"
+    ]
+   }
+  ],
+  "token": "मेरा यूपीआई पता <IN_UPI_1> है, इसी पर धनराशि भेज दीजिए।",
+  "mask": "मेरा यूपीआई पता XXXX-XXX@XXX है, इसी पर धनराशि भेज दीजिए।",
+  "last4": "मेरा यूपीआई पता XXXX-XXX@upi है, इसी पर धनराशि भेज दीजिए।"
+ },
+ {
+  "text": "मतदाता पहचान पत्र संख्या HPI5022117 से पंजीकरण पूरा करें।",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 25,
+    "end": 35,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:मतदाता"
+    ]
+   }
+  ],
+  "token": "मतदाता पहचान पत्र संख्या <IN_VOTER_1> से पंजीकरण पूरा करें।",
+  "mask": "मतदाता पहचान पत्र संख्या XXXXXXXXXX से पंजीकरण पूरा करें।",
+  "last4": "मतदाता पहचान पत्र संख्या XXXXXX2117 से पंजीकरण पूरा करें।"
+ },
+ {
+  "text": "कृपया जीएसटीआईएन 04ZRSFG1626Q9Z1 को व्यापारी खाते में जोड़ें।",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 17,
+    "end": 32,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:जीएसटी"
+    ]
+   }
+  ],
+  "token": "कृपया जीएसटीआईएन <IN_GSTIN_1> को व्यापारी खाते में जोड़ें।",
+  "mask": "कृपया जीएसटीआईएन XXXXXXXXXXXXXXX को व्यापारी खाते में जोड़ें।",
+  "last4": "कृपया जीएसटीआईएन XXXXXXXXXXXQ9Z1 को व्यापारी खाते में जोड़ें।"
+ },
+ {
+  "text": "पैन कार्ड नंबर WUFCN1287L में सुधार कर दीजिए।",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 15,
+    "end": 25,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:पैन"
+    ]
+   }
+  ],
+  "token": "पैन कार्ड नंबर <IN_PAN_1> में सुधार कर दीजिए।",
+  "mask": "पैन कार्ड नंबर XXXXXXXXXX में सुधार कर दीजिए।",
+  "last4": "पैन कार्ड नंबर XXXXXX287L में सुधार कर दीजिए।"
+ },
+ {
+  "text": "मेरी फीस का रिफंड amit_728@upi पर भेज दीजिए।",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 18,
+    "end": 30,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   }
+  ],
+  "token": "मेरी फीस का रिफंड <IN_UPI_1> पर भेज दीजिए।",
+  "mask": "मेरी फीस का रिफंड XXXX_XXX@XXX पर भेज दीजिए।",
+  "last4": "मेरी फीस का रिफंड XXXX_XXX@upi पर भेज दीजिए।"
+ },
+ {
+  "text": "संपर्क के लिए मेरा नया नंबर 9884659778 दर्ज करें।",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 28,
+    "end": 38,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:संपर्क"
+    ]
+   }
+  ],
+  "token": "संपर्क के लिए मेरा नया नंबर <IN_PHONE_1> दर्ज करें।",
+  "mask": "संपर्क के लिए मेरा नया नंबर XXXXXXXXXX दर्ज करें।",
+  "last4": "संपर्क के लिए मेरा नया नंबर XXXXXX9778 दर्ज करें।"
+ },
+ {
+  "text": "कृपया बैंक खाते 54053806554390 का पुनः सत्यापन करें।",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 16,
+    "end": 30,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:खाते"
+    ]
+   }
+  ],
+  "token": "कृपया बैंक खाते <IN_BANK_ACCOUNT_1> का पुनः सत्यापन करें।",
+  "mask": "कृपया बैंक खाते XXXXXXXXXXXXXX का पुनः सत्यापन करें।",
+  "last4": "कृपया बैंक खाते XXXXXXXXXX4390 का पुनः सत्यापन करें।"
+ },
+ {
+  "text": "आईएफएससी YSQO0859376 गलत दर्ज हो गया है, इसे ठीक करें।",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 9,
+    "end": 20,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "आईएफएससी <IN_IFSC_1> गलत दर्ज हो गया है, इसे ठीक करें।",
+  "mask": "आईएफएससी XXXXXXXXXXX गलत दर्ज हो गया है, इसे ठीक करें।",
+  "last4": "आईएफएससी XXXXXXX9376 गलत दर्ज हो गया है, इसे ठीक करें।"
+ },
+ {
+  "text": "My Aadhaar number is 6868 8699 4748; please finish the KYC check.",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 21,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "My Aadhaar number is <IN_AADHAAR_1>; please finish the KYC check.",
+  "mask": "My Aadhaar number is XXXX XXXX XXXX; please finish the KYC check.",
+  "last4": "My Aadhaar number is XXXX XXXX 4748; please finish the KYC check."
+ },
+ {
+  "text": "Kindly update PAN NPOCG2146A in my profile.",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 18,
+    "end": 28,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "Kindly update PAN <IN_PAN_1> in my profile.",
+  "mask": "Kindly update PAN XXXXXXXXXX in my profile.",
+  "last4": "Kindly update PAN XXXXXX146A in my profile."
+ },
+ {
+  "text": "Please call me on 9753498689 regarding account verification.",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 18,
+    "end": 28,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:call"
+    ]
+   }
+  ],
+  "token": "Please call me on <IN_PHONE_1> regarding account verification.",
+  "mask": "Please call me on XXXXXXXXXX regarding account verification.",
+  "last4": "Please call me on XXXXXX8689 regarding account verification."
+ },
+ {
+  "text": "Transfer the refund to UPI ID neha-473@okaxis.",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 30,
+    "end": 45,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "Transfer the refund to UPI ID <IN_UPI_1>.",
+  "mask": "Transfer the refund to UPI ID XXXX-XXX@XXXXXX.",
+  "last4": "Transfer the refund to UPI ID XXXX-XXX@okaxis."
+ },
+ {
+  "text": "My bank account is 87384119831794 and the branch IFSC is YHKH0392894.",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 19,
+    "end": 33,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank account"
+    ]
+   },
+   {
+    "type": "IN_IFSC",
+    "start": 57,
+    "end": 68,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:branch"
+    ]
+   }
+  ],
+  "token": "My bank account is <IN_BANK_ACCOUNT_1> and the branch IFSC is <IN_IFSC_1>.",
+  "mask": "My bank account is XXXXXXXXXXXXXX and the branch IFSC is XXXXXXXXXXX.",
+  "last4": "My bank account is XXXXXXXXXX1794 and the branch IFSC is XXXXXXX2894."
+ },
+ {
+  "text": "Please add GSTIN 28BFDAC1498E2ZF to the invoice.",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 17,
+    "end": 32,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gstin"
+    ]
+   }
+  ],
+  "token": "Please add GSTIN <IN_GSTIN_1> to the invoice.",
+  "mask": "Please add GSTIN XXXXXXXXXXXXXXX to the invoice.",
+  "last4": "Please add GSTIN XXXXXXXXXXXE2ZF to the invoice."
+ },
+ {
+  "text": "Use voter ID KSV0695539 for the registration process.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 13,
+    "end": 23,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "Use voter ID <IN_VOTER_1> for the registration process.",
+  "mask": "Use voter ID XXXXXXXXXX for the registration process.",
+  "last4": "Use voter ID XXXXXX5539 for the registration process."
+ },
+ {
+  "text": "My registered mobile is 6768796187; please change it in the bank records.",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 24,
+    "end": 34,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mobile"
+    ]
+   }
+  ],
+  "token": "My registered mobile is <IN_PHONE_1>; please change it in the bank records.",
+  "mask": "My registered mobile is XXXXXXXXXX; please change it in the bank records.",
+  "last4": "My registered mobile is XXXXXX6187; please change it in the bank records."
+ },
+ {
+  "text": "Aadhaar 2316 1748 7618 and PAN WCKFE9931G are both pending verification.",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 8,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 31,
+    "end": 41,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "Aadhaar <IN_AADHAAR_1> and PAN <IN_PAN_1> are both pending verification.",
+  "mask": "Aadhaar XXXX XXXX XXXX and PAN XXXXXXXXXX are both pending verification.",
+  "last4": "Aadhaar XXXX XXXX 7618 and PAN XXXXXX931G are both pending verification."
+ },
+ {
+  "text": "Please process my college fee payment through amit_689@upi.",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 46,
+    "end": 58,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:payment"
+    ]
+   }
+  ],
+  "token": "Please process my college fee payment through <IN_UPI_1>.",
+  "mask": "Please process my college fee payment through XXXX_XXX@XXX.",
+  "last4": "Please process my college fee payment through XXXX_XXX@upi."
+ },
+ {
+  "text": "My GST registration number is 22CTSHY7963Z5Z2; update the business profile.",
+  "entities": [
+   {
+    "type": "IN_GSTIN",
+    "start": 30,
+    "end": 45,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "check_char",
+     "context:gst"
+    ]
+   }
+  ],
+  "token": "My GST registration number is <IN_GSTIN_1>; update the business profile.",
+  "mask": "My GST registration number is XXXXXXXXXXXXXXX; update the business profile.",
+  "last4": "My GST registration number is XXXXXXXXXXXZ5Z2; update the business profile."
+ },
+ {
+  "text": "Kindly verify IFSC BQHX0152212 before releasing the transfer.",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 19,
+    "end": 30,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "Kindly verify IFSC <IN_IFSC_1> before releasing the transfer.",
+  "mask": "Kindly verify IFSC XXXXXXXXXXX before releasing the transfer.",
+  "last4": "Kindly verify IFSC XXXXXXX2212 before releasing the transfer."
+ },
+ {
+  "text": "Please deposit the amount into account 75595614262234.",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 39,
+    "end": 53,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "Please deposit the amount into account <IN_BANK_ACCOUNT_1>.",
+  "mask": "Please deposit the amount into account XXXXXXXXXXXXXX.",
+  "last4": "Please deposit the amount into account XXXXXXXXXX2234."
+ },
+ {
+  "text": "My voter identification number is IPE8650366; the application is stuck.",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 34,
+    "end": 44,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   }
+  ],
+  "token": "My voter identification number is <IN_VOTER_1>; the application is stuck.",
+  "mask": "My voter identification number is XXXXXXXXXX; the application is stuck.",
+  "last4": "My voter identification number is XXXXXX0366; the application is stuck."
+ },
+ {
+  "text": "PAN:IMICX3493S Aadhaar:5180 9213 9380 Phone:8400360269 UPI:amit_031@ybl",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 4,
+    "end": 14,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 23,
+    "end": 37,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 44,
+    "end": 54,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:phone"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 59,
+    "end": 71,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "PAN:<IN_PAN_1> Aadhaar:<IN_AADHAAR_1> Phone:<IN_PHONE_1> UPI:<IN_UPI_1>",
+  "mask": "PAN:XXXXXXXXXX Aadhaar:XXXX XXXX XXXX Phone:XXXXXXXXXX UPI:XXXX_XXX@XXX",
+  "last4": "PAN:XXXXXX493S Aadhaar:XXXX XXXX 9380 Phone:XXXXXX0269 UPI:XXXX_XXX@ybl"
+ },
+ {
+  "text": "6290 5111 4537,NJCJJ4413S,7030891977 - teeno details update kar do",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 0,
+    "end": 14,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "verhoeff"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 15,
+    "end": 25,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "structure"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 26,
+    "end": 36,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "<IN_AADHAAR_1>,<IN_PAN_1>,<IN_PHONE_1> - teeno details update kar do",
+  "mask": "XXXX XXXX XXXX,XXXXXXXXXX,XXXXXXXXXX - teeno details update kar do",
+  "last4": "XXXX XXXX 4537,XXXXXX413S,XXXXXX1977 - teeno details update kar do"
+ },
+ {
+  "text": "plz verify-PWKTQ2063N; call-9538650512; bank-72059217709358",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 11,
+    "end": 21,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "structure"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 28,
+    "end": 38,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:call"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 45,
+    "end": 59,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank"
+    ]
+   }
+  ],
+  "token": "plz verify-<IN_PAN_1>; call-<IN_PHONE_1>; bank-<IN_BANK_ACCOUNT_1>",
+  "mask": "plz verify-XXXXXXXXXX; call-XXXXXXXXXX; bank-XXXXXXXXXXXXXX",
+  "last4": "plz verify-XXXXXX063N; call-XXXXXX0512; bank-XXXXXXXXXX9358"
+ },
+ {
+  "text": "KYC ke liye 2947 2219 2371/JHEJV5497K chahiye, jaldi bhej raha hu",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 12,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:kyc"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 27,
+    "end": 37,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "structure"
+    ]
+   }
+  ],
+  "token": "KYC ke liye <IN_AADHAAR_1>/<IN_PAN_1> chahiye, jaldi bhej raha hu",
+  "mask": "KYC ke liye XXXX XXXX XXXX/XXXXXXXXXX chahiye, jaldi bhej raha hu",
+  "last4": "KYC ke liye XXXX XXXX 2371/XXXXXX497K chahiye, jaldi bhej raha hu"
+ },
+ {
+  "text": "ZDHR069508199104623440766 dono ek hi bank ke details hain",
+  "entities": [],
+  "token": "ZDHR069508199104623440766 dono ek hi bank ke details hain",
+  "mask": "ZDHR069508199104623440766 dono ek hi bank ke details hain",
+  "last4": "ZDHR069508199104623440766 dono ek hi bank ke details hain"
+ },
+ {
+  "text": "My PAN is VPNHO0690U, my Aadhaar is 7739 3185 2104, and my contact is 8472689643.",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 10,
+    "end": 20,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 36,
+    "end": 50,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 70,
+    "end": 80,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:contact"
+    ]
+   }
+  ],
+  "token": "My PAN is <IN_PAN_1>, my Aadhaar is <IN_AADHAAR_1>, and my contact is <IN_PHONE_1>.",
+  "mask": "My PAN is XXXXXXXXXX, my Aadhaar is XXXX XXXX XXXX, and my contact is XXXXXXXXXX.",
+  "last4": "My PAN is XXXXXX690U, my Aadhaar is XXXX XXXX 2104, and my contact is XXXXXX9643."
+ },
+ {
+  "text": "GSTIN22UGPCB7226R9ZZPANOQXBZ2822A dono invoice me add kro",
+  "entities": [],
+  "token": "GSTIN22UGPCB7226R9ZZPANOQXBZ2822A dono invoice me add kro",
+  "mask": "GSTIN22UGPCB7226R9ZZPANOQXBZ2822A dono invoice me add kro",
+  "last4": "GSTIN22UGPCB7226R9ZZPANOQXBZ2822A dono invoice me add kro"
+ },
+ {
+  "text": "UPI:neha.322@oksbi PHONE:8674447714 AMOUNT:Rs. 2,020,248",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 4,
+    "end": 18,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 25,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:phone"
+    ]
+   }
+  ],
+  "token": "UPI:<IN_UPI_1> PHONE:<IN_PHONE_1> AMOUNT:Rs. 2,020,248",
+  "mask": "UPI:XXXX.XXX@XXXXX PHONE:XXXXXXXXXX AMOUNT:Rs. 2,020,248",
+  "last4": "UPI:XXXX.XXX@oksbi PHONE:XXXXXX7714 AMOUNT:Rs. 2,020,248"
+ },
+ {
+  "text": "VOTER=OYV1310017;AADHAAR=6228 1407 6388;DATE=23/07/2020",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 6,
+    "end": 16,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:voter"
+    ]
+   },
+   {
+    "type": "IN_AADHAAR",
+    "start": 25,
+    "end": 39,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "verhoeff",
+     "context:aadhaar"
+    ]
+   }
+  ],
+  "token": "VOTER=<IN_VOTER_1>;AADHAAR=<IN_AADHAAR_1>;DATE=23/07/2020",
+  "mask": "VOTER=XXXXXXXXXX;AADHAAR=XXXX XXXX XXXX;DATE=23/07/2020",
+  "last4": "VOTER=XXXXXX0017;AADHAAR=XXXX XXXX 6388;DATE=23/07/2020"
+ },
+ {
+  "text": "ifsc code- OGKE0160551 / account no- 75547977665271 / holder details update kro",
+  "entities": [
+   {
+    "type": "IN_IFSC",
+    "start": 11,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 37,
+    "end": 51,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:ifsc"
+    ]
+   }
+  ],
+  "token": "ifsc code- <IN_IFSC_1> / account no- <IN_BANK_ACCOUNT_1> / holder details update kro",
+  "mask": "ifsc code- XXXXXXXXXXX / account no- XXXXXXXXXXXXXX / holder details update kro",
+  "last4": "ifsc code- XXXXXXX0551 / account no- XXXXXXXXXX5271 / holder details update kro"
+ },
+ {
+  "text": "order 1356492093 ka refund Rs. 6,635,221 kab aayega?",
+  "entities": [],
+  "token": "order 1356492093 ka refund Rs. 6,635,221 kab aayega?",
+  "mask": "order 1356492093 ka refund Rs. 6,635,221 kab aayega?",
+  "last4": "order 1356492093 ka refund Rs. 6,635,221 kab aayega?"
+ },
+ {
+  "text": "Your order number is 7842922170; please share the delivery update.",
+  "entities": [],
+  "token": "Your order number is 7842922170; please share the delivery update.",
+  "mask": "Your order number is 7842922170; please share the delivery update.",
+  "last4": "Your order number is 7842922170; please share the delivery update."
+ },
+ {
+  "text": "The invoice amount is ₹4,240,102, payable by 08/04/2021.",
+  "entities": [],
+  "token": "The invoice amount is ₹4,240,102, payable by 08/04/2021.",
+  "mask": "The invoice amount is ₹4,240,102, payable by 08/04/2021.",
+  "last4": "The invoice amount is ₹4,240,102, payable by 08/04/2021."
+ },
+ {
+  "text": "मेरा ऑर्डर 9657214709 कब पहुँचेगा?",
+  "entities": [],
+  "token": "मेरा ऑर्डर 9657214709 कब पहुँचेगा?",
+  "mask": "मेरा ऑर्डर 9657214709 कब पहुँचेगा?",
+  "last4": "मेरा ऑर्डर 9657214709 कब पहुँचेगा?"
+ },
+ {
+  "text": "ओटीपी 481273 कितनी देर तक मान्य रहेगा?",
+  "entities": [],
+  "token": "ओटीपी 481273 कितनी देर तक मान्य रहेगा?",
+  "mask": "ओटीपी 481273 कितनी देर तक मान्य रहेगा?",
+  "last4": "ओटीपी 481273 कितनी देर तक मान्य रहेगा?"
+ },
+ {
+  "text": "कुल भुगतान राशि Rs. 2,991,534 है, अंतिम तिथि 08/05/2022 है।",
+  "entities": [],
+  "token": "कुल भुगतान राशि Rs. 2,991,534 है, अंतिम तिथि 08/05/2022 है।",
+  "mask": "कुल भुगतान राशि Rs. 2,991,534 है, अंतिम तिथि 08/05/2022 है।",
+  "last4": "कुल भुगतान राशि Rs. 2,991,534 है, अंतिम तिथि 08/05/2022 है।"
+ },
+ {
+  "text": "मेरा पिनकोड 642527 है, पार्सल कब आएगा?",
+  "entities": [],
+  "token": "मेरा पिनकोड 642527 है, पार्सल कब आएगा?",
+  "mask": "मेरा पिनकोड 642527 है, पार्सल कब आएगा?",
+  "last4": "मेरा पिनकोड 642527 है, पार्सल कब आएगा?"
+ },
+ {
+  "text": "Send the receipt to rahul298@example.com after the payment is complete.",
+  "entities": [],
+  "token": "Send the receipt to rahul298@example.com after the payment is complete.",
+  "mask": "Send the receipt to rahul298@example.com after the payment is complete.",
+  "last4": "Send the receipt to rahul298@example.com after the payment is complete."
+ },
+ {
+  "text": "Please deliver order 2672083896 to PINCODE 577895.",
+  "entities": [],
+  "token": "Please deliver order 2672083896 to PINCODE 577895.",
+  "mask": "Please deliver order 2672083896 to PINCODE 577895.",
+  "last4": "Please deliver order 2672083896 to PINCODE 577895."
+ },
+ {
+  "text": "order:8520165242,otp:785990,amount:Rs. 715,785,date:28/07/2027",
+  "entities": [],
+  "token": "order:8520165242,otp:785990,amount:Rs. 715,785,date:28/07/2027",
+  "mask": "order:8520165242,otp:785990,amount:Rs. 715,785,date:28/07/2027",
+  "last4": "order:8520165242,otp:785990,amount:Rs. 715,785,date:28/07/2027"
+ },
+ {
+  "text": "495155 is the delivery area for my order 447098196168.",
+  "entities": [],
+  "token": "495155 is the delivery area for my order 447098196168.",
+  "mask": "495155 is the delivery area for my order 447098196168.",
+  "last4": "495155 is the delivery area for my order 447098196168."
+ },
+ {
+  "text": "email-priya275@example.com par invoice forward kar dena",
+  "entities": [],
+  "token": "email-priya275@example.com par invoice forward kar dena",
+  "mask": "email-priya275@example.com par invoice forward kar dena",
+  "last4": "email-priya275@example.com par invoice forward kar dena"
+ },
+ {
+  "text": "OTP:649594 bas login ke liye aaya hai",
+  "entities": [],
+  "token": "OTP:649594 bas login ke liye aaya hai",
+  "mask": "OTP:649594 bas login ke liye aaya hai",
+  "last4": "OTP:649594 bas login ke liye aaya hai"
+ },
+ {
+  "text": "14/05/2025 ko ₹9,887,457 ka payment scheduled hai",
+  "entities": [],
+  "token": "14/05/2025 ko ₹9,887,457 ka payment scheduled hai",
+  "mask": "14/05/2025 ko ₹9,887,457 ka payment scheduled hai",
+  "last4": "14/05/2025 ko ₹9,887,457 ka payment scheduled hai"
+ },
+ {
+  "text": "पार्सल का पिनकोड 982877 है और ऑर्डर नंबर 7350505139 है।",
+  "entities": [],
+  "token": "पार्सल का पिनकोड 982877 है और ऑर्डर नंबर 7350505139 है।",
+  "mask": "पार्सल का पिनकोड 982877 है और ऑर्डर नंबर 7350505139 है।",
+  "last4": "पार्सल का पिनकोड 982877 है और ऑर्डर नंबर 7350505139 है।"
+ },
+ {
+  "text": "priya370@example.com par confirmation bhejna, phone mat karna",
+  "entities": [],
+  "token": "priya370@example.com par confirmation bhejna, phone mat karna",
+  "mask": "priya370@example.com par confirmation bhejna, phone mat karna",
+  "last4": "priya370@example.com par confirmation bhejna, phone mat karna"
+ },
+ {
+  "text": "Your OTP is 415548; the order reference is 884991124616.",
+  "entities": [],
+  "token": "Your OTP is 415548; the order reference is 884991124616.",
+  "mask": "Your OTP is 415548; the order reference is 884991124616.",
+  "last4": "Your OTP is 415548; the order reference is 884991124616."
+ },
+ {
+  "text": "The payment amount Rs. 4,409,296 is due on 08/04/2021.",
+  "entities": [],
+  "token": "The payment amount Rs. 4,409,296 is due on 08/04/2021.",
+  "mask": "The payment amount Rs. 4,409,296 is due on 08/04/2021.",
+  "last4": "The payment amount Rs. 4,409,296 is due on 08/04/2021."
+ },
+ {
+  "text": "My contact email is priya740@example.com; please update the shipping notice.",
+  "entities": [],
+  "token": "My contact email is priya740@example.com; please update the shipping notice.",
+  "mask": "My contact email is priya740@example.com; please update the shipping notice.",
+  "last4": "My contact email is priya740@example.com; please update the shipping notice."
+ },
+ {
+  "text": "",
+  "entities": [],
+  "token": "",
+  "mask": "",
+  "last4": ""
+ },
+ {
+  "text": "fluid 2345 6789 0124",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 6,
+    "end": 20,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "verhoeff"
+    ]
+   }
+  ],
+  "token": "fluid <IN_AADHAAR_1>",
+  "mask": "fluid XXXX XXXX XXXX",
+  "last4": "fluid XXXX XXXX 0124"
+ },
+ {
+  "text": "2345-6789-0124 aur 2345 6789-0124",
+  "entities": [
+   {
+    "type": "IN_AADHAAR",
+    "start": 0,
+    "end": 14,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "verhoeff"
+    ]
+   }
+  ],
+  "token": "<IN_AADHAAR_1> aur 2345 6789-0124",
+  "mask": "XXXX-XXXX-XXXX aur 2345 6789-0124",
+  "last4": "XXXX-XXXX-0124 aur 2345 6789-0124"
+ },
+ {
+  "text": "+919876543210, 0091 98765 43210, 987-654-3210, 09876543210",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 0,
+    "end": 13,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "country_code"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 15,
+    "end": 31,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "country_code"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 33,
+    "end": 45,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 47,
+    "end": 58,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "<IN_PHONE_1>, <IN_PHONE_1>, <IN_PHONE_1>, <IN_PHONE_1>",
+  "mask": "+XXXXXXXXXXXX, XXXX XXXXX XXXXX, XXX-XXX-XXXX, XXXXXXXXXXX",
+  "last4": "+XXXXXXXX3210, XXXX XXXXX X3210, XXX-XXX-3210, XXXXXXX3210"
+ },
+ {
+  "text": "₹9876543210, Rs. 9876543210, 9876543210 rupees, 9876543210/-",
+  "entities": [],
+  "token": "₹9876543210, Rs. 9876543210, 9876543210 rupees, 9876543210/-",
+  "mask": "₹9876543210, Rs. 9876543210, 9876543210 rupees, 9876543210/-",
+  "last4": "₹9876543210, Rs. 9876543210, 9876543210 rupees, 9876543210/-"
+ },
+ {
+  "text": "TXN9876543210 mob9876543210",
+  "entities": [
+   {
+    "type": "IN_PHONE",
+    "start": 3,
+    "end": 13,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mob"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 17,
+    "end": 27,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mob"
+    ]
+   }
+  ],
+  "token": "TXN<IN_PHONE_1> mob<IN_PHONE_1>",
+  "mask": "TXNXXXXXXXXXX mobXXXXXXXXXX",
+  "last4": "TXNXXXXXX3210 mobXXXXXX3210"
+ },
+ {
+  "text": "name@ybl.kal a.b@ybl root@server upi me@newbank x@example.com",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 13,
+    "end": 20,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle",
+     "context:upi"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 21,
+    "end": 32,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:upi"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 37,
+    "end": 47,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:upi"
+    ]
+   }
+  ],
+  "token": "name@ybl.kal <IN_UPI_1> <IN_UPI_2> upi <IN_UPI_3> x@example.com",
+  "mask": "name@ybl.kal X.X@XXX XXXX@XXXXXX upi XX@XXXXXXX x@example.com",
+  "last4": "name@ybl.kal X.X@ybl XXXX@server upi XX@newbank x@example.com"
+ },
+ {
+  "text": "pan abcpe-1234-f ABCPE 0000 F abcpe1234f",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 4,
+    "end": 16,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_PAN",
+    "start": 30,
+    "end": 40,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   }
+  ],
+  "token": "pan <IN_PAN_1> ABCPE 0000 F <IN_PAN_1>",
+  "mask": "pan XXXXX-XXXX-X ABCPE 0000 F XXXXXXXXXX",
+  "last4": "pan XXXXX-X234-f ABCPE 0000 F XXXXXX234f"
+ },
+ {
+  "text": "bank 9876543210 account 98765432101234567",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 5,
+    "end": 15,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank"
+    ]
+   },
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 24,
+    "end": 41,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:bank"
+    ]
+   }
+  ],
+  "token": "bank <IN_BANK_ACCOUNT_1> account <IN_BANK_ACCOUNT_2>",
+  "mask": "bank XXXXXXXXXX account XXXXXXXXXXXXXXXXX",
+  "last4": "bank XXXXXX3210 account XXXXXXXXXXXXX4567"
+ },
+ {
+  "text": "A.B@ybl a.b@YBL ab@ybl call 98765 43210 ya +91 9876543210",
+  "entities": [
+   {
+    "type": "IN_UPI",
+    "start": 0,
+    "end": 7,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 8,
+    "end": 15,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   },
+   {
+    "type": "IN_UPI",
+    "start": 16,
+    "end": 22,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "known_handle"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 28,
+    "end": 39,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:call"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 43,
+    "end": 57,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "country_code",
+     "context:call"
+    ]
+   }
+  ],
+  "token": "<IN_UPI_1> <IN_UPI_1> <IN_UPI_2> call <IN_PHONE_1> ya <IN_PHONE_1>",
+  "mask": "X.X@XXX X.X@XXX XX@XXX call XXXXX XXXXX ya +XX XXXXXXXXXX",
+  "last4": "X.X@ybl X.X@YBL XX@ybl call XXXXX X3210 ya +XX XXXXXX3210"
+ }
+]

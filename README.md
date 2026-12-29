@@ -75,6 +75,16 @@ engine.analyze("paise rahul.test@okaxis pe bhej do", language="en", entities=shi
 
 Passing `entities` is optional. Without it, Presidio's own detectors for other countries run too, and one of them reported the made-up mobile number `9876543210` as a UK health service number.
 
+## Website
+
+`web/` is a one-page demo (React and TypeScript) that shows what you typed, what the AI sees and the restored reply. The detectors run in the browser, so what you type is not sent anywhere. They are a TypeScript copy of the Python ones, and tests check that both give the same answers.
+
+```bash
+cd web
+npm install
+npm run dev      # npm test runs the comparison with the Python answers
+```
+
 ## Web API
 
 Try it live: **https://dpdp-shield-i1vw.onrender.com/docs** (a free server, so the first visit can take about a minute). Use made-up numbers only.
@@ -186,7 +196,7 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 - [x] Week 3: synthetic Hinglish benchmark with precision, recall and F1, compared with Presidio
 - [x] Week 4: plug detectors into Microsoft Presidio as custom recognizers
 - [x] Week 5: FastAPI service (`/v1/redact`, `/v1/restore`, `/v1/entities`)
-- [ ] Week 6: web demo
+- [x] Week 6: web demo
 - [ ] Week 7: ML layer for names in Hinglish text
 - [ ] Week 8: results table, release v0.1.0
 

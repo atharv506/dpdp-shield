@@ -39,6 +39,8 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
+| 2026-12-29 | Atharv writes Python parts only; Claude writes the frontend | Their choice |
 | 2026-12-29 | Stay on Render's free plan instead of AWS's | The AWS Free plan for new accounts ends after 6 months or when its credits run out, and the app then goes offline |
 | 2026-12-29 | The project is presented as a website, with the API, library and benchmark behind it. A browser extension (ChatGPT only, with a Mask button) comes after launch as version 2 | People can try a link at once; an extension must be installed and can break when the chat page changes. Detectors that run in the browser can be reused in the extension |
 | 2026-12-29 | API: token maps stay in memory for 10 minutes, at most 1,000, under a random ID; responses never contain real values except `/v1/restore`; 20,000 characters per request; one worker | Nothing personal is stored on disk or logged. Several workers would not share the maps |
@@ -117,6 +119,7 @@ dpdp-shield/
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
 │       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
 │       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
+├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (the page), export_rules.py (writes rules.json and parity.json from the Python code)
 └── tests/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
@@ -125,6 +128,7 @@ dpdp-shield/
     ├── test_score.py, test_fill.py, test_run.py, test_speed.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
     ├── test_presidio.py      our detectors inside Presidio's engine; skipped if Presidio is not installed (so also in CI)
     ├── test_api.py, test_sessions.py   web API and its token-map store
+    ├── test_web_rules.py     website word lists and expected answers match the Python code
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
     └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
 ```
@@ -145,6 +149,8 @@ python -m pytest --cov=dpdp_shield --cov-report=term-missing
 ```
 
 Benchmark: `python -m benchmark.run` (dev split); add `--tool presidio` to compare, `--copies 3` to go faster. `--split test` is for final numbers only.
+
+Website: `cd web`, `npm install`, `npm run dev`; tests with `npm test`. After changing a detector, run `python -m web.export_rules` and update `web/src/shield.ts` to match.
 
 Command line: `dpdp-shield redact "mera pan ABCPE1234F hai"` (or pipe text in; `--mode mask|last4`, `--json`).
 
@@ -232,6 +238,11 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Dockerfile built and run on 2026-12-29 (219 MB): redact and restore work, no message text in the logs
 - [x] Live on Render (Atharv's account, free plan, deploys from `main`): https://dpdp-shield-i1vw.onrender.com/docs, tested on 2026-12-29
 
+### Week 6 (in progress)
+
+- [x] Website in `web/` (Vite, React, TypeScript), written by Claude
+- [ ] Put it online as a Render static site and add the link to the README
+
 ### Reading from week 1
 
 - [x] Read Presidio's "getting started" and "adding recognizers" docs (Atharv's reading task)
@@ -305,4 +316,3 @@ Build each like `aadhaar.py`: pattern + check + context words, with tests and sy
 ## 8. Open questions
 
 - Keep MIT, or prefer Apache-2.0 before going public?
-- Demo framework: React (Vite) or Next.js?
