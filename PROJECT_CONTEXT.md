@@ -280,9 +280,9 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Website in `web/` (Vite, React, TypeScript), written by Claude
 - [x] Website live on Render as a Static Site (Atharv's account, Root Directory `web`, deploys from `main`): https://dpdp-shield-demo.onrender.com/, both pages tested on 2026-12-29
 - [x] ChatGPT extension, first version, written by Claude; 22 tests. Also tried on the real chatgpt.com, logged out, with a made-up PAN and the send request blocked on our side: the request held `<IN_PAN_1>`, not the PAN
-- [x] Extension works on logged-in ChatGPT (tested by Atharv, 2026-12-29): the PAN was masked and the reply arrived. A reply that contains a token has not been seen on the real site yet
+- [x] Extension works on logged-in ChatGPT (tested by Atharv, 2026-12-29): the PAN was masked and the reply arrived. In a second test the reply contained the token: ChatGPT called it a masked placeholder, and the real value was shown to the user
 - [x] Extension: "Show what ChatGPT got" button, tokens split over several page elements, privacy page (`/privacy/`), store text (`extension/STORE.md`), `npm run zip`
-- [ ] Extension: real reply with a token, store screenshots, publish (needs Atharv's Chrome Web Store account); then Claude, install steps on the website, own text box
+- [ ] Extension: store screenshots, publish (needs Atharv's Chrome Web Store account); then Claude, install steps on the website, own text box
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [ ] Put it online as a Render static site and add the link to the README
 
