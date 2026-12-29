@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | One Presidio recognizer runs all 8 detectors, in the optional extra `presidio`; types keep our names (`IN_PHONE`, not `PHONE_NUMBER`) | `find_entities` settles overlaps between our detectors before Presidio sees them; the core stays free of dependencies |
 | 2026-12-29 | Test split was run once; failing test messages are not inspected or tuned on. The next measured version needs new test messages | Keeps the published score fair |
 | 2026-12-29 | Presidio is compared with its Indian recognizers switched on (off by default) and a minimum score of 0.3, its best on the dev split | A fair comparison; at its default of 0 it flags most 10-character words with 4 digits as a PAN |
 | 2026-12-29 | Bank account: the word "bank" or a nearby IFSC code is enough evidence | Both were behind misses in the dev messages; people usually send the IFSC with the account number |
@@ -102,6 +103,7 @@ dpdp-shield/
 │   ├── synthetic.py          fake_<type>() makers for every type; broken_aadhaar/pan/gstin() make hard negatives
 │   ├── cli.py                `dpdp-shield redact` (argument or stdin, --mode, --json); __main__.py allows python -m dpdp_shield
 │   ├── masking.py            find_entities() runs detectors and drops overlaps; redact(text, mode); restore(text, mapping)
+│   ├── presidio.py           ShieldRecognizer: use our detectors inside Microsoft Presidio (extra `presidio`)
 │   └── detectors/
 │       ├── __init__.py       ALL_DETECTORS tuple; add each new detector here
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
@@ -113,6 +115,7 @@ dpdp-shield/
     ├── test_detectors.py     week-2 detectors on whole messages (with overlaps), fakes, hard negatives, scores, stdnum GSTIN check
     ├── test_phone_order.py   order IDs are skipped, real phones near "order" are kept
     ├── test_score.py, test_fill.py, test_run.py, test_speed.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
+    ├── test_presidio.py      our detectors inside Presidio's engine; skipped if Presidio is not installed (so also in CI)
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
     └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
 ```
@@ -207,9 +210,15 @@ Tidy and messy messages together. "Slots" is the number of different places an I
 
 Small sample: one missed template moves a type's recall a lot (voter ID has a single template). The failing test messages were not looked at; improve detectors with new dev messages only.
 
-### Not done yet from week 1
+### Week 4 (in progress)
 
-- [ ] Read Presidio's "getting started" and "adding recognizers" docs (Atharv's reading task)
+- [x] `ShieldRecognizer` in `src/dpdp_shield/presidio.py` runs all our detectors inside Presidio; `to_results` written by Atharv
+- [ ] Round trip (mask, pretend AI, restore) in `examples/safe_chat.py`
+- [ ] README section on using it with Presidio
+
+### Reading from week 1
+
+- [x] Read Presidio's "getting started" and "adding recognizers" docs (Atharv's reading task)
 
 ## 7. Next steps (weeks 3 to 8)
 
