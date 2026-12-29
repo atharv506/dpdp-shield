@@ -303,7 +303,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Checked before going public: all 41 commits scanned for keys, emails, paths and ID numbers (none private found); API and token fixes above; screenshots on the website can be enlarged
 - [x] GitHub links on the website (menu, footer, extension page, developer guide); Atharv made the repo public on 2026-12-29, and CI is green
 - [x] Demo GIF (`docs/demo.gif`, recorded on the live website), `CHANGELOG.md`, version 0.1.0
-- [ ] Publish the v0.1.0 release on GitHub
+- [x] v0.1.0 release published on GitHub by Atharv (2026-12-29)
 
 ### Reading from week 1
 
