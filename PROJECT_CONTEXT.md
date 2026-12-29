@@ -39,6 +39,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Website design: a chat window beside what the AI receives; orange always means private, teal means masked; one light theme; Anek font (Latin and Devanagari). Page text and numbers are in `web/src/content.ts` | Atharv rejected the first two designs; the working demo is the most convincing thing to show first |
 | 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
 | 2026-12-29 | Atharv writes Python parts only; Claude writes the frontend | Their choice |
 | 2026-12-29 | Stay on Render's free plan instead of AWS's | The AWS Free plan for new accounts ends after 6 months or when its credits run out, and the app then goes offline |
@@ -119,7 +120,7 @@ dpdp-shield/
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
 │       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
 │       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
-├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (the page), export_rules.py (writes rules.json and parity.json from the Python code)
+├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (the page), src/content.ts (its text, samples and results), export_rules.py (writes rules.json and parity.json from the Python code)
 └── tests/
     ├── test_verhoeff.py      textbook example (236 -> 3), every typo and neighbour swap caught, stdnum cross-check
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
