@@ -1,6 +1,6 @@
 // Shows the real values in the chat, and can switch back to the tokens the AI got.
 import { EDITABLE, wait } from "./editor";
-import { switchButton } from "./notice";
+import { notice, switchButton } from "./notice";
 import { fillIn, tokensIn, type Span } from "./vault";
 
 const SETTLED = 700; // ms without changes before we treat the text as finished
@@ -171,10 +171,16 @@ export async function lost(text: string): Promise<string[]> {
   return tokens.filter((t) => !values.has(t));
 }
 
-/** Copy with real values. False means there was nothing to change, so the page should copy as usual. */
+const COPIED = "Copied with your real values";
+
+function sayLost(tokens: string[]): void {
+  notice(`Copied, but ${tokens.join(", ")} is only a token: its real value is no longer saved.`, "stop", 12000);
+}
+
+/** Copy with real values. False means the page should copy as usual. */
 async function copy(texts: Record<string, string>): Promise<boolean> {
   if (showSent) return false; // the user is looking at what ChatGPT got, so copy that
-  await lost(Object.values(texts).join("\n"));
+  const gone = await lost(Object.values(texts).join("\n"));
   let changed = false;
   const blobs = Object.entries(texts).map(([type, text]) => {
     const filled = fillIn(text, valueOf, true);
@@ -182,6 +188,8 @@ async function copy(texts: Record<string, string>): Promise<boolean> {
     return [type, new Blob([filled.text], { type })];
   });
   if (changed) await navigator.clipboard.write([new ClipboardItem(Object.fromEntries(blobs))]);
+  if (gone.length) sayLost(gone);
+  else if (changed) notice(COPIED, "info", 3000);
   return changed;
 }
 
@@ -189,7 +197,30 @@ document.addEventListener("dpdp-shield-copy", (event) => {
   const { id, texts } = JSON.parse((event as CustomEvent<string>).detail);
   const answer = (ok: boolean) =>
     document.dispatchEvent(new CustomEvent("dpdp-shield-copied", { detail: JSON.stringify({ id, ok }) }));
-  copy(texts).then(answer, () => answer(false));
+  copy(texts).then(answer, () => {
+    notice("Copied with tokens, not your real values. Reload the page, or select the text and press Ctrl+C.", "stop", 12000);
+    answer(false);
+  });
+});
+
+// The older way to copy: a "copy" event, from a page's button or from Ctrl+C. It runs after the page's own code.
+window.addEventListener("copy", (event) => {
+  const data = event.clipboardData;
+  if (showSent || !data) return;
+  const box = event.target;
+  const selected =
+    box instanceof HTMLTextAreaElement || box instanceof HTMLInputElement
+      ? box.value.slice(box.selectionStart ?? 0, box.selectionEnd ?? 0)
+      : String(getSelection());
+  // The page either set the data itself, or lets the browser copy the selection.
+  const plain = event.defaultPrevented ? data.getData("text/plain") : selected;
+  const filled = fillIn(plain, valueOf, true);
+  if (!filled.found.length) return;
+  const html = event.defaultPrevented ? data.getData("text/html") : "";
+  event.preventDefault();
+  data.setData("text/plain", filled.text);
+  if (html) data.setData("text/html", fillIn(html, valueOf, true).text);
+  notice(COPIED, "info", 3000);
 });
 
 /** Start watching the page. `ask` gets real values from the background script. */

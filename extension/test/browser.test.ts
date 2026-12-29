@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "esbuild";
-import puppeteer, { type Browser, type Page } from "puppeteer-core";
+import puppeteer, { type Browser, type Page, type SerializedAXNode } from "puppeteer-core";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 
 const CHROME = [
@@ -69,7 +69,6 @@ beforeAll(async () => {
   script = bundle.outputFiles[0].text;
   browser = await puppeteer.launch({ executablePath: CHROME, headless: true, pipe: true, enableExtensions: true });
   id = (await browser.installExtension(resolve("dist"))).id;
-  await browser.defaultBrowserContext().overridePermissions("https://chatgpt.com", ["clipboard-read", "clipboard-write", "clipboard-sanitized-write"]);
   if (shots) mkdirSync(shots, { recursive: true });
 }, 30000);
 afterAll(() => browser?.close());
@@ -86,6 +85,7 @@ afterEach(async () => {
 test("Enter: ChatGPT gets tokens, the user sees real values", async () => {
   await type("mera pan ABCPE1234F hai aur phone 9876543210");
   await pause(300);
+  expect(await message()).toContain("2 private IDs will be masked");
   if (shots) await page.screenshot({ path: `${shots}/typing.png` });
   await page.keyboard.press("Enter");
   expect(await waitSent()).toEqual(["mera pan [IN_PAN_1] hai aur phone [IN_PHONE_1]"]);
@@ -154,6 +154,7 @@ test("if the text can't be changed, nothing is sent", async () => {
   await page.click("#send");
   await pause(600);
   expect(await sent()).toEqual([]);
+  expect(await message()).toContain("Not sent");
   if (shots) await page.screenshot({ path: `${shots}/blocked.png` });
 });
 
@@ -266,31 +267,65 @@ test("a page that already holds an old chat shows the real values after a reload
   await page.waitForFunction(() => document.querySelector(".user")?.textContent === "mera pan ABCPE1234F hai", { timeout: 6000, polling: 50 });
 });
 
+/** The extension's message. Its shadow root is closed, but Chrome's accessibility tree can see it. */
+const message = async () => {
+  const find = (node: SerializedAXNode | null): string =>
+    node?.role === "status"
+      ? (node.children ?? []).map((c) => c.name ?? "").join("")
+      : (node?.children ?? []).map(find).join("");
+  return find(await page.accessibility.snapshot({ interestingOnly: false }));
+};
+
+/** Click a copy button with Chrome's normal permissions, then read the clipboard. */
+async function copied(button: string) {
+  const context = browser.defaultBrowserContext();
+  await context.clearPermissionOverrides();
+  await page.click(button);
+  await pause(300);
+  await context.overridePermissions("https://chatgpt.com", ["clipboard-read"]);
+  const result = await page.evaluate(async () => {
+    const [item] = await navigator.clipboard.read();
+    const get = async (type: string) => (item.types.includes(type) ? (await item.getType(type)).text() : "");
+    return { plain: await get("text/plain"), html: await get("text/html") };
+  });
+  await context.clearPermissionOverrides();
+  return result;
+}
+
 test("ChatGPT's copy buttons copy real values, unless the tokens are on screen", async () => {
-  const clipboard = () =>
-    page.evaluate(async () => {
-      const [item] = await navigator.clipboard.read();
-      const get = async (type: string) => (item.types.includes(type) ? (await item.getType(type)).text() : "");
-      return { plain: await get("text/plain"), html: await get("text/html") };
-    });
+  const real = "Theek hai: mera pan ABCPE1234F hai. Ho gaya.";
+  const token = "Theek hai: mera pan [IN_PAN_1] hai. Ho gaya.";
   await type("mera pan ABCPE1234F hai");
   await page.keyboard.press("Enter");
   await waitReply("Ho gaya");
-  await page.click("#copy");
-  await pause(200);
-  expect((await clipboard()).plain).toBe("Theek hai: mera pan ABCPE1234F hai. Ho gaya.");
-  await page.click("#copy-rich");
-  await pause(200);
-  expect((await clipboard()).html).toContain("<b>Theek hai: mera pan ABCPE1234F hai. Ho gaya.</b>");
+  expect((await copied("#copy")).plain).toBe(real);
+  expect(await message()).toContain("Copied with your real values");
+  if (shots) await page.screenshot({ path: `${shots}/copied.png` });
+  const rich = await copied("#copy-rich");
+  expect(rich.plain).toBe(real);
+  expect(rich.html).toContain(`<b>${real}</b>`);
   await page.mouse.click(500, 28); // show what ChatGPT got
-  await page.click("#copy");
-  await pause(200);
-  expect((await clipboard()).plain).toBe("Theek hai: mera pan [IN_PAN_1] hai. Ho gaya.");
+  expect((await copied("#copy")).plain).toBe(token);
+  expect((await copied("#copy-old")).plain).toBe(token);
+  await page.mouse.click(500, 28);
+  expect((await copied("#copy-old")).plain).toBe(real);
+});
+
+test("copying a token whose value is gone copies the token and says so", async () => {
+  await page.evaluate(() => void (window.reply = () => "PAN: [IN_PAN_7] hai"));
+  await type("hello");
+  await page.keyboard.press("Enter");
+  await waitReply("[IN_PAN_7] hai");
+  expect((await copied("#copy")).plain).toBe("PAN: [IN_PAN_7] hai");
+  await pause(300);
+  expect(await message()).toContain("[IN_PAN_7] is only a token");
+  if (shots) await page.screenshot({ path: `${shots}/copied-lost.png` });
 });
 
 test("a token whose value is gone gives a warning", async () => {
   await type("mera pan \\<IN_PAN_9> hai");
   await pause(500);
+  expect(await message()).toContain("[IN_PAN_9] is only a token");
   if (shots) await page.screenshot({ path: `${shots}/lost.png` });
 });
 

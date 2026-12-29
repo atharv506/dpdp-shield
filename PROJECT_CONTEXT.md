@@ -285,7 +285,8 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] Extension works on logged-in ChatGPT (tested by Atharv, 2026-12-29): the PAN was masked and the reply arrived. In a second test the reply contained the token: ChatGPT called it a masked placeholder, and the real value was shown to the user
 - [x] Extension: "Show what ChatGPT got" button, tokens split over several page elements, privacy page (`/privacy/`), store text (`extension/STORE.md`), `npm run zip`
 - [x] Full flow confirmed by Atharv on logged-in ChatGPT with version 0.1.1: PAN and phone masked, real values shown in ChatGPT's email, no `<escape>` tags
-- [ ] Extension: try the copy buttons (0.1.2) on the real site, store screenshots, publish (needs Atharv's Chrome Web Store account); then Claude, install steps on the website, own text box
+- [ ] Extension: copy buttons on the real site. Atharv got tokens from an email's copy button (version and cause not confirmed). 0.1.3 handles three ways of copying and shows a message after each copy; check it in a new chat
+- [ ] Extension: store screenshots, publish (needs Atharv's Chrome Web Store account); then Claude, install steps on the website, own text box
 - [x] Developer guide page at `/developers/`, with fuller API descriptions in `/docs`
 - [ ] Put it online as a Render static site and add the link to the README
 

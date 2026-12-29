@@ -5,6 +5,7 @@ let host: HTMLElement | null = null;
 let message: HTMLElement;
 let button: HTMLButtonElement;
 let timer = 0;
+let aboutTyping = false;
 
 function draw(): void {
   if (!host) {
@@ -36,7 +37,15 @@ export function notice(text: string, kind: "info" | "stop" = "info", forMs = 0):
   clearTimeout(timer);
   message.dataset.kind = kind;
   message.textContent = text;
+  aboutTyping = false;
   if (forMs) timer = window.setTimeout(() => (message.textContent = ""), forMs);
+}
+
+/** A message about the text being typed. An empty one only removes an earlier message of this kind. */
+export function typingNotice(text: string, kind: "info" | "stop" = "info"): void {
+  if (!text && !aboutTyping) return;
+  notice(text, kind);
+  aboutTyping = !!text;
 }
 
 /** The button that switches between real values and what the AI got. */

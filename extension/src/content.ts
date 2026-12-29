@@ -2,7 +2,7 @@
 import { findEntities, identity } from "../../web/src/shield";
 import type { Request } from "./background";
 import { change, EDITABLE, read, wait } from "./editor";
-import { notice } from "./notice";
+import { notice, typingNotice } from "./notice";
 import { forget, learn, lost, watch } from "./replies";
 
 const LONG_PASTE = 4000; // ChatGPT can turn a long paste into a file, which we can't mask
@@ -166,9 +166,9 @@ window.addEventListener(
       const text = read(box);
       const [token] = await lost(text).catch(() => []);
       if (busy || read(box) !== text) return;
-      if (token) return notice(`${token} is only a token, and its real value is no longer saved. Type the real value instead.`, "stop");
+      if (token) return typingNotice(`${token} is only a token, and its real value is no longer saved. Type the real value instead.`, "stop");
       const count = enabled ? findEntities(text).length : 0;
-      notice(count ? `${plural(count)} will be masked when you send` : "");
+      typingNotice(count ? `${plural(count)} will be masked when you send` : "");
     }, 200);
   },
   true,

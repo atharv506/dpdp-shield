@@ -31,9 +31,12 @@ Clipboard.prototype.writeText = async function (text) {
 
 Clipboard.prototype.write = async function (items) {
   const item = items[0];
-  if (items.length === 1 && item.types.every((t) => t === "text/plain" || t === "text/html")) {
+  if (items.length === 1 && item.types.includes("text/plain")) {
     const texts: Texts = {};
-    for (const type of item.types) texts[type] = await (await item.getType(type)).text();
+    // Any other kind of data next to the text would still hold the tokens, so it is left out.
+    for (const type of ["text/plain", "text/html"]) {
+      if (item.types.includes(type)) texts[type] = await (await item.getType(type)).text();
+    }
     if (await copyWithValues(texts)) return;
   }
   return write.call(this, items);

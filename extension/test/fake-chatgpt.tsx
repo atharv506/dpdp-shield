@@ -76,8 +76,21 @@ function App() {
           const { text } = messages.at(-1)!;
           const blob = (type: string, t: string) => new Blob([t], { type });
           void navigator.clipboard.write([
-            new ClipboardItem({ "text/plain": blob("text/plain", text), "text/html": blob("text/html", `<b>${text}</b>`) }),
+            new ClipboardItem({ "text/plain": blob("text/plain", text), "text/html": blob("text/html", `<b>${text}</b>`), "web text/markdown": blob("web text/markdown", text) }),
           ]);
+        }}
+      >
+        Copy
+      </button>
+      <button
+        id="copy-old"
+        onClick={() => {
+          const area = document.createElement("textarea");
+          area.value = messages.at(-1)!.text;
+          document.body.append(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
         }}
       >
         Copy
