@@ -1,5 +1,5 @@
 // Shows the real values in the chat, and can switch back to the tokens the AI got.
-import { EDITABLE } from "./editor";
+import { EDITABLE, wait } from "./editor";
 import { switchButton } from "./notice";
 import { fillIn, tokensIn, type Span } from "./vault";
 
@@ -163,8 +163,13 @@ function restoreAll(root: Node): void {
 }
 
 /** Start watching the page. `ask` gets real values from the background script. */
-export function watch(ask: typeof lookUp): void {
+export async function watch(ask: typeof lookUp): Promise<void> {
   lookUp = ask;
+  // Let the page finish building itself first; React complains if its text changes while it loads.
+  if (document.readyState !== "complete") {
+    await Promise.race([new Promise((done) => window.addEventListener("load", done, { once: true })), wait(4000)]);
+  }
+  await wait(200);
   new MutationObserver((changes) => {
     for (const c of changes) {
       if (c.type === "characterData") restore(c.target as Text);
@@ -172,4 +177,5 @@ export function watch(ask: typeof lookUp): void {
     }
     updateButton();
   }).observe(document, { subtree: true, childList: true, characterData: true });
+  restoreAll(document.body);
 }

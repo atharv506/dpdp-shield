@@ -11,3 +11,4 @@ enabled.addEventListener("change", () => chrome.storage.local.set({ enabled: ena
 document.querySelector("#forget")!.addEventListener("click", () => {
   void chrome.runtime.sendMessage({ ask: "forget" }).then(show);
 });
+document.querySelector("#version")!.textContent = `Version ${chrome.runtime.getManifest().version}`;

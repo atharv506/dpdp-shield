@@ -8,7 +8,7 @@ Text to paste into the developer dashboard. Upload the zip made by `npm run zip`
 
 **Description:**
 
-You type a message in ChatGPT as usual. When you press send, DPDP Shield replaces the Indian IDs it finds with tokens like <IN_PAN_1>. ChatGPT gets the tokens; you still see your real values in the chat.
+You type a message in ChatGPT as usual. When you press send, DPDP Shield replaces the Indian IDs it finds with tokens like [IN_PAN_1]. ChatGPT gets the tokens; you still see your real values in the chat.
 
 - Finds Aadhaar, PAN, UPI ID, phone, GSTIN, IFSC, voter ID and bank account numbers
 - Works in English, Hinglish and Hindi

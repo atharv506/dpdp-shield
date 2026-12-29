@@ -87,7 +87,7 @@ test("Enter: ChatGPT gets tokens, the user sees real values", async () => {
   await pause(300);
   if (shots) await page.screenshot({ path: `${shots}/typing.png` });
   await page.keyboard.press("Enter");
-  expect(await waitSent()).toEqual(["mera pan <IN_PAN_1> hai aur phone <IN_PHONE_1>"]);
+  expect(await waitSent()).toEqual(["mera pan [IN_PAN_1] hai aur phone [IN_PHONE_1]"]);
   await waitReply("Ho gaya");
   expect(await textOf(".assistant")).toBe("Theek hai: mera pan ABCPE1234F hai aur phone 9876543210. Ho gaya.");
   expect(await textOf(".user")).toBe("mera pan ABCPE1234F hai aur phone 9876543210");
@@ -97,7 +97,7 @@ test("Enter: ChatGPT gets tokens, the user sees real values", async () => {
 test("the Send button works the same way", async () => {
   await type("upi rahul.test@okaxis pe bhejo");
   await page.click("#send");
-  expect(await waitSent()).toEqual(["upi <IN_UPI_1> pe bhejo"]);
+  expect(await waitSent()).toEqual(["upi [IN_UPI_1] pe bhejo"]);
 });
 
 test("a message with nothing private is sent untouched, once", async () => {
@@ -116,7 +116,7 @@ test("Shift+Enter adds a line and does not send; every line is masked", async ()
   expect(await sent()).toEqual([]);
   await page.keyboard.type("मेरा आधार 2345 6789 0124 है");
   await page.keyboard.press("Enter");
-  expect(await waitSent()).toEqual(["pan <IN_PAN_1>\nमेरा आधार <IN_AADHAAR_1> है"]);
+  expect(await waitSent()).toEqual(["pan [IN_PAN_1]\nमेरा आधार [IN_AADHAAR_1] है"]);
 });
 
 test("the same value keeps its token across messages; a new one gets the next number", async () => {
@@ -125,7 +125,7 @@ test("the same value keeps its token across messages; a new one gets the next nu
   await waitSent(1);
   await type("pan ABCPE1234F aur XYZPE9876K");
   await page.keyboard.press("Enter");
-  expect((await waitSent(2))[1]).toBe("pan <IN_PAN_1> aur <IN_PAN_2>");
+  expect((await waitSent(2))[1]).toBe("pan [IN_PAN_1] aur [IN_PAN_2]");
   await waitReply("Ho gaya");
   expect(await textOf(".assistant")).toContain("pan ABCPE1234F aur XYZPE9876K");
 });
@@ -134,7 +134,7 @@ test("editing an old message in a plain text box is masked too", async () => {
   await page.click("#edit");
   await page.type("#old", "pan ABCPE1234F hai");
   await page.click("#save");
-  expect(await waitSent()).toEqual(["pan <IN_PAN_1> hai"]);
+  expect(await waitSent()).toEqual(["pan [IN_PAN_1] hai"]);
 });
 
 test("pressing Enter many times sends once", async () => {
@@ -142,7 +142,7 @@ test("pressing Enter many times sends once", async () => {
   await Promise.all([1, 2, 3, 4].map(() => page.keyboard.press("Enter")));
   await waitSent();
   await pause(300);
-  expect(await sent()).toEqual(["pan <IN_PAN_1> aur phone <IN_PHONE_1>"]);
+  expect(await sent()).toEqual(["pan [IN_PAN_1] aur phone [IN_PHONE_1]"]);
 });
 
 test("if the text can't be changed, nothing is sent", async () => {
@@ -168,7 +168,7 @@ test("a long paste with IDs is refused; a short one is masked on send", async ()
   expect(await textOf(BOX)).toBe("");
   await paste("account 123456789012 ifsc TEST0123456\nvoter ABC1234567");
   await page.keyboard.press("Enter");
-  expect(await waitSent()).toEqual(["account <IN_BANK_ACCOUNT_1> ifsc <IN_IFSC_1>\nvoter <IN_VOTER_1>"]);
+  expect(await waitSent()).toEqual(["account [IN_BANK_ACCOUNT_1] ifsc [IN_IFSC_1]\nvoter [IN_VOTER_1]"]);
 });
 
 test("switched off, it leaves messages alone; switched on again, it masks", async () => {
@@ -181,7 +181,7 @@ test("switched off, it leaves messages alone; switched on again, it masks", asyn
   await page.bringToFront();
   await type("pan ABCPE1234F");
   await page.keyboard.press("Enter");
-  expect((await waitSent(2))[1]).toBe("pan <IN_PAN_1>");
+  expect((await waitSent(2))[1]).toBe("pan [IN_PAN_1]");
 });
 
 test("values survive a page reload, and are gone after Forget", async () => {
@@ -192,8 +192,7 @@ test("values survive a page reload, and are gone after Forget", async () => {
   await page.waitForSelector(BOX);
   await type("IN_PAN_1 kya hai");
   await page.keyboard.press("Enter");
-  await waitReply("Ho gaya");
-  expect(await textOf(".assistant")).toContain("ABCPE1234F");
+  await waitReply("ABCPE1234F kya hai. Ho gaya");
   await inExtension(async (tab) => {
     await tab.waitForFunction(() => document.querySelector("#saved")!.textContent!.startsWith("1 real value "));
     if (shots) await tab.screenshot({ path: `${shots}/popup.png`, clip: { x: 0, y: 0, width: 300, height: 300 } });
@@ -216,14 +215,14 @@ test("the button shows what ChatGPT got, and switches back", async () => {
   await pause(200);
   const clickSwitch = () => page.mouse.click(500, 28);
   await clickSwitch();
-  expect(await textOf(".user")).toBe("mera pan <IN_PAN_1> hai");
-  expect(await textOf(".assistant")).toBe("Theek hai: mera pan <IN_PAN_1> hai. Ho gaya.");
+  expect(await textOf(".user")).toBe("mera pan [IN_PAN_1] hai");
+  expect(await textOf(".assistant")).toBe("Theek hai: mera pan [IN_PAN_1] hai. Ho gaya.");
   if (shots) await page.screenshot({ path: `${shots}/sent.png` });
   await type("phone 9876543210"); // new messages follow the switch too
   await page.keyboard.press("Enter");
   await waitSent(2);
   await waitReply("Ho gaya");
-  expect(await textOf(".assistant")).toContain("phone <IN_PHONE_1>");
+  expect(await textOf(".assistant")).toContain("phone [IN_PHONE_1]");
   await clickSwitch();
   expect(await textOf(".user")).toBe("phone 9876543210");
   expect(await textOf(".assistant")).toContain("phone 9876543210");
@@ -232,13 +231,38 @@ test("the button shows what ChatGPT got, and switches back", async () => {
 test("replies work when the token is split up, or has no brackets and ends the line", async () => {
   await page.evaluate(() => {
     window.split = true;
-    window.reply = () => "PAN: <IN_PAN_1> aur phone IN_PHONE_1";
+    window.reply = () => "PAN: [IN_PAN_1] aur phone IN_PHONE_1";
   });
   await type("pan ABCPE1234F phone 9876543210");
   await page.keyboard.press("Enter");
   await waitReply("PAN: ABCPE1234F aur phone 9876543210");
+  expect(await textOf(".user")).toBe("pan ABCPE1234F phone 9876543210");
   await page.mouse.click(500, 28);
-  expect(await textOf(".assistant")).toBe("PAN: <IN_PAN_1> aur phone IN_PHONE_1");
+  expect(await textOf(".assistant")).toBe("PAN: [IN_PAN_1] aur phone IN_PHONE_1");
+});
+
+test("text pasted in bold is masked, and its values come back", async () => {
+  await page.click(BOX);
+  await page.$eval(BOX, (box) => {
+    const data = new DataTransfer();
+    data.setData("text/html", "<p><b>mera pan ABC</b><b><i>PE1234F</i> aur phone 9876543210 hai.</b></p>");
+    data.setData("text/plain", "mera pan ABCPE1234F aur phone 9876543210 hai.");
+    box.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }));
+  });
+  expect(await page.$$eval(`${BOX} strong`, (all) => all.length)).toBeGreaterThan(0);
+  await page.keyboard.press("Enter");
+  expect(await waitSent()).toEqual(["mera pan [IN_PAN_1] aur phone [IN_PHONE_1] hai."]);
+  await waitReply("Ho gaya");
+  expect(await textOf(".user")).toBe("mera pan ABCPE1234F aur phone 9876543210 hai.");
+});
+
+test("a page that already holds an old chat shows the real values after a reload", async () => {
+  await type("pan ABCPE1234F");
+  await page.keyboard.press("Enter");
+  await waitSent();
+  await page.evaluate(() => sessionStorage.setItem("old", "mera pan [IN_PAN_1] hai"));
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector(".user")?.textContent === "mera pan ABCPE1234F hai", { timeout: 6000, polling: 50 });
 });
 
 test("two tabs never give one token to two values", async () => {
@@ -248,6 +272,6 @@ test("two tabs never give one token to two values", async () => {
   await type("pan ABCPE1234F");
   await Promise.all([page.keyboard.press("Enter"), other.keyboard.press("Enter")]);
   const all = [...(await waitSent(1)), ...(await waitSent(1, other))].sort();
-  expect(all).toEqual(["pan <IN_PAN_1>", "pan <IN_PAN_2>"]);
+  expect(all).toEqual(["pan [IN_PAN_1]", "pan [IN_PAN_2]"]);
   await other.close();
 });

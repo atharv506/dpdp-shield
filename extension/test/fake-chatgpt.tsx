@@ -17,7 +17,10 @@ window.reply = (sent) => `Theek hai: ${sent}. Ho gaya.`;
 function App() {
   const mount = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(null);
-  const [messages, setMessages] = useState<{ who: string; text: string }[]>([]);
+  const [messages, setMessages] = useState<{ who: string; text: string }[]>(() => {
+    const old = sessionStorage.getItem("old");
+    return old ? [{ who: "user", text: old }] : [];
+  });
   const [draft, setDraft] = useState<string | null>(null);
   const [empty, setEmpty] = useState(true);
 
@@ -63,7 +66,7 @@ function App() {
       {messages.map((m, i) => (
         <p key={i} className={m.who} data-message-author-role={m.who}>
           {/* like the fade-in effect: each piece of a word in its own span */}
-          {window.split && m.who === "assistant" ? m.text.split(/(<|>|_| )/).map((w, k) => <span key={k}>{w}</span>) : m.text}
+          {window.split ? m.text.split(/(\[|\]|_| )/).map((w, k) => <span key={k}>{w}</span>) : m.text}
         </p>
       ))}
       <button id="edit" onClick={() => setDraft("")}>Edit</button>

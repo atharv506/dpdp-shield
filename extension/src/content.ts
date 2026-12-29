@@ -172,4 +172,4 @@ window.addEventListener(
 
 // --- replies ---
 
-watch((tokens) => ask<Record<string, string>>({ ask: "values", tokens }));
+void watch((tokens) => ask<Record<string, string>>({ ask: "values", tokens }));
