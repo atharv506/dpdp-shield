@@ -167,3 +167,8 @@ def test_ladakh_state_code_is_accepted():
 
 def test_bank_is_a_clue_for_an_account_number():
     assert found("plz verify, bank-91088289275307") == [("IN_BANK_ACCOUNT", "91088289275307")]
+
+
+def test_ifsc_code_is_a_clue_for_an_account_number():
+    text = "NEFT ke liye details 91088289275307 aur ABCD0123456 hain"
+    assert found(text) == [("IN_BANK_ACCOUNT", "91088289275307"), ("IN_IFSC", "ABCD0123456")]

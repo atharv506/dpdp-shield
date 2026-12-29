@@ -39,6 +39,8 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-29 | Bank account: the word "bank" or a nearby IFSC code is enough evidence | Both were behind misses in the dev messages; people usually send the IFSC with the account number |
+| 2026-12-29 | Known limit: two IDs typed with nothing between them (`{IFSC}{ACCOUNT}`) are missed | No reliable way to see where one ends |
 | 2026-12-28 | Phone: a number right after "order", "order id", "order#" or "ऑर्डर" is skipped, unless a phone word is nearby or it has +91; "संपर्क" (contact) added as a phone word | Every phone false alarm in the messy dev messages was an order ID; real phones must not be lost |
 | 2026-12-28 | Tidy (`templates.txt`) and messy (`messy.txt`) messages are scored in separate tables | Easy messages would hide the misses in the hard ones |
 | 2026-12-28 | Test split: about 20% of templates, chosen by a SHA-256 hash of the template text; never tune on it | Fixed before any score was seen; adding templates later never moves an old one between splits |
@@ -167,7 +169,7 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] `fill` in `benchmark/fill.py` turns a template into a message plus the exact position of each fake value, written by Atharv
 - [x] `evaluate` in `benchmark/run.py`, written by Atharv; run with `python -m benchmark.run`. Look-alike slots in `fill.py`: ORDER, OTP, AMOUNT, DATE, PINCODE, EMAIL
 - [x] First dev-split run on the tidy templates: every type 1.000 except bank account recall 0.909. The templates are too easy, so do not quote these numbers
-- [ ] Bank accounts missed when the only clue is an IFSC code nearby, or the word is over 40 characters away
+- [x] An IFSC code within 40 characters counts as a clue for an account number, by Atharv: tidy dev misses 20 -> 0
 - [x] 151 messy messages in `benchmark/messy.txt` (116 dev, 35 test), provided by Atharv; the test split now covers every ID type
 - [x] First messy dev run, before any fix: phone precision 0.882; recall bank account 0.833, GSTIN 0.889, PAN 0.900, IFSC 0.941; everything else 1.000
 - [x] Order IDs no longer flagged as phones, by Atharv: messy dev false alarms 28 -> 1, no new misses

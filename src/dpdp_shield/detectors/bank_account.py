@@ -16,6 +16,7 @@ from dpdp_shield.detectors._common import (
     entity_from_match,
     looks_like_amount,
 )
+from dpdp_shield.detectors.ifsc import _IFSC_RE
 from dpdp_shield.entities import Entity
 
 ENTITY_TYPE = "IN_BANK_ACCOUNT"
@@ -33,6 +34,9 @@ def detect_bank_account(text: str, min_score: float = BASE_SCORE) -> list[Entity
         if looks_like_amount(text, m.start(), m.end()):
             continue
         word = context_word_near(_CONTEXT_RE, text, m.start(), m.end())
+        nearby = text[max(0, m.start() - 40) : m.end() + 40]
+        if not word and _IFSC_RE.search(nearby):
+            word = "ifsc code"
         if word:
             found.append(entity_from_match(ENTITY_TYPE, m, STRONG_SCORE, ("pattern",), word))
     return found
