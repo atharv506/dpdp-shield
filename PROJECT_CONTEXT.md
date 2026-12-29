@@ -2,7 +2,7 @@
 
 This file is the single source of truth for the project. A fresh Claude Code session (or any developer) should be able to continue the work from this file alone. **Update it in the same commit as any decision or finished step.**
 
-Last updated: 2026-12-29 (week 3, results published)
+Last updated: 2026-12-29 (end of week 3)
 
 ---
 
@@ -94,7 +94,7 @@ dpdp-shield/
 ├── LICENSE                   MIT
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
-├── benchmark/                templates.txt + messy.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), presidio_tool.py (plain Presidio)
+├── benchmark/                templates.txt + messy.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
 ├── src/dpdp_shield/
 │   ├── __init__.py           public API: redact, restore, find_entities, Entity, MODES, RedactResult, __version__
 │   ├── entities.py           Entity dataclass (type, start, end, value, score, reasons) + as_dict()
@@ -112,7 +112,7 @@ dpdp-shield/
     ├── test_aadhaar.py       structure rules, spellings, longer numbers, Hinglish context, min_score, fakes and hard negatives
     ├── test_detectors.py     week-2 detectors on whole messages (with overlaps), fakes, hard negatives, scores, stdnum GSTIN check
     ├── test_phone_order.py   order IDs are skipped, real phones near "order" are kept
-    ├── test_score.py, test_fill.py, test_run.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
+    ├── test_score.py, test_fill.py, test_run.py, test_speed.py, test_presidio_tool.py   benchmark code (no Presidio install needed)
     ├── test_cli.py           arguments, stdin, --mode, --json, Hindi through a pipe
     └── test_masking.py       token/mask/last4, round trip with restore, repeated values, overlaps, entity dict
 ```
@@ -167,7 +167,7 @@ restore("Done for <IN_AADHAAR_1>", r.mapping)
 
 Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is missed as an email; Devanagari digits, card numbers, emails and spaced bank accounts are not detected.
 
-### Week 3 (in progress)
+### Done (week 3, 2026-12-29)
 
 - [x] Scoring functions `count_hits` and `metrics` in `benchmark/score.py`, written by Atharv, with `tests/test_score.py`
 - [x] Installed locally in `.venv` for the comparison: `presidio-analyzer` (the `bench` extra) and `en_core_web_lg`; `faker` is installed but not used
@@ -181,12 +181,12 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] First messy dev run, before any fix: phone precision 0.882; recall bank account 0.833, GSTIN 0.889, PAN 0.900, IFSC 0.941; everything else 1.000
 - [x] Order IDs no longer flagged as phones, by Atharv: messy dev false alarms 28 -> 1, no new misses
 - [x] "bank" is a clue word for account numbers ("बैंक" not added yet), by Atharv: messy dev misses 20 -> 10
-- [ ] Causes to fix: IDs glued to a word or to each other (`pan noABCPE1234F`)
+- [ ] Known limit, left for later: IDs glued to a word or to each other (`pan noABCPE1234F`)
 - [x] Presidio comparison: `python -m benchmark.run --tool presidio` (needs the `bench` extra and `en_core_web_lg`); `to_spans` written by Atharv
 - [x] Dev result: Presidio ties on Aadhaar, GSTIN and voter ID; it has more false alarms on phone and PAN, and no recognizer for UPI, IFSC or Indian bank accounts. Dev numbers favour us, since we fixed our detectors on them
 - [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 0115a47); results below
 - [x] Results published in the README
-- [ ] Measure latency p50/p95
+- [x] Speed per message on the dev split (`python -m benchmark.speed`, `time_each` written by Atharv): shield p50 0.023 ms, p95 0.049 ms; Presidio p50 4.187 ms, p95 8.268 ms (Windows laptop). Presidio also runs a spaCy model, so it does more work
 
 #### Test split results (2026-12-29)
 

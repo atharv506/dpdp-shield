@@ -40,6 +40,17 @@ def shield(text: str) -> list[Span]:
     return [(e.type, e.start, e.end) for e in find_entities(text)]
 
 
+TOOLS = ("shield", "presidio")
+
+
+def get_tool(name: str) -> Callable[[str], list[Span]]:
+    if name == "shield":
+        return shield
+    from benchmark.presidio_tool import MIN_SCORE, make_presidio  # only needed for this tool
+
+    return make_presidio(MIN_SCORE)
+
+
 def evaluate(
     messages: list[Message], detect: Callable[[str], list[Span]]
 ) -> dict[str, tuple[int, int, int]]:
@@ -74,13 +85,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--copies", type=int, default=10, help="messages made from each template")
-    parser.add_argument("--tool", choices=("shield", "presidio"), default="shield")
+    parser.add_argument("--tool", choices=TOOLS, default="shield")
     args = parser.parse_args()
-    detect = shield
-    if args.tool == "presidio":
-        from benchmark.presidio_tool import MIN_SCORE, make_presidio
-
-        detect = make_presidio(MIN_SCORE)
+    detect = get_tool(args.tool)
     for file in FILES:
         messages = make_messages(load_templates(args.split, file), args.copies)
         print(f"\n{file}: {len(messages)} messages, {args.split} split, {args.tool}")

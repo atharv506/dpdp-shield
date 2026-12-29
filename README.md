@@ -62,6 +62,15 @@ Recall is the share of real IDs that were found (a miss is a leak). Precision is
 
 On the 5 types both tools support, Presidio found slightly more but raised 14 false alarms against 0.
 
+**Speed** for one short message, on a Windows laptop:
+
+| | DPDP Shield | Presidio |
+| --- | --- | --- |
+| Typical message (p50) | 0.02 ms | 4.2 ms |
+| Slow message (p95) | 0.05 ms | 8.3 ms |
+
+This is not a like-for-like race: Presidio also runs a language model on each message, which lets it find names and places. DPDP Shield uses rules only and finds neither.
+
 <details>
 <summary>Results for each type</summary>
 
@@ -89,6 +98,7 @@ python -m benchmark.run
 python -m pip install -e ".[bench]"          # for the Presidio comparison
 python -m spacy download en_core_web_lg
 python -m benchmark.run --tool presidio
+python -m benchmark.speed                    # add --tool presidio to compare
 ```
 
 ## How it works
