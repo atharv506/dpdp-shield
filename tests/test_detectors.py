@@ -163,3 +163,7 @@ def test_gstin_agrees_with_stdnum():
 def test_ladakh_state_code_is_accepted():
     first14 = "38ABCPE1234F1Z"
     assert is_valid_gstin(first14 + gstin_check_char(first14))
+
+
+def test_bank_is_a_clue_for_an_account_number():
+    assert found("plz verify, bank-91088289275307") == [("IN_BANK_ACCOUNT", "91088289275307")]

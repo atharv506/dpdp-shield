@@ -171,7 +171,8 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] 151 messy messages in `benchmark/messy.txt` (116 dev, 35 test), provided by Atharv; the test split now covers every ID type
 - [x] First messy dev run, before any fix: phone precision 0.882; recall bank account 0.833, GSTIN 0.889, PAN 0.900, IFSC 0.941; everything else 1.000
 - [x] Order IDs no longer flagged as phones, by Atharv: messy dev false alarms 28 -> 1, no new misses
-- [ ] Causes to fix: IDs glued to a word or to each other (`pan noABCPE1234F`); `bank-` not counted as a clue for account numbers
+- [x] "bank" is a clue word for account numbers ("बैंक" not added yet), by Atharv: messy dev misses 20 -> 10
+- [ ] Causes to fix: IDs glued to a word or to each other (`pan noABCPE1234F`)
 - [ ] Look-alike hard negatives, messy messages, frozen test split, Presidio comparison
 
 ### Not done yet from week 1

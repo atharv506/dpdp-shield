@@ -19,7 +19,7 @@ from dpdp_shield.detectors._common import (
 from dpdp_shield.entities import Entity
 
 ENTITY_TYPE = "IN_BANK_ACCOUNT"
-CONTEXT_WORDS = ("a/c", "acc", "acct", "ac no", "account", "khata", "khaata", "ifsc", "खाता", "खाते", "अकाउंट")
+CONTEXT_WORDS = ("a/c", "acc", "acct", "ac no", "account", "khata", "khaata", "ifsc", "खाता", "खाते", "अकाउंट","खाता नंबर", "खाता संख्या","account number", "account no", "account details", "account information", "bank account", "bank account number", "bank account details", "bank account information","account","account","bank","banking","banking details","banking information","banking account","banking account number","banking account details","banking account information")
 
 _ACCOUNT_RE = re.compile(r"(?<![A-Z0-9+])(?<![0-9]\.)[0-9]{9,18}(?![A-Z0-9@]|\.[0-9])", re.IGNORECASE | re.ASCII)
 _CONTEXT_RE = context_regex(CONTEXT_WORDS)
