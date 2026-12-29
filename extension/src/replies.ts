@@ -260,24 +260,45 @@ document.addEventListener("dpdp-shield-copy", (event) => {
   });
 });
 
-// The older way to copy: a "copy" event, from a page's button or from Ctrl+C. It runs after the page's own code.
-window.addEventListener("copy", (event) => {
+// The older way to copy: a "copy" event, from a page's button or from Ctrl+C.
+let copying: ClipboardEvent | null = null;
+
+/** Put real values in the text being copied. Can run several times for one event. */
+function fillCopy(event: ClipboardEvent): void {
   const data = event.clipboardData;
   if (showSent || !data) return;
-  const box = event.target;
-  const selected =
-    box instanceof HTMLTextAreaElement || box instanceof HTMLInputElement
-      ? box.value.slice(box.selectionStart ?? 0, box.selectionEnd ?? 0)
-      : String(getSelection());
-  // The page either set the data itself, or lets the browser copy the selection.
-  const plain = event.defaultPrevented ? data.getData("text/plain") : selected;
-  const filled = fillIn(plain, valueOf, true);
-  if (!filled.found.length) return;
-  const html = event.defaultPrevented ? data.getData("text/html") : "";
-  event.preventDefault();
-  data.setData("text/plain", filled.text);
-  if (html) data.setData("text/html", fillIn(html, valueOf, true).text);
-  notice(COPIED, "info", 3000);
+  let changed = false;
+  let empty = true;
+  for (const type of ["text/plain", "text/html"]) {
+    const text = data.getData(type);
+    if (text) empty = false;
+    const filled = fillIn(text, valueOf, true);
+    if (!filled.found.length) continue;
+    data.setData(type, filled.text);
+    changed = true;
+  }
+  if (empty && !event.defaultPrevented) {
+    // The page set nothing, so the browser would copy the selection.
+    const box = event.target;
+    const selected =
+      box instanceof HTMLTextAreaElement || box instanceof HTMLInputElement
+        ? box.value.slice(box.selectionStart ?? 0, box.selectionEnd ?? 0)
+        : String(getSelection());
+    const filled = fillIn(selected, valueOf, true);
+    if (filled.found.length) {
+      event.preventDefault();
+      data.setData("text/plain", filled.text);
+      changed = true;
+    }
+  }
+  if (changed) notice(COPIED, "info", 3000);
+}
+
+// First in line, to remember the event for page.ts; and last in line, after the page's own code.
+window.addEventListener("copy", (event) => void (copying = event), true);
+window.addEventListener("copy", fillCopy);
+document.addEventListener("dpdp-shield-copying", () => {
+  if (copying && copying.eventPhase !== Event.NONE) fillCopy(copying);
 });
 
 /** Start watching the page. `ask` gets real values from the background script. */

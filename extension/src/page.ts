@@ -30,14 +30,32 @@ Clipboard.prototype.writeText = async function (text) {
 };
 
 Clipboard.prototype.write = async function (items) {
-  const item = items[0];
-  if (items.length === 1 && item.types.includes("text/plain")) {
+  const [item, ...others] = items;
+  const types = ["text/plain", "text/html"].filter((type) => item?.types.includes(type));
+  if (types.length && !others.length) {
     const texts: Texts = {};
     // Any other kind of data next to the text would still hold the tokens, so it is left out.
-    for (const type of ["text/plain", "text/html"]) {
-      if (item.types.includes(type)) texts[type] = await (await item.getType(type)).text();
-    }
+    for (const type of types) texts[type] = await (await item.getType(type)).text();
     if (await copyWithValues(texts)) return;
   }
   return write.call(this, items);
+};
+
+// The older way: a "copy" event. A page can stop that event before replies.ts sees it at the end,
+// so tell replies.ts at once, while the copied text can still be changed.
+const tell = () => document.dispatchEvent(new CustomEvent("dpdp-shield-copying"));
+const { stopPropagation, stopImmediatePropagation } = Event.prototype;
+const { setData } = DataTransfer.prototype;
+
+Event.prototype.stopPropagation = function () {
+  stopPropagation.call(this);
+  if (this.type === "copy") tell();
+};
+Event.prototype.stopImmediatePropagation = function () {
+  stopImmediatePropagation.call(this);
+  if (this.type === "copy") tell();
+};
+DataTransfer.prototype.setData = function (type, text) {
+  setData.call(this, type, text);
+  if (/IN\\?_/.test(text)) tell();
 };

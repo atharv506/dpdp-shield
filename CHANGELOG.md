@@ -1,5 +1,9 @@
 # Changelog
 
+## ChatGPT extension 0.1.5
+
+- Copying now gives your real values in more cases, including when the page handles the copy event itself.
+
 ## 0.1.0 (2026-12-29)
 
 The first version.

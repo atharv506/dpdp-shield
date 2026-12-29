@@ -1,5 +1,6 @@
 // A stand-in for ChatGPT with the same building blocks: a ProseMirror text box, a React
 // message list, replies that arrive in pieces, and a plain textarea for editing a message.
+import { WAYS } from "./copy-ways";
 import { baseKeymap } from "prosemirror-commands";
 import { keymap } from "prosemirror-keymap";
 import { schema } from "prosemirror-schema-basic";
@@ -114,6 +115,9 @@ function App() {
       >
         Copy
       </button>
+      {Object.entries(WAYS).map(([name, copy]) => (
+        <button key={name} id={`way-${name}`} onClick={() => copy(messages.at(-1)!.text)}>{name}</button>
+      ))}
       <button id="edit" onClick={() => setDraft("")}>Edit</button>
       {draft !== null && (
         <div>

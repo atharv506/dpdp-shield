@@ -4,6 +4,7 @@ import { existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { build } from "esbuild";
 import puppeteer, { type Browser, type Page, type SerializedAXNode } from "puppeteer-core";
+import { WAYS } from "./copy-ways";
 import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from "vitest";
 
 const CHROME = [
@@ -277,11 +278,11 @@ const message = async () => {
 };
 
 /** Click a copy button with Chrome's normal permissions, then read the clipboard. */
-async function copied(button: string) {
+async function copied(button: string, ms = 300) {
   const context = browser.defaultBrowserContext();
   await context.clearPermissionOverrides();
   await page.click(button);
-  await pause(300);
+  await pause(ms);
   await context.overridePermissions("https://chatgpt.com", ["clipboard-read"]);
   const result = await page.evaluate(async () => {
     const [item] = await navigator.clipboard.read();
@@ -310,6 +311,18 @@ test("ChatGPT's copy buttons copy real values, unless the tokens are on screen",
   await page.mouse.click(500, 28);
   expect((await copied("#copy-old")).plain).toBe(real);
 });
+
+test("every way of copying gives the real value", async () => {
+  await type("mera pan ABCPE1234F hai");
+  await page.keyboard.press("Enter");
+  await waitReply("Ho gaya");
+  const got: Record<string, string> = {};
+  for (const way of Object.keys(WAYS)) {
+    const { plain, html } = await copied(`#way-${way}`, way === "slow" ? 1900 : 300);
+    got[way] = /IN_PAN/.test(plain + html) ? "token" : /ABCPE1234F/.test(plain + html) ? "real" : `other: ${plain}`;
+  }
+  expect(got).toEqual(Object.fromEntries(Object.keys(WAYS).map((way) => [way, "real"])));
+}, 20000);
 
 test("an email box: real values are drawn on top, and never enter its text", async () => {
   /** Every text drawn by the extension that Chrome says is visible. */
