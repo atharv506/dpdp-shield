@@ -2,7 +2,7 @@
 
 Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model.
 
-> **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 92.1% of the IDs with 98.6% precision; see [Results](#results).
+> **Status: early prototype (v0.0.1).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
 
 ## Why
 
@@ -110,14 +110,14 @@ Both tools were tested on 73 held-out Hinglish, Hindi and English message templa
 
 | | DPDP Shield | Presidio |
 | --- | --- | --- |
-| **All 8 types:** recall | **92.1%** | 45.8% |
-| **All 8 types:** precision | **98.6%** | 86.6% |
-| **Only the 5 types Presidio supports:** recall | 91.9% | **94.1%** |
-| **Only the 5 types Presidio supports:** precision | **100%** | 86.6% |
+| **All 8 types:** recall | **93.4%** | 45.8% |
+| **All 8 types:** precision | **95.9%** | 86.6% |
+| **Only the 5 types Presidio supports:** recall | **94.6%** | 94.1% |
+| **Only the 5 types Presidio supports:** precision | **94.6%** | 86.6% |
 
 Recall is the share of real IDs that were found (a miss is a leak). Precision is the share of flagged items that really were IDs.
 
-On the 5 types both tools support, Presidio found slightly more but raised 54 false alarms against 0. 40 of those come from 4 look-alike messages (such as order and ticket codes) that we added to test voter IDs.
+On the 5 types both tools support, the two found about the same share. Presidio raised 54 false alarms against our 20. All 20 of ours, and 40 of Presidio's, come from 4 look-alike messages (such as order and ticket codes) that we added to test voter IDs.
 
 **Speed** for one short message, on a Windows laptop:
 
@@ -139,14 +139,14 @@ This is not a like-for-like race: Presidio also runs a language model on each me
 | PAN | 10 | 90.0% | 100% | 90.0% | 100% |
 | Phone | 10 | 90.0% | 100% | 100% | 87.7% |
 | GSTIN | 6 | 100% | 100% | 96.7% | 100% |
-| Voter ID | 3 | 66.7% | 100% | 100% | 42.9% |
+| Voter ID | 3 | 100% | 60.0% | 100% | 42.9% |
 | UPI | 7 | 100% | 100% | not supported | - |
 | IFSC | 13 | 92.3% | 100% | not supported | - |
 | Bank account | 19 | 89.5% | 94.4% | not supported | - |
 
 </details>
 
-**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has only 3 slots. In the first test run it had 1, which we missed (0%). We then wrote more voter ID messages, added clue words using the practice ones only, and ran the test again. The same author wrote the new messages and the clue words, so that score may flatter us. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
+**Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has only 3 slots. In the first test run it had 1, which we missed (0%). We then wrote more voter ID messages, improved the detector using the practice ones only, and ran the test two more times, once after each change (66.7%, then 100%). The same author wrote the new messages and the detector's word lists, so that score may flatter us. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
 
 To run the benchmark on the practice (dev) messages:
 
@@ -174,7 +174,7 @@ Every detector does three things:
 | `IN_PHONE` | 10 digits starting 6 to 9, optional +91 / 0; skipped right after "order" | Only if glued to letters |
 | `IN_GSTIN` | State code, embedded PAN, check character | No |
 | `IN_IFSC` | 4 letters, a zero, 6 letters or digits | Only if not all capitals |
-| `IN_VOTER` | 3 letters and 7 digits | Always |
+| `IN_VOTER` | 3 letters and 7 digits | Only if not in capitals, or near a word like "order" or "ticket" |
 | `IN_BANK_ACCOUNT` | 9 to 18 digits | Always (a nearby IFSC code also counts) |
 
 Each finding says why it was flagged, for example `["pattern", "verhoeff", "context:aadhar"]`.

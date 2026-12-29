@@ -163,6 +163,30 @@
    "banking account information"
   ]
  },
+ "otherCodeWords": [
+  "order",
+  "parcel",
+  "courier",
+  "delivery",
+  "shipment",
+  "awb",
+  "tracking",
+  "ticket",
+  "booking",
+  "pnr",
+  "invoice",
+  "bill",
+  "receipt",
+  "code",
+  "transaction",
+  "txn",
+  "roll n",
+  "ऑर्डर",
+  "पार्सल",
+  "टिकट",
+  "बुकिंग",
+  "बिल"
+ ],
  "upiHandles": [
   "airtel",
   "apl",

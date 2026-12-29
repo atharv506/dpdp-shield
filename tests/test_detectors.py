@@ -80,6 +80,9 @@ def found(text):
         ("mera chunav card ABC1234567 hai", [("IN_VOTER", "ABC1234567")]),
         ("election id ABC1234567", [("IN_VOTER", "ABC1234567")]),
         ("मेरा पहचान पत्र ABC1234567", [("IN_VOTER", "ABC1234567")]),
+        ("ye lo ABC1234567", [("IN_VOTER", "ABC1234567")]),
+        ("ye lo abc1234567", []),
+        ("voter id ABC1234567, order kab aayega", [("IN_VOTER", "ABC1234567")]),
         ("election duty ka bill BIL2045517", []),
         ("order ABC1234567 kab aayega", []),
         ("order ABC1234567", []),
@@ -147,6 +150,7 @@ def test_generated_hard_negatives_are_never_found(detect, make, word):
         (detect_gstin, GSTIN, 0.8),
         (detect_ifsc, "TEST0123456", 0.6),
         (detect_voter, "voter ABC1234567", 0.8),
+        (detect_voter, "ye lo ABC1234567", 0.6),
         (detect_bank_account, "khata 123456789", 0.8),
     ],
 )

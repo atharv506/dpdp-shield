@@ -4727,24 +4727,54 @@
  },
  {
   "text": "vote dene ke liye card JJF6411624 le jana hai kya",
-  "entities": [],
-  "token": "vote dene ke liye card JJF6411624 le jana hai kya",
-  "mask": "vote dene ke liye card JJF6411624 le jana hai kya",
-  "last4": "vote dene ke liye card JJF6411624 le jana hai kya"
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 23,
+    "end": 33,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "vote dene ke liye card <IN_VOTER_1> le jana hai kya",
+  "mask": "vote dene ke liye card XXXXXXXXXX le jana hai kya",
+  "last4": "vote dene ke liye card XXXXXX1624 le jana hai kya"
  },
  {
   "text": "BLO ne bola IWX0239732 list mein nahi hai",
-  "entities": [],
-  "token": "BLO ne bola IWX0239732 list mein nahi hai",
-  "mask": "BLO ne bola IWX0239732 list mein nahi hai",
-  "last4": "BLO ne bola IWX0239732 list mein nahi hai"
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 12,
+    "end": 22,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "BLO ne bola <IN_VOTER_1> list mein nahi hai",
+  "mask": "BLO ne bola XXXXXXXXXX list mein nahi hai",
+  "last4": "BLO ne bola XXXXXX9732 list mein nahi hai"
  },
  {
   "text": "booth pe RVY3864927 dikhaya to naam nahi mila",
-  "entities": [],
-  "token": "booth pe RVY3864927 dikhaya to naam nahi mila",
-  "mask": "booth pe RVY3864927 dikhaya to naam nahi mila",
-  "last4": "booth pe RVY3864927 dikhaya to naam nahi mila"
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 9,
+    "end": 19,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "booth pe <IN_VOTER_1> dikhaya to naam nahi mila",
+  "mask": "booth pe XXXXXXXXXX dikhaya to naam nahi mila",
+  "last4": "booth pe XXXXXX4927 dikhaya to naam nahi mila"
  },
  {
   "text": "sir mera id proof CEX2768332 hai",
@@ -5000,10 +5030,20 @@
  },
  {
   "text": "Form 8 correction for SRG0985584 is still pending.",
-  "entities": [],
-  "token": "Form 8 correction for SRG0985584 is still pending.",
-  "mask": "Form 8 correction for SRG0985584 is still pending.",
-  "last4": "Form 8 correction for SRG0985584 is still pending."
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 22,
+    "end": 32,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "Form 8 correction for <IN_VOTER_1> is still pending.",
+  "mask": "Form 8 correction for XXXXXXXXXX is still pending.",
+  "last4": "Form 8 correction for XXXXXX5584 is still pending."
  },
  {
   "text": "NVSP portal shows KIG0645031 as inactive",
@@ -5223,17 +5263,37 @@
  },
  {
   "text": "ye lo DTO9791553",
-  "entities": [],
-  "token": "ye lo DTO9791553",
-  "mask": "ye lo DTO9791553",
-  "last4": "ye lo DTO9791553"
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 6,
+    "end": 16,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "ye lo <IN_VOTER_1>",
+  "mask": "ye lo XXXXXXXXXX",
+  "last4": "ye lo XXXXXX1553"
  },
  {
   "text": "NJN0443376 check karke batao",
-  "entities": [],
-  "token": "NJN0443376 check karke batao",
-  "mask": "NJN0443376 check karke batao",
-  "last4": "NJN0443376 check karke batao"
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 0,
+    "end": 10,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "<IN_VOTER_1> check karke batao",
+  "mask": "XXXXXXXXXX check karke batao",
+  "last4": "XXXXXX3376 check karke batao"
  },
  {
   "text": "order ABD4821907 kab tak aayega",
@@ -5504,6 +5564,39 @@
   "token": "pan <IN_PAN_1> ABCPE 0000 F <IN_PAN_1>",
   "mask": "pan XXXXX-XXXX-X ABCPE 0000 F XXXXXXXXXX",
   "last4": "pan XXXXX-X234-f ABCPE 0000 F XXXXXX234f"
+ },
+ {
+  "text": "ye lo ABC1234567, abc1234567 aur ABC-1234567",
+  "entities": [
+   {
+    "type": "IN_VOTER",
+    "start": 6,
+    "end": 16,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   },
+   {
+    "type": "IN_VOTER",
+    "start": 33,
+    "end": 44,
+    "score": 0.6,
+    "reasons": [
+     "pattern"
+    ]
+   }
+  ],
+  "token": "ye lo <IN_VOTER_1>, abc1234567 aur <IN_VOTER_1>",
+  "mask": "ye lo XXXXXXXXXX, abc1234567 aur XXX-XXXXXXX",
+  "last4": "ye lo XXXXXX4567, abc1234567 aur XXX-XXX4567"
+ },
+ {
+  "text": "ye lo ABC1234567 order TKT1234567",
+  "entities": [],
+  "token": "ye lo ABC1234567 order TKT1234567",
+  "mask": "ye lo ABC1234567 order TKT1234567",
+  "last4": "ye lo ABC1234567 order TKT1234567"
  },
  {
   "text": "bank 9876543210 account 98765432101234567",

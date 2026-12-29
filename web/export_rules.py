@@ -26,6 +26,8 @@ EXTRA = (
     "TXN9876543210 mob9876543210",
     "name@ybl.kal a.b@ybl root@server upi me@newbank x@example.com",
     "pan abcpe-1234-f ABCPE 0000 F abcpe1234f",
+    "ye lo ABC1234567, abc1234567 aur ABC-1234567",
+    "ye lo ABC1234567 order TKT1234567",
     "bank 9876543210 account 98765432101234567",
     "A.B@ybl a.b@YBL ab@ybl call 98765 43210 ya +91 9876543210",
 )
@@ -34,6 +36,7 @@ EXTRA = (
 def build() -> dict[str, str]:
     rules = {
         "contextWords": {m.ENTITY_TYPE: list(m.CONTEXT_WORDS) for m in MODULES},
+        "otherCodeWords": list(voter.OTHER_CODE_WORDS),
         "upiHandles": sorted(upi.KNOWN_HANDLES),
         "panHolderTypes": pan.HOLDER_TYPES,
         "gstinStateCodes": sorted(gstin.STATE_CODES),

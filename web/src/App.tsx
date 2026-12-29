@@ -214,15 +214,15 @@ export default function App() {
 
         <section className="results" id="results">
           <div className="text">
-            <h2>It found 92% of IDs in our test. Microsoft Presidio found 46%.</h2>
+            <h2>It found 93% of IDs in our test. Microsoft Presidio found 46%.</h2>
             <p>
               Presidio is a good free tool, but it has no built-in detector for UPI IDs, IFSC codes or Indian bank
-              accounts. On the five types both support, it found slightly more than we did (94.1% against 91.9%), with
-              54 false alarms against 0. Most of those came from order and ticket codes that look like voter IDs.
+              accounts. On the five types both support, it found about the same share (94.1% against our 94.6%), with
+              54 false alarms against our 20. Most of those came from other codes that look like voter IDs.
             </p>
             <p>
               The test used 73 message templates filled with made-up values. It is small: voter ID appears only three
-              times, and we missed one.
+              times.
             </p>
           </div>
           <table>

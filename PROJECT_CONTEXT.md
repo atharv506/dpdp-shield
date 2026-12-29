@@ -40,6 +40,7 @@ Newest first. Add a row for every decision, with the date and the reason.
 | Date | Decision | Reason |
 | --- | --- | --- |
 | 2026-12-29 | The website has a separate developer guide at `/developers/`. Its request, response and library examples live in `web/src/examples.json`, and `tests/test_guide_examples.py` runs them against the real code | Developers need more than one code box; tested examples cannot go out of date unnoticed |
+| 2026-12-29 | Voter ID no longer always needs a clue word: capitals score 0.6 unless an "other code" word (order, ticket, bill...) is near. Replaces the voter part of the 2026-12-27 rule | A missed ID is a leak; a false alarm only masks an order number, and it is put back in the reply |
 | 2026-12-29 | Voter ID clue words include chunav card, election id, voting card, पहचान पत्र and similar, but not "election" or "चुनाव" alone | Those were most of the misses; "election duty bill BIL2045517" must not be flagged |
 | 2026-12-29 | Website design: a chat window beside what the AI receives; orange always means private, teal means masked; one light theme; Anek font (Latin and Devanagari). Page text and numbers are in `web/src/content.ts` | Atharv rejected the earlier yellow design; the working demo is the most convincing thing to show first |
 | 2026-12-29 | Website: React with Vite, detectors translated to TypeScript and run in the browser. Python generates the word lists and expected answers (`python -m web.export_rules`); tests on both sides fail if the two versions differ | Private and instant, no waiting for the sleeping API; the extension can reuse the code |
@@ -209,9 +210,22 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 73a1d30); results below
 - [x] Results published in the README
 - [x] Voter ID fix: more clue words, 67 new messages, second test run (0/1 -> 2/3 slots)
+- [x] Voter ID without a clue word, third test run (3/3 slots, precision 0.600)
 - [x] Speed per message on the dev split (`python -m benchmark.speed`, `time_each` written by Atharv): shield p50 0.023 ms, p95 0.049 ms; Presidio p50 4.187 ms, p95 8.268 ms (Windows laptop). Presidio also runs a spaCy model, so it does more work
 
-#### Second test run, after the voter ID fix (2026-12-29, current published numbers)
+#### Third test run, voter ID without a clue word (2026-12-29, current published numbers)
+
+Capital-letter voter IDs are now flagged without a clue word, unless a word like "order" or "ticket" is near. Words came from dev messages only. Presidio was not run again; its numbers are from the second run, on the same messages.
+
+| | Shield recall | Shield precision |
+| --- | --- | --- |
+| IN_VOTER (3 slots) | 1.000 | 0.600 |
+| All types (76 slots) | 0.934 | 0.959 |
+| Only the 5 types Presidio supports (37 slots) | 0.946 | 0.946 |
+
+Cost: 20 new false alarms, from 2 of the 4 look-alike test templates. Not looked at or tuned for. The test has now been run three times, so new messages from someone else are needed before trusting more gains.
+
+#### Second test run, after adding voter ID clue words (2026-12-29)
 
 73 templates x 10 copies. First run had one voter ID template, missed (0%). Added `benchmark/voter.txt` (67 messages: 61 dev, 6 test), then clue words chosen from dev misses only; voter dev recall there 0.294 -> 0.882. The test was run once per tool after that. Failing test messages were not looked at. Claude wrote both the messages and the clue words, so messages from someone else would be a fairer test.
 
@@ -280,7 +294,7 @@ Build each like `aadhaar.py`: pattern + check + context words, with tests and sy
 | Phone (`IN_PHONE`) | 10 digits starting 6/7/8/9, optional +91 / 91 / 0 | Strip spaces and dashes first | Amounts, OTPs |
 | GSTIN (`IN_GSTIN`) | 15 chars: 2-digit state code, PAN, entity number, usually Z, check char | Embedded PAN valid; check char via python-stdnum | Invoice numbers |
 | IFSC (`IN_IFSC`) | 11 chars: 4-letter bank code, `0`, 6-char branch | 5th char is 0 | Rare |
-| Voter ID (`IN_VOTER`) | 3 letters + 7 digits | No checksum, so **require** a context word (voter, EPIC, chunav card, election id, पहचान पत्र) | Many codes |
+| Voter ID (`IN_VOTER`) | 3 letters + 7 digits | No checksum; context words (voter, EPIC, chunav card, election id, पहचान पत्र) raise the score, words like "order" block it | Many codes |
 | Bank account | Varies | Only near a/c, account, khata, IFSC | Any long number |
 
 - Hinglish context words to start with: aadhar, aadhaar, adhar, aadhaar card, pan card, pan no, mera number, mobile no, call karo, upi id, gpay, phonepe, paise bhej, khata, account no, voter card.

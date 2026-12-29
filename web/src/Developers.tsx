@@ -31,7 +31,7 @@ const CHECKS: Record<string, [check: string, clue: string]> = {
   IN_PHONE: ["10 digits starting with 6 to 9", "Only if stuck to letters"],
   IN_GSTIN: ["State code, PAN inside, check character", "Not needed"],
   IN_IFSC: ["4 letters, a zero, 6 letters or digits", "Only if not in capitals"],
-  IN_VOTER: ["3 letters and 7 digits", "Always"],
+  IN_VOTER: ["3 letters and 7 digits", "Only if not in capitals, or near a word like “order”"],
   IN_BANK_ACCOUNT: ["9 to 18 digits", "Always; a nearby IFSC code counts"],
 };
 
@@ -251,7 +251,7 @@ export default function Developers() {
             <ul>
               <li>Send your AI only {c("text")}, never the whole response or the original message.</li>
               <li>
-                Expect some misses. In our test it found 92% of IDs, so about 1 in 13 got through. Do not make it your
+                Expect some misses. In our test it found 93% of IDs, so about 1 in 15 got through. Do not make it your
                 only protection.
               </li>
               <li>It was tested on made-up messages only, so check it on your own kind of text first.</li>

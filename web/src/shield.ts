@@ -33,9 +33,11 @@ const contextFor = Object.fromEntries(
   Object.entries(rules.contextWords).map(([type, words]) => [type, contextRegex(words)]),
 );
 
-function wordNear(type: string, text: string, start: number, end: number): string | null {
+const OTHER_CODE = contextRegex(rules.otherCodeWords);
+
+function wordNear(regex: RegExp, text: string, start: number, end: number): string | null {
   const around = text.slice(Math.max(0, start - WINDOW), start) + "\n" + text.slice(end, end + WINDOW);
-  return contextFor[type].exec(around)?.[1].toLowerCase() ?? null;
+  return regex.exec(around)?.[1].toLowerCase() ?? null;
 }
 
 const looksLikeAmount = (text: string, start: number, end: number) =>
@@ -55,7 +57,7 @@ function scan(
   for (const m of text.matchAll(pattern)) {
     const start = m.index!;
     const end = start + m[0].length;
-    const near = wordNear(type, text, start, end);
+    const near = wordNear(contextFor[type], text, start, end);
     const hit = judge(m, start, end, near);
     if (!hit) continue;
     const word = hit.word ?? near;
@@ -158,9 +160,11 @@ const detectors: ((text: string) => Entity[])[] = [
       word || m[0] === m[0].toUpperCase() ? { score: word ? CONTEXT : BASE, reasons: ["pattern"] } : null,
     ),
   (text) =>
-    scan("IN_VOTER", /(?<![A-Z0-9])[A-Z]{3}[ \-]?[0-9]{7}(?![A-Z0-9])/gi, text, (_m, _s, _e, word) =>
-      word ? { score: STRONG, reasons: ["pattern"] } : null,
-    ),
+    scan("IN_VOTER", /(?<![A-Z0-9])[A-Z]{3}[ \-]?[0-9]{7}(?![A-Z0-9])/gi, text, (m, start, end, word) => {
+      if (word) return { score: STRONG, reasons: ["pattern"] };
+      if (m[0] !== m[0].toUpperCase() || wordNear(OTHER_CODE, text, start, end)) return null;
+      return { score: BASE, reasons: ["pattern"] };
+    }),
   (text) =>
     scan(
       "IN_BANK_ACCOUNT",
