@@ -3,7 +3,7 @@ import { findEntities, identity } from "../../web/src/shield";
 import type { Request } from "./background";
 import { change, EDITABLE, read, wait } from "./editor";
 import { notice } from "./notice";
-import { fillIn, tokensIn } from "./vault";
+import { forget, learn, watch } from "./replies";
 
 const LONG_PASTE = 4000; // ChatGPT can turn a long paste into a file, which we can't mask
 
@@ -15,7 +15,7 @@ let sentAt = 0;
 void chrome.storage.local.get("enabled").then((s) => (enabled = s.enabled !== false));
 chrome.storage.onChanged.addListener((changes) => {
   if (changes.enabled) enabled = changes.enabled.newValue !== false;
-  if (changes.forgotAt) values.clear();
+  if (changes.forgotAt) forget();
 });
 
 const ask = <T>(request: Request) => chrome.runtime.sendMessage(request) as Promise<T | null>;
@@ -33,7 +33,7 @@ async function mask(box: HTMLElement): Promise<number> {
     const items = found.map((e) => ({ type: e.type, key: identity(e), value: e.value }));
     const tokens = await ask<string[]>({ ask: "tokens", items });
     if (tokens?.length !== found.length) throw new Error("no tokens");
-    tokens.forEach((token, i) => values.set(token, found[i].value));
+    tokens.forEach((token, i) => learn(token, found[i].value));
 
     let expected = "";
     let cursor = 0;
@@ -172,43 +172,4 @@ window.addEventListener(
 
 // --- replies ---
 
-const values = new Map<string, string>();
-const asked = new Set<string>();
-const marks = typeof Highlight === "undefined" ? null : new Highlight();
-if (marks) CSS.highlights.set("dpdp-shield", marks);
-
-function restore(node: Text): void {
-  if (!node.data.includes("IN_") || !node.parentElement || node.parentElement.closest(`${EDITABLE}, script, style`)) return;
-  const unknown = tokensIn(node.data).filter((t) => !values.has(t) && !asked.has(t));
-  if (unknown.length) {
-    unknown.forEach((t) => asked.add(t));
-    void ask<Record<string, string>>({ ask: "values", tokens: unknown }).then((found) => {
-      for (const [token, value] of Object.entries(found ?? {})) values.set(token, value);
-      if (found && Object.keys(found).length) restoreAll(document.body);
-    }, () => {});
-  }
-  const { text, spans } = fillIn(node.data, (t) => values.get(t));
-  if (!spans.length) return;
-  node.data = text;
-  for (const [start, end] of spans) {
-    const range = new Range();
-    range.setStart(node, start);
-    range.setEnd(node, end);
-    marks?.add(range);
-  }
-}
-
-function restoreAll(root: Node): void {
-  if (root instanceof Text) return restore(root);
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  const nodes: Text[] = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
-  nodes.forEach(restore);
-}
-
-new MutationObserver((changes) => {
-  for (const c of changes) {
-    if (c.type === "characterData") restore(c.target as Text);
-    else c.addedNodes.forEach(restoreAll);
-  }
-}).observe(document, { subtree: true, childList: true, characterData: true });
+watch((tokens) => ask<Record<string, string>>({ ask: "values", tokens }));

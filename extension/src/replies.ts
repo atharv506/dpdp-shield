@@ -1,0 +1,175 @@
+// Shows the real values in the chat, and can switch back to the tokens the AI got.
+import { EDITABLE } from "./editor";
+import { switchButton } from "./notice";
+import { fillIn, tokensIn, type Span } from "./vault";
+
+const SETTLED = 700; // ms without changes before we treat the text as finished
+
+type Shown = { sent: string; real: string; sentSpans: Span[]; realSpans: Span[]; ranges: Range[] };
+
+const values = new Map<string, string>();
+const asked = new Set<string>();
+const shown = new Map<Text, Shown>();
+const waiting = new Set<Text>();
+let showSent = false;
+let timer = 0;
+let lookUp: (tokens: string[]) => Promise<Record<string, string> | null>;
+
+// Colours: orange for a real value, teal for a token (see public/content.css).
+const marks = { real: new Highlight(), sent: new Highlight() };
+CSS.highlights.set("dpdp-shield-real", marks.real);
+CSS.highlights.set("dpdp-shield-sent", marks.sent);
+const unmark = (range: Range) => (marks.real.delete(range), marks.sent.delete(range));
+
+export const learn = (token: string, value: string) => void values.set(token, value);
+const valueOf = (token: string) => values.get(token);
+
+export function forget(): void {
+  showSent = true;
+  refresh();
+  shown.clear();
+  values.clear();
+  asked.clear();
+  showSent = false;
+  refresh();
+}
+
+function paint(node: Text, entry: Shown): void {
+  const text = showSent ? entry.sent : entry.real;
+  if (node.data !== text) node.data = text;
+  entry.ranges.forEach(unmark);
+  entry.ranges = (showSent ? entry.sentSpans : entry.realSpans).map(([start, end]) => {
+    const range = new Range();
+    range.setStart(node, start);
+    range.setEnd(node, end);
+    (showSent ? marks.sent : marks.real).add(range);
+    return range;
+  });
+}
+
+function drop(node: Text): void {
+  shown.get(node)?.ranges.forEach(unmark);
+  shown.delete(node);
+}
+
+function refresh(): void {
+  for (const [node, entry] of shown) node.isConnected ? paint(node, entry) : drop(node);
+  updateButton();
+}
+
+const updateButton = () =>
+  switchButton(shown.size > 0, showSent, () => {
+    showSent = !showSent;
+    refresh();
+  });
+
+const skip = (node: Text) => !node.parentElement || !!node.parentElement.closest(`${EDITABLE}, script, style`);
+
+function ask(text: string): void {
+  const unknown = tokensIn(text, true).filter((t) => !values.has(t) && !asked.has(t));
+  if (!unknown.length) return;
+  unknown.forEach((t) => asked.add(t));
+  void lookUp(unknown).then(
+    (found) => {
+      if (!found || !Object.keys(found).length) return;
+      for (const [token, value] of Object.entries(found)) values.set(token, value);
+      restoreAll(document.body);
+    },
+    () => {},
+  );
+}
+
+function put(node: Text, entry: Omit<Shown, "ranges">): void {
+  drop(node);
+  const full = { ...entry, ranges: [] };
+  shown.set(node, full);
+  paint(node, full);
+}
+
+function restore(node: Text, finished = false): void {
+  const before = shown.get(node);
+  if (before) {
+    if (node.data === (showSent ? before.sent : before.real)) return; // our own change
+    drop(node); // the page wrote something new here
+  }
+  if (skip(node)) return;
+  if (node.data.includes("IN_")) {
+    ask(node.data);
+    const { text, spans, tokens } = fillIn(node.data, valueOf, finished);
+    if (spans.length) put(node, { sent: node.data, real: text, sentSpans: tokens, realSpans: spans });
+  }
+  // Pieces of a token can sit in different nodes, so look again once the text stops changing.
+  if (!finished && /[<>_\d]|IN/.test(node.data)) {
+    waiting.add(node);
+    clearTimeout(timer);
+    timer = window.setTimeout(settle, SETTLED);
+  }
+}
+
+/** The text has stopped changing: accept tokens at the very end, and tokens split over several nodes. */
+function settle(): void {
+  const blocks = new Set<Element>();
+  for (const node of waiting) {
+    if (!node.isConnected) continue;
+    restore(node, true);
+    const block = node.parentElement?.closest("p, li, td, th, h1, h2, h3, h4, pre, blockquote, div");
+    if (block) blocks.add(block);
+  }
+  waiting.clear();
+  blocks.forEach(joinSplit);
+  for (const node of shown.keys()) if (!node.isConnected) drop(node);
+  updateButton();
+}
+
+function joinSplit(block: Element): void {
+  const nodes = textNodes(block).filter((n) => !skip(n) && !shown.has(n));
+  const text = nodes.map((n) => n.data).join("");
+  if (nodes.length < 2 || nodes.length > 2000 || !text.includes("IN_")) return;
+  ask(text);
+  const { tokens, found } = fillIn(text, valueOf, true);
+  tokens.forEach(([start, end], i) => {
+    let at = 0;
+    let first = true;
+    for (const node of nodes) {
+      const sent = shown.get(node)?.sent ?? node.data;
+      const from = Math.max(start - at, 0);
+      const to = Math.min(end - at, sent.length);
+      at += sent.length;
+      if (from >= to || shown.has(node)) continue;
+      // The first piece gets the whole value; the other pieces of the token are left out.
+      const value = first ? found[i] : "";
+      first = false;
+      put(node, {
+        sent,
+        real: sent.slice(0, from) + value + sent.slice(to),
+        sentSpans: [[from, to]],
+        realSpans: value ? [[from, from + value.length]] : [],
+      });
+    }
+  });
+}
+
+function textNodes(root: Node): Text[] {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes: Text[] = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+  return nodes;
+}
+
+function restoreAll(root: Node): void {
+  if (root instanceof Text) restore(root);
+  else textNodes(root).forEach((n) => restore(n));
+  updateButton();
+}
+
+/** Start watching the page. `ask` gets real values from the background script. */
+export function watch(ask: typeof lookUp): void {
+  lookUp = ask;
+  new MutationObserver((changes) => {
+    for (const c of changes) {
+      if (c.type === "characterData") restore(c.target as Text);
+      else c.addedNodes.forEach((n) => (n instanceof Text ? restore(n) : textNodes(n).forEach((t) => restore(t))));
+    }
+    updateButton();
+  }).observe(document, { subtree: true, childList: true, characterData: true });
+}

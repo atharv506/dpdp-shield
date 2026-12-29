@@ -201,10 +201,44 @@ test("values survive a page reload, and are gone after Forget", async () => {
     await tab.waitForFunction(() => document.querySelector("#saved")!.textContent!.startsWith("0 "));
   });
   await page.bringToFront();
+  await pause(100);
+  expect(await textOf(".assistant")).not.toContain("ABCPE1234F"); // the open tab forgets too
   await type("IN_PAN_1 batao");
   await page.keyboard.press("Enter");
   await waitReply("batao. Ho gaya");
   expect(await textOf(".assistant")).not.toContain("ABCPE1234F");
+});
+
+test("the button shows what ChatGPT got, and switches back", async () => {
+  await type("mera pan ABCPE1234F hai");
+  await page.keyboard.press("Enter");
+  await waitReply("Ho gaya");
+  await pause(200);
+  const clickSwitch = () => page.mouse.click(500, 28);
+  await clickSwitch();
+  expect(await textOf(".user")).toBe("mera pan <IN_PAN_1> hai");
+  expect(await textOf(".assistant")).toBe("Theek hai: mera pan <IN_PAN_1> hai. Ho gaya.");
+  if (shots) await page.screenshot({ path: `${shots}/sent.png` });
+  await type("phone 9876543210"); // new messages follow the switch too
+  await page.keyboard.press("Enter");
+  await waitSent(2);
+  await waitReply("Ho gaya");
+  expect(await textOf(".assistant")).toContain("phone <IN_PHONE_1>");
+  await clickSwitch();
+  expect(await textOf(".user")).toBe("phone 9876543210");
+  expect(await textOf(".assistant")).toContain("phone 9876543210");
+});
+
+test("replies work when the token is split up, or has no brackets and ends the line", async () => {
+  await page.evaluate(() => {
+    window.split = true;
+    window.reply = () => "PAN: <IN_PAN_1> aur phone IN_PHONE_1";
+  });
+  await type("pan ABCPE1234F phone 9876543210");
+  await page.keyboard.press("Enter");
+  await waitReply("PAN: ABCPE1234F aur phone 9876543210");
+  await page.mouse.click(500, 28);
+  expect(await textOf(".assistant")).toBe("PAN: <IN_PAN_1> aur phone IN_PHONE_1");
 });
 
 test("two tabs never give one token to two values", async () => {

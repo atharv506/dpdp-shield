@@ -32,4 +32,10 @@ test.each([
   for (const [a, b] of result.spans) expect(["ABCPE1234F", "XYZPE9876K"]).toContain(expected.slice(a, b));
 });
 
+test.each([
+  ["IN_PAN_1", "ABCPE1234F"],
+  ["pan: IN_PAN_12", "pan: XYZPE9876K"],
+  ["IN_PAN_123", "IN_PAN_123"],
+])("fillIn, finished text %s", (text, expected) => expect(fillIn(text, valueOf, true).text).toBe(expected));
+
 test("tokensIn", () => expect(tokensIn("<IN_PAN_1> IN_BANK_ACCOUNT_2 x <IN_UPI_3")).toEqual(["<IN_PAN_1>", "<IN_BANK_ACCOUNT_2>"]));

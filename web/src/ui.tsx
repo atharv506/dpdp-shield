@@ -24,7 +24,7 @@ export const Footer = () => (
   <footer>
     <p>
       A student project, tested on made-up messages only. It misses some IDs, and using it does not make anyone DPDP
-      compliant.
+      compliant. <a href="/privacy/">Privacy</a>
     </p>
   </footer>
 );

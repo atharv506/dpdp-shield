@@ -79,7 +79,7 @@ Passing `entities` is optional. Without it, Presidio's own detectors for other c
 
 ## ChatGPT extension (early version)
 
-`extension/` is a Chrome extension. When you press Enter or Send on chatgpt.com, it masks the message first, so ChatGPT is sent `<IN_PAN_1>` instead of the PAN. In the reply, you see the real value, marked in orange. It works inside the browser and does not use our API.
+`extension/` is a Chrome extension. When you press Enter or Send on chatgpt.com, it masks the message first, so ChatGPT is sent `<IN_PAN_1>` instead of the PAN. In the reply, you see the real value, marked in orange. **Show what ChatGPT got** switches the chat to the tokens, so you can check. It works inside the browser and does not use our API.
 
 ```bash
 cd extension
@@ -87,7 +87,7 @@ npm install
 npm run build
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, pick `extension/dist`, then reload ChatGPT. On another computer you only need a copy of the `dist` folder.
+Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, pick `extension/dist`, then reload ChatGPT. On another computer you only need a copy of the `dist` folder (`npm run zip` packs it).
 
 - If it cannot mask a message, it blocks it. A long paste with IDs in it is refused, because ChatGPT may turn it into a file.
 - It covers typed text only, not files, photos, voice or the phone app, and it misses some IDs, like the rest of this project.

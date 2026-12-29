@@ -1,25 +1,50 @@
-// The small message at the top of the page. It lives in a closed shadow root, away from the page's styles.
+// The message at the top and the switch button above it.
+// They live in a closed shadow root, away from the page's styles.
 
-let box: HTMLElement | null = null;
 let host: HTMLElement | null = null;
+let message: HTMLElement;
+let button: HTMLButtonElement;
 let timer = 0;
 
-export function notice(text: string, kind: "info" | "stop" = "info", forMs = 0): void {
-  clearTimeout(timer);
+function draw(): void {
   if (!host) {
     host = document.createElement("dpdp-shield");
     const root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `<style>
-      div { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); z-index: 2147483647; width: max-content; max-width: min(420px, 90vw); padding: 11px 16px;
-        border-radius: 12px; font: 600 14px/1.45 system-ui, sans-serif; color: #fff; background: #0b3634;
-        box-shadow: 0 8px 28px rgb(0 0 0 / .28); pointer-events: none; }
+      div, button { position: fixed; z-index: 2147483647; font: 600 14px/1.45 system-ui, sans-serif; color: #fff;
+        background: #0b3634; border: 1px solid rgb(255 255 255 / .22); box-shadow: 0 8px 28px rgb(0 0 0 / .28); }
+      div, button { left: 50%; top: 10px; transform: translateX(-50%); width: max-content; }
+      button:not([hidden]) ~ div { top: 58px; }
+      div { max-width: min(420px, 90vw);
+        padding: 11px 16px; border-radius: 12px; pointer-events: none; }
       div[data-kind=stop] { background: #b3261e; }
       div:empty { display: none; }
-    </style><div role="status"></div>`;
-    box = root.querySelector("div");
+      button { padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+      button:hover { background: #0e6b63; }
+      button[aria-pressed=true] { background: #ffd5a3; color: #5b2c00; }
+      button:focus-visible { outline: 3px solid #f0913a; outline-offset: 2px; }
+      button[hidden] { display: none; }
+    </style><button type="button" hidden></button><div role="status"></div>`;
+    message = root.querySelector("div")!;
+    button = root.querySelector("button")!;
   }
   if (!host.isConnected) document.documentElement.append(host);
-  box!.dataset.kind = kind;
-  box!.textContent = text;
-  if (forMs) timer = window.setTimeout(() => (box!.textContent = ""), forMs);
+}
+
+export function notice(text: string, kind: "info" | "stop" = "info", forMs = 0): void {
+  draw();
+  clearTimeout(timer);
+  message.dataset.kind = kind;
+  message.textContent = text;
+  if (forMs) timer = window.setTimeout(() => (message.textContent = ""), forMs);
+}
+
+/** The button that switches between real values and what the AI got. */
+export function switchButton(visible: boolean, showingSent: boolean, onClick: () => void): void {
+  if (!visible && !host) return;
+  draw();
+  button.hidden = !visible;
+  button.setAttribute("aria-pressed", String(showingSent));
+  button.textContent = showingSent ? "This is what ChatGPT got. Show my values" : "Show what ChatGPT got";
+  button.onclick = onClick;
 }

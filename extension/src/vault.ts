@@ -24,22 +24,30 @@ export function assign(items: Item[], values: Values, counters: Counters): strin
 
 // "<IN_PAN_1>", or "IN_PAN_1" when the AI drops the brackets. While a reply is still being
 // written, "<IN_PAN_1" may become "<IN_PAN_12>", so an unfinished token does not count.
-const TOKEN = /<(IN_[A-Z_]+_\d+)>|(?<![\w<])(IN_[A-Z_]+_\d+)(?=[^\w>])/g;
+const WRITING = /<(IN_[A-Z_]+_\d+)>|(?<![\w<])(IN_[A-Z_]+_\d+)(?=[^\w>])/g;
+const FINISHED = /<(IN_[A-Z_]+_\d+)>|(?<!\w)(IN_[A-Z_]+_\d+)(?!\w)/g;
 
-export const tokensIn = (text: string): string[] => [...text.matchAll(TOKEN)].map((m) => `<${m[1] ?? m[2]}>`);
+export type Span = [start: number, end: number];
 
-/** Put real values back. `spans` says where they are in the new text. */
-export function fillIn(text: string, valueOf: (token: string) => string | undefined) {
-  const spans: [number, number][] = [];
+export const tokensIn = (text: string, finished = false): string[] =>
+  [...text.matchAll(finished ? FINISHED : WRITING)].map((m) => `<${m[1] ?? m[2]}>`);
+
+/** Put real values back. `tokens` says where the tokens were, `spans` where the `found` values are now. */
+export function fillIn(text: string, valueOf: (token: string) => string | undefined, finished = false) {
+  const tokens: Span[] = [];
+  const spans: Span[] = [];
+  const found: string[] = [];
   let out = "";
   let cursor = 0;
-  for (const m of text.matchAll(TOKEN)) {
+  for (const m of text.matchAll(finished ? FINISHED : WRITING)) {
     const value = valueOf(`<${m[1] ?? m[2]}>`);
     if (value === undefined) continue;
     out += text.slice(cursor, m.index);
+    tokens.push([m.index, m.index + m[0].length]);
     spans.push([out.length, out.length + value.length]);
+    found.push(value);
     out += value;
     cursor = m.index + m[0].length;
   }
-  return { text: out + text.slice(cursor), spans };
+  return { text: out + text.slice(cursor), tokens, spans, found };
 }

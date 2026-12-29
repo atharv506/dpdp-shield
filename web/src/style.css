@@ -183,3 +183,5 @@ article pre { min-height: 0; padding-block: 14px 20px; }
   .contents a { padding: 9px 0; }
 }
 @media (max-width: 520px) { .scroll table { min-width: 480px; } }
+main.guide.plain { grid-template-columns: minmax(0, 760px); }
+footer a { text-underline-offset: 4px; }

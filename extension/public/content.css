@@ -1,1 +1,2 @@
-::highlight(dpdp-shield) { background-color: #ffd5a3; color: #5b2c00; }
+::highlight(dpdp-shield-real) { background-color: #ffd5a3; color: #5b2c00; }
+::highlight(dpdp-shield-sent) { background-color: #0e6b63; color: #fff; }

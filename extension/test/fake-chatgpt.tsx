@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 declare global {
-  interface Window { sent: string[]; reply: (sent: string) => string; breakEditor: boolean }
+  interface Window { sent: string[]; reply: (sent: string) => string; breakEditor: boolean; split: boolean }
 }
 window.sent = [];
 window.reply = (sent) => `Theek hai: ${sent}. Ho gaya.`;
@@ -61,7 +61,10 @@ function App() {
     <main>
       <h1>Fake ChatGPT</h1>
       {messages.map((m, i) => (
-        <p key={i} className={m.who} data-message-author-role={m.who}>{m.text}</p>
+        <p key={i} className={m.who} data-message-author-role={m.who}>
+          {/* like the fade-in effect: each piece of a word in its own span */}
+          {window.split && m.who === "assistant" ? m.text.split(/(<|>|_| )/).map((w, k) => <span key={k}>{w}</span>) : m.text}
+        </p>
       ))}
       <button id="edit" onClick={() => setDraft("")}>Edit</button>
       {draft !== null && (
