@@ -190,7 +190,7 @@ Known gaps to measure in week 3: `name@ybl.kal` (no space after a full stop) is 
 - [ ] Known limit, left for later: IDs glued to a word or to each other (`pan noABCPE1234F`)
 - [x] Presidio comparison: `python -m benchmark.run --tool presidio` (needs the `bench` extra and `en_core_web_lg`); `to_spans` written by Atharv
 - [x] Dev result: Presidio ties on Aadhaar, GSTIN and voter ID; it has more false alarms on phone and PAN, and no recognizer for UPI, IFSC or Indian bank accounts. Dev numbers favour us, since we fixed our detectors on them
-- [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 0115a47); results below
+- [x] Test split run once for both tools (2026-12-29, 67 templates x 10 copies, code at commit 73a1d30); results below
 - [x] Results published in the README
 - [x] Speed per message on the dev split (`python -m benchmark.speed`, `time_each` written by Atharv): shield p50 0.023 ms, p95 0.049 ms; Presidio p50 4.187 ms, p95 8.268 ms (Windows laptop). Presidio also runs a spaCy model, so it does more work
 
