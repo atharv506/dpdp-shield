@@ -16,7 +16,7 @@ from benchmark.score import Span, count_hits, metrics
 from dpdp_shield import find_entities
 
 HERE = Path(__file__).parent
-FILES = ("templates.txt", "messy.txt", "voter.txt")  # tidy, hard, extra voter ID; scored separately
+FILES = ("templates.txt", "messy.txt", "voter.txt", "card.txt")  # tidy, hard, extra voter ID, cards; scored separately
 
 Message = tuple[str, list[Span]]  # the text, and the answer key
 

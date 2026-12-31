@@ -174,6 +174,12 @@ test("a long paste with IDs is refused; a short one is masked on send", async ()
   expect(await waitSent()).toEqual(["account [IN_BANK_ACCOUNT_1] ifsc [IN_IFSC_1]\nvoter [IN_VOTER_1]"]);
 });
 
+test("card numbers are masked", async () => {
+  await type("card 4111 1111 1111 1111 band karo");
+  await page.keyboard.press("Enter");
+  expect(await waitSent()).toEqual(["card [IN_CARD_1] band karo"]);
+});
+
 test("switched off, it leaves messages alone; switched on again, it masks", async () => {
   await inExtension((tab) => tab.click("#enabled"));
   await page.bringToFront();

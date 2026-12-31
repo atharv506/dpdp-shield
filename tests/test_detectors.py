@@ -8,6 +8,7 @@ import pytest
 from dpdp_shield import find_entities, synthetic
 from dpdp_shield.detectors import (
     detect_bank_account,
+    detect_card,
     detect_gstin,
     detect_ifsc,
     detect_pan,
@@ -92,6 +93,22 @@ def found(text):
         ("order 12345678901234", []),
         ("account mein ₹123456789 aaye", []),
         ("account 12345678", []),
+        # Card: grouped, together, Amex, Hindi; the numbers are public test cards
+        ("debit card 4111 1111 1111 1111 hai", [("IN_CARD", "4111 1111 1111 1111")]),
+        ("ye lo 4111-1111-1111-1111", [("IN_CARD", "4111-1111-1111-1111")]),
+        ("ye lo 4111111111111111", [("IN_CARD", "4111111111111111")]),
+        ("amex 3782 822463 10005", [("IN_CARD", "3782 822463 10005")]),
+        ("कार्ड 5555555555554444 ब्लॉक करो", [("IN_CARD", "5555555555554444")]),
+        ("card4111111111111111", [("IN_CARD", "4111111111111111")]),
+        ("card 4111 1111 1111 1112", []),  # wrong check digit
+        ("card 4111 1111-1111 1111", []),  # mixed separators
+        ("order 1111111111111117", []),  # no card starts with 1
+        ("TXN4111111111111111", []),
+        ("card 41111111111111111111", []),  # inside a longer number
+        # its first 12 digits pass the Aadhaar check, but the whole card wins
+        ("aadhar kyc 5555 5555 0001 0005", [("IN_CARD", "5555 5555 0001 0005")]),
+        # a 16-digit account number that happens to pass the card check
+        ("account 4111111111111111", [("IN_BANK_ACCOUNT", "4111111111111111")]),
         # Several types in one message, each with its own context
         (
             "a/c 12345678901234, IFSC TEST0123456, call karo 98765 43210, aadhar 2345 6789 0124",
@@ -118,6 +135,7 @@ def test_messages(text, expected):
         (detect_ifsc, synthetic.fake_ifsc, "ifsc"),
         (detect_voter, synthetic.fake_voter, "voter"),
         (detect_bank_account, synthetic.fake_bank_account, "khata"),
+        (detect_card, synthetic.fake_card, "card"),
     ],
 )
 def test_generated_fakes_are_always_found(detect, make, word):
@@ -131,7 +149,7 @@ def test_generated_fakes_are_always_found(detect, make, word):
 
 @pytest.mark.parametrize(
     "detect,make,word",
-    [(detect_pan, synthetic.broken_pan, "pan"), (detect_gstin, synthetic.broken_gstin, "gst")],
+    [(detect_pan, synthetic.broken_pan, "pan"), (detect_gstin, synthetic.broken_gstin, "gst"), (detect_card, synthetic.broken_card, "card")],
 )
 def test_generated_hard_negatives_are_never_found(detect, make, word):
     rng = random.Random(43)
@@ -152,6 +170,9 @@ def test_generated_hard_negatives_are_never_found(detect, make, word):
         (detect_voter, "voter ABC1234567", 0.8),
         (detect_voter, "ye lo ABC1234567", 0.6),
         (detect_bank_account, "khata 123456789", 0.8),
+        (detect_card, "4111111111111111", 0.6),
+        (detect_card, "4111 1111 1111 1111", 0.95),
+        (detect_card, "card 4111111111111111", 0.95),
     ],
 )
 def test_scores_and_min_score(detect, text, score):

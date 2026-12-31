@@ -84,6 +84,16 @@ function verhoeffOk(digits: string): boolean {
   return c === 0;
 }
 
+/** From the right, double every second digit; the digit sum must end in 0. */
+function luhnOk(digits: string): boolean {
+  let total = 0;
+  [...digits].reverse().forEach((d, i) => {
+    const n = +d * (1 + (i % 2));
+    total += n > 9 ? n - 9 : n;
+  });
+  return total % 10 === 0;
+}
+
 const isPan = (v: string) =>
   new RegExp(`^[A-Z]{3}[${rules.panHolderTypes}][A-Z][0-9]{4}[A-Z]$`).test(v.toUpperCase()) &&
   v.slice(5, 9) !== "0000";
@@ -106,6 +116,13 @@ const PHONE = new RegExp(
   "(?<![0-9+])(?<![0-9]\\.)(\\+91[ \\-]?|0091[ \\-]?|91[ \\-]?|0[ \\-]?)?" +
     "(?:[6-9][0-9]{9}|[6-9][0-9]{4}[ \\-][0-9]{5}" +
     "|[6-9][0-9]{2}([ \\-])[0-9]{3}\\2[0-9]{4}|[6-9][0-9]{3}([ \\-])[0-9]{3}\\3[0-9]{3})" +
+    "(?![0-9]|\\.[0-9])",
+  "g",
+);
+const CARD = new RegExp(
+  "(?<![0-9+])(?<![0-9]\\.)" +
+    "(?:(?:[456][0-9]|2[2-7]|35|8[12])[0-9]{2}([ \\-]?)[0-9]{4}\\1[0-9]{4}\\1[0-9]{4}" +
+    "|3[47][0-9]{2}([ \\-]?)[0-9]{6}\\2[0-9]{5})" +
     "(?![0-9]|\\.[0-9])",
   "g",
 );
@@ -177,6 +194,16 @@ const detectors: ((text: string) => Entity[])[] = [
         return word ? { score: STRONG, reasons: ["pattern"], word } : null;
       },
     ),
+  (text) =>
+    scan("IN_CARD", CARD, text, (m, start, _e, word) => {
+      if (!luhnOk(m[0].replace(/[ \-]/g, ""))) return null;
+      if (start > 0 && /\p{L}/u.test(text[start - 1]) && !word) return null;
+      const grouped = m[1] || m[2];
+      return {
+        score: word || grouped ? CONTEXT : BASE,
+        reasons: grouped ? ["pattern", "luhn", "grouped"] : ["pattern", "luhn"],
+      };
+    }),
 ];
 
 // --- masking (masking.py) ---

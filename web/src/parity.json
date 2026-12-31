@@ -5373,6 +5373,668 @@
   "last4": "exam roll number JEE2207815 ka result aaya kya"
  },
  {
+  "text": "mera debit card 4111 1124 4670 0842 block kar do please",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 16,
+    "end": 35,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:debit"
+    ]
+   }
+  ],
+  "token": "mera debit card <IN_CARD_1> block kar do please",
+  "mask": "mera debit card XXXX XXXX XXXX XXXX block kar do please",
+  "last4": "mera debit card XXXX XXXX XXXX 0842 block kar do please"
+ },
+ {
+  "text": "bhai ye card use kar le 3782 822851 30603 expiry 08/29",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 24,
+    "end": 41,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "bhai ye card use kar le <IN_CARD_1> expiry 08/29",
+  "mask": "bhai ye card use kar le XXXX XXXXXX XXXXX expiry 08/29",
+  "last4": "bhai ye card use kar le XXXX XXXXXX X0603 expiry 08/29"
+ },
+ {
+  "text": "5555-5597-5795-3677 ye mera card hai, limit badhani hai",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 0,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "<IN_CARD_1> ye mera card hai, limit badhani hai",
+  "mask": "XXXX-XXXX-XXXX-XXXX ye mera card hai, limit badhani hai",
+  "last4": "XXXX-XXXX-XXXX-3677 ye mera card hai, limit badhani hai"
+ },
+ {
+  "text": "atm card kho gaya, number tha 4111-1149-9167-2780",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 30,
+    "end": 49,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:atm"
+    ]
+   }
+  ],
+  "token": "atm card kho gaya, number tha <IN_CARD_1>",
+  "mask": "atm card kho gaya, number tha XXXX-XXXX-XXXX-XXXX",
+  "last4": "atm card kho gaya, number tha XXXX-XXXX-XXXX-2780"
+ },
+ {
+  "text": "Please block my card 378282591294937, I lost it yesterday.",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 21,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "Please block my card <IN_CARD_1>, I lost it yesterday.",
+  "mask": "Please block my card XXXXXXXXXXXXXXX, I lost it yesterday.",
+  "last4": "Please block my card XXXXXXXXXXX4937, I lost it yesterday."
+ },
+ {
+  "text": "My credit card 3782 822741 57633 was charged twice for the same order.",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 15,
+    "end": 32,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:credit"
+    ]
+   }
+  ],
+  "token": "My credit card <IN_CARD_1> was charged twice for the same order.",
+  "mask": "My credit card XXXX XXXXXX XXXXX was charged twice for the same order.",
+  "last4": "My credit card XXXX XXXXXX X7633 was charged twice for the same order."
+ },
+ {
+  "text": "Can you draft a complaint? Card 4111-1175-3400-7950, amount Rs 2,858,085, date 06/09/2023.",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 32,
+    "end": 51,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "Can you draft a complaint? Card <IN_CARD_1>, amount Rs 2,858,085, date 06/09/2023.",
+  "mask": "Can you draft a complaint? Card XXXX-XXXX-XXXX-XXXX, amount Rs 2,858,085, date 06/09/2023.",
+  "last4": "Can you draft a complaint? Card XXXX-XXXX-XXXX-7950, amount Rs 2,858,085, date 06/09/2023."
+ },
+ {
+  "text": "rupay card 5555 5558 2595 4259 online chal nahi raha",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 11,
+    "end": 30,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:rupay"
+    ]
+   }
+  ],
+  "token": "rupay card <IN_CARD_1> online chal nahi raha",
+  "mask": "rupay card XXXX XXXX XXXX XXXX online chal nahi raha",
+  "last4": "rupay card XXXX XXXX XXXX 4259 online chal nahi raha"
+ },
+ {
+  "text": "visa 4111113899517295 pe EMI kara do",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 5,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:visa"
+    ]
+   }
+  ],
+  "token": "visa <IN_CARD_1> pe EMI kara do",
+  "mask": "visa XXXXXXXXXXXXXXXX pe EMI kara do",
+  "last4": "visa XXXXXXXXXXXX7295 pe EMI kara do"
+ },
+ {
+  "text": "amex wala 2223-0051-5433-5661 add karna hai wallet me",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 10,
+    "end": 29,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:amex"
+    ]
+   }
+  ],
+  "token": "amex wala <IN_CARD_1> add karna hai wallet me",
+  "mask": "amex wala XXXX-XXXX-XXXX-XXXX add karna hai wallet me",
+  "last4": "amex wala XXXX-XXXX-XXXX-5661 add karna hai wallet me"
+ },
+ {
+  "text": "ye lo 4111-1186-5105-8909",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 6,
+    "end": 25,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   }
+  ],
+  "token": "ye lo <IN_CARD_1>",
+  "mask": "ye lo XXXX-XXXX-XXXX-XXXX",
+  "last4": "ye lo XXXX-XXXX-XXXX-8909"
+ },
+ {
+  "text": "number note karo 4111110007216307",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 17,
+    "end": 33,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "luhn"
+    ]
+   }
+  ],
+  "token": "number note karo <IN_CARD_1>",
+  "mask": "number note karo XXXXXXXXXXXXXXXX",
+  "last4": "number note karo XXXXXXXXXXXX6307"
+ },
+ {
+  "text": "2223 0051 2743 4039 isse pay kar dena",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 0,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   }
+  ],
+  "token": "<IN_CARD_1> isse pay kar dena",
+  "mask": "XXXX XXXX XXXX XXXX isse pay kar dena",
+  "last4": "XXXX XXXX XXXX 4039 isse pay kar dena"
+ },
+ {
+  "text": "papa ka card 5555-5522-7994-9232 aur mera 5555 5545 4896 6450 dono update karo",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 13,
+    "end": 32,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 42,
+    "end": 61,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "papa ka card <IN_CARD_1> aur mera <IN_CARD_2> dono update karo",
+  "mask": "papa ka card XXXX-XXXX-XXXX-XXXX aur mera XXXX XXXX XXXX XXXX dono update karo",
+  "last4": "papa ka card XXXX-XXXX-XXXX-9232 aur mera XXXX XXXX XXXX 6450 dono update karo"
+ },
+ {
+  "text": "मेरा डेबिट कार्ड 3782 826864 71200 ब्लॉक कर दीजिए",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 17,
+    "end": 34,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:डेबिट"
+    ]
+   }
+  ],
+  "token": "मेरा डेबिट कार्ड <IN_CARD_1> ब्लॉक कर दीजिए",
+  "mask": "मेरा डेबिट कार्ड XXXX XXXXXX XXXXX ब्लॉक कर दीजिए",
+  "last4": "मेरा डेबिट कार्ड XXXX XXXXXX X1200 ब्लॉक कर दीजिए"
+ },
+ {
+  "text": "क्रेडिट कार्ड नंबर 4111 1139 7420 8083 है, स्टेटमेंट भेजो",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 19,
+    "end": 38,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:क्रेडिट"
+    ]
+   }
+  ],
+  "token": "क्रेडिट कार्ड नंबर <IN_CARD_1> है, स्टेटमेंट भेजो",
+  "mask": "क्रेडिट कार्ड नंबर XXXX XXXX XXXX XXXX है, स्टेटमेंट भेजो",
+  "last4": "क्रेडिट कार्ड नंबर XXXX XXXX XXXX 8083 है, स्टेटमेंट भेजो"
+ },
+ {
+  "text": "कार्ड 378282189753328 से पेमेंट नहीं हो रहा",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 6,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:कार्ड"
+    ]
+   }
+  ],
+  "token": "कार्ड <IN_CARD_1> से पेमेंट नहीं हो रहा",
+  "mask": "कार्ड XXXXXXXXXXXXXXX से पेमेंट नहीं हो रहा",
+  "last4": "कार्ड XXXXXXXXXXX3328 से पेमेंट नहीं हो रहा"
+ },
+ {
+  "text": "एटीएम कार्ड 378282549350641 मशीन में फंस गया",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 12,
+    "end": 27,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:एटीएम"
+    ]
+   }
+  ],
+  "token": "एटीएम कार्ड <IN_CARD_1> मशीन में फंस गया",
+  "mask": "एटीएम कार्ड XXXXXXXXXXXXXXX मशीन में फंस गया",
+  "last4": "एटीएम कार्ड XXXXXXXXXXX0641 मशीन में फंस गया"
+ },
+ {
+  "text": "4111-1118-8514-2037 पर रिफंड कब आएगा",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 0,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   }
+  ],
+  "token": "<IN_CARD_1> पर रिफंड कब आएगा",
+  "mask": "XXXX-XXXX-XXXX-XXXX पर रिफंड कब आएगा",
+  "last4": "XXXX-XXXX-XXXX-2037 पर रिफंड कब आएगा"
+ },
+ {
+  "text": "card 2223009857500118 linked hai mobile 7235231297 se",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 5,
+    "end": 21,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:card"
+    ]
+   },
+   {
+    "type": "IN_PHONE",
+    "start": 40,
+    "end": 50,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "context:mobile"
+    ]
+   }
+  ],
+  "token": "card <IN_CARD_1> linked hai mobile <IN_PHONE_1> se",
+  "mask": "card XXXXXXXXXXXXXXXX linked hai mobile XXXXXXXXXX se",
+  "last4": "card XXXXXXXXXXXX0118 linked hai mobile XXXXXX1297 se"
+ },
+ {
+  "text": "account 81510087836735 ka debit card 4111 1193 2518 1028 expire ho gaya",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 8,
+    "end": 22,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 37,
+    "end": 56,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:debit"
+    ]
+   }
+  ],
+  "token": "account <IN_BANK_ACCOUNT_1> ka debit card <IN_CARD_1> expire ho gaya",
+  "mask": "account XXXXXXXXXXXXXX ka debit card XXXX XXXX XXXX XXXX expire ho gaya",
+  "last4": "account XXXXXXXXXX6735 ka debit card XXXX XXXX XXXX 1028 expire ho gaya"
+ },
+ {
+  "text": "mera pan CCXAE0239U hai aur credit card 378282146184989",
+  "entities": [
+   {
+    "type": "IN_PAN",
+    "start": 9,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "structure",
+     "context:pan"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 40,
+    "end": 55,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:credit"
+    ]
+   }
+  ],
+  "token": "mera pan <IN_PAN_1> hai aur credit card <IN_CARD_1>",
+  "mask": "mera pan XXXXXXXXXX hai aur credit card XXXXXXXXXXXXXXX",
+  "last4": "mera pan XXXXXX239U hai aur credit card XXXXXXXXXXX4989"
+ },
+ {
+  "text": "CC 2223005732307976 exp 11/28",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 3,
+    "end": 19,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "luhn"
+    ]
+   }
+  ],
+  "token": "CC <IN_CARD_1> exp 11/28",
+  "mask": "CC XXXXXXXXXXXXXXXX exp 11/28",
+  "last4": "CC XXXXXXXXXXXX7976 exp 11/28"
+ },
+ {
+  "text": "Customer paid with 3782-823303-64272 and wants an invoice.",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 19,
+    "end": 36,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   }
+  ],
+  "token": "Customer paid with <IN_CARD_1> and wants an invoice.",
+  "mask": "Customer paid with XXXX-XXXXXX-XXXXX and wants an invoice.",
+  "last4": "Customer paid with XXXX-XXXXXX-X4272 and wants an invoice."
+ },
+ {
+  "text": "The card ending is wrong, the full number is 378282625320294.",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 45,
+    "end": 60,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "luhn"
+    ]
+   }
+  ],
+  "token": "The card ending is wrong, the full number is <IN_CARD_1>.",
+  "mask": "The card ending is wrong, the full number is XXXXXXXXXXXXXXX.",
+  "last4": "The card ending is wrong, the full number is XXXXXXXXXXX0294."
+ },
+ {
+  "text": "card4111-1166-9333-3884 hai mera",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 4,
+    "end": 23,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "card<IN_CARD_1> hai mera",
+  "mask": "cardXXXX-XXXX-XXXX-XXXX hai mera",
+  "last4": "cardXXXX-XXXX-XXXX-3884 hai mera"
+ },
+ {
+  "text": "cardno.5555-5535-5520-2056 hai check karo",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 7,
+    "end": 26,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "cardno.<IN_CARD_1> hai check karo",
+  "mask": "cardno.XXXX-XXXX-XXXX-XXXX hai check karo",
+  "last4": "cardno.XXXX-XXXX-XXXX-2056 hai check karo"
+ },
+ {
+  "text": "order id 2700734817356111 kab deliver hoga",
+  "entities": [],
+  "token": "order id 2700734817356111 kab deliver hoga",
+  "mask": "order id 2700734817356111 kab deliver hoga",
+  "last4": "order id 2700734817356111 kab deliver hoga"
+ },
+ {
+  "text": "tracking number 6378612577866599 ka status batao",
+  "entities": [],
+  "token": "tracking number 6378612577866599 ka status batao",
+  "mask": "tracking number 6378612577866599 ka status batao",
+  "last4": "tracking number 6378612577866599 ka status batao"
+ },
+ {
+  "text": "parcel 4141762098558433 abhi tak nahi mila",
+  "entities": [],
+  "token": "parcel 4141762098558433 abhi tak nahi mila",
+  "mask": "parcel 4141762098558433 abhi tak nahi mila",
+  "last4": "parcel 4141762098558433 abhi tak nahi mila"
+ },
+ {
+  "text": "transaction ref 5479906551925104 fail dikha raha hai",
+  "entities": [],
+  "token": "transaction ref 5479906551925104 fail dikha raha hai",
+  "mask": "transaction ref 5479906551925104 fail dikha raha hai",
+  "last4": "transaction ref 5479906551925104 fail dikha raha hai"
+ },
+ {
+  "text": "Your reference number is 3556467244245992, please keep it safe.",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 25,
+    "end": 41,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "luhn"
+    ]
+   }
+  ],
+  "token": "Your reference number is <IN_CARD_1>, please keep it safe.",
+  "mask": "Your reference number is XXXXXXXXXXXXXXXX, please keep it safe.",
+  "last4": "Your reference number is XXXXXXXXXXXX5992, please keep it safe."
+ },
+ {
+  "text": "consignment 4005817836837758 delhi me atka hua hai",
+  "entities": [],
+  "token": "consignment 4005817836837758 delhi me atka hua hai",
+  "mask": "consignment 4005817836837758 delhi me atka hua hai",
+  "last4": "consignment 4005817836837758 delhi me atka hua hai"
+ },
+ {
+  "text": "bijli bill ka consumer number 9512257067351709 hai",
+  "entities": [],
+  "token": "bijli bill ka consumer number 9512257067351709 hai",
+  "mask": "bijli bill ka consumer number 9512257067351709 hai",
+  "last4": "bijli bill ka consumer number 9512257067351709 hai"
+ },
+ {
+  "text": "ट्रैकिंग नंबर 5629917867499384 बताइए",
+  "entities": [],
+  "token": "ट्रैकिंग नंबर 5629917867499384 बताइए",
+  "mask": "ट्रैकिंग नंबर 5629917867499384 बताइए",
+  "last4": "ट्रैकिंग नंबर 5629917867499384 बताइए"
+ },
+ {
+  "text": "card se payment kiya tha, order id 3946424596235955",
+  "entities": [],
+  "token": "card se payment kiya tha, order id 3946424596235955",
+  "mask": "card se payment kiya tha, order id 3946424596235955",
+  "last4": "card se payment kiya tha, order id 3946424596235955"
+ },
+ {
+  "text": "card ka last 4 digit 4821 hai",
+  "entities": [],
+  "token": "card ka last 4 digit 4821 hai",
+  "mask": "card ka last 4 digit 4821 hai",
+  "last4": "card ka last 4 digit 4821 hai"
+ },
+ {
+  "text": "credit card ka bill ₹4,064,199 bharna hai 27/05/2023 tak",
+  "entities": [],
+  "token": "credit card ka bill ₹4,064,199 bharna hai 27/05/2023 tak",
+  "mask": "credit card ka bill ₹4,064,199 bharna hai 27/05/2023 tak",
+  "last4": "credit card ka bill ₹4,064,199 bharna hai 27/05/2023 tak"
+ },
+ {
+  "text": "card block karne ke liye OTP 325252 aaya hai",
+  "entities": [],
+  "token": "card block karne ke liye OTP 325252 aaya hai",
+  "mask": "card block karne ke liye OTP 325252 aaya hai",
+  "last4": "card block karne ke liye OTP 325252 aaya hai"
+ },
+ {
   "text": "",
   "entities": [],
   "token": "",
@@ -5655,6 +6317,142 @@
   "token": "<IN_PAN_1> <IN_PAN_3> pan <IN_PAN_2>, pan <IN_PAN_4>",
   "mask": "<IN_PAN_1> <IN_PAN_3> pan XXXXXXXXXX, pan XXXXXXXXXX",
   "last4": "<IN_PAN_1> <IN_PAN_3> pan XXXXXX234F, pan XXXXXX876K"
+ },
+ {
+  "text": "4111 1111 1111 1111 aur 4111-1111-1111-1111 aur 4111111111111111",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 0,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 24,
+    "end": 43,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 48,
+    "end": 64,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "luhn"
+    ]
+   }
+  ],
+  "token": "<IN_CARD_1> aur <IN_CARD_1> aur <IN_CARD_1>",
+  "mask": "XXXX XXXX XXXX XXXX aur XXXX-XXXX-XXXX-XXXX aur XXXXXXXXXXXXXXXX",
+  "last4": "XXXX XXXX XXXX 1111 aur XXXX-XXXX-XXXX-1111 aur XXXXXXXXXXXX1111"
+ },
+ {
+  "text": "4111 1111 1111 1112, 4111 1111-1111 1111, 3782 822463 10005, 378282246310005",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 42,
+    "end": 59,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 61,
+    "end": 76,
+    "score": 0.6,
+    "reasons": [
+     "pattern",
+     "luhn"
+    ]
+   }
+  ],
+  "token": "4111 1111 1111 1112, 4111 1111-1111 1111, <IN_CARD_1>, <IN_CARD_1>",
+  "mask": "4111 1111 1111 1112, 4111 1111-1111 1111, XXXX XXXXXX XXXXX, XXXXXXXXXXXXXXX",
+  "last4": "4111 1111 1111 1112, 4111 1111-1111 1111, XXXX XXXXXX X0005, XXXXXXXXXXX0005"
+ },
+ {
+  "text": "TXN4111111111111111 card4111111111111111 +4111111111111111 4111111111111111.5",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 3,
+    "end": 19,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:card"
+    ]
+   },
+   {
+    "type": "IN_CARD",
+    "start": 24,
+    "end": 40,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "context:card"
+    ]
+   }
+  ],
+  "token": "TXN<IN_CARD_1> card<IN_CARD_1> +4111111111111111 4111111111111111.5",
+  "mask": "TXNXXXXXXXXXXXXXXXX cardXXXXXXXXXXXXXXXX +4111111111111111 4111111111111111.5",
+  "last4": "TXNXXXXXXXXXXXX1111 cardXXXXXXXXXXXX1111 +4111111111111111 4111111111111111.5"
+ },
+ {
+  "text": "aadhar kyc 4111 1111 1111 1111",
+  "entities": [
+   {
+    "type": "IN_CARD",
+    "start": 11,
+    "end": 30,
+    "score": 0.95,
+    "reasons": [
+     "pattern",
+     "luhn",
+     "grouped"
+    ]
+   }
+  ],
+  "token": "aadhar kyc <IN_CARD_1>",
+  "mask": "aadhar kyc XXXX XXXX XXXX XXXX",
+  "last4": "aadhar kyc XXXX XXXX XXXX 1111"
+ },
+ {
+  "text": "account 4111111111111111",
+  "entities": [
+   {
+    "type": "IN_BANK_ACCOUNT",
+    "start": 8,
+    "end": 24,
+    "score": 0.8,
+    "reasons": [
+     "pattern",
+     "context:account"
+    ]
+   }
+  ],
+  "token": "account <IN_BANK_ACCOUNT_1>",
+  "mask": "account XXXXXXXXXXXXXXXX",
+  "last4": "account XXXXXXXXXXXX1111"
  },
  {
   "text": "A.B@ybl a.b@YBL ab@ybl call 98765 43210 ya +91 9876543210",

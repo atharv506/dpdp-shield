@@ -26,6 +26,7 @@ ENTITY_TYPES = (
     "IN_IFSC",
     "IN_VOTER",
     "IN_BANK_ACCOUNT",
+    "IN_CARD",
 )
 
 

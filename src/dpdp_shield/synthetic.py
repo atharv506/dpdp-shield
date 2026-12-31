@@ -9,6 +9,7 @@ from __future__ import annotations
 import random
 import string
 
+from dpdp_shield.detectors.card import luhn_ok
 from dpdp_shield.detectors.gstin import gstin_check_char
 from dpdp_shield.detectors.pan import HOLDER_TYPES
 from dpdp_shield.verhoeff import verhoeff_check_digit
@@ -101,3 +102,24 @@ def fake_bank_account(rng: random.Random | None = None, length: int = 14) -> str
     """Return a made-up bank account number."""
     rng = rng or random.Random()
     return str(rng.randint(1, 9)) + _digits(rng, length - 1)
+
+
+def fake_card(rng: random.Random | None = None, sep: str | None = None) -> str:
+    """Return a made-up card number with a correct check digit, e.g. '4111 1111 1111 1111'."""
+    rng = rng or random.Random()
+    sep = rng.choice((" ", "-", "")) if sep is None else sep
+    # The first digits of well-known test cards, not of a card anyone uses.
+    start = rng.choice(("411111", "555555", "222300", "378282"))
+    amex = start == "378282"
+    body = start + _digits(rng, 8 if amex else 9)
+    digits = next(body + d for d in string.digits if luhn_ok(body + d))
+    if amex:
+        return sep.join((digits[:4], digits[4:10], digits[10:]))
+    return sep.join(digits[i : i + 4] for i in range(0, 16, 4))
+
+
+def broken_card(rng: random.Random | None = None, sep: str | None = None) -> str:
+    """Return a card-shaped number whose check digit is wrong (a hard negative)."""
+    rng = rng or random.Random()
+    good = fake_card(rng, sep)
+    return good[:-1] + str((int(good[-1]) + rng.randint(1, 9)) % 10)

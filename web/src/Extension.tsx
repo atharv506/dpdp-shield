@@ -42,7 +42,7 @@ export default function Extension() {
               <li>You see your real values in the chat, marked in orange.</li>
             </ol>
             <p>
-              It finds Aadhaar, PAN, UPI ID, phone, GSTIN, IFSC, voter ID and bank account numbers. It all happens in your
+              It finds Aadhaar, PAN, UPI ID, phone, GSTIN, IFSC, voter ID, bank account and card numbers. It all happens in your
               browser, and nothing is sent to us.
             </p>
           </section>

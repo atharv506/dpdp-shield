@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-31)
+
+- **Finds debit and credit card numbers** (`IN_CARD`): 16 digits, or 15 for American Express, with a correct check digit. Works in the Python library, web API, Presidio plug-in, website and ChatGPT extension 0.1.6.
+- Expiry dates and CVVs are not found.
+
 ## ChatGPT extension 0.1.5
 
 - Copying now gives your real values in more cases, including when the page handles the copy event itself.

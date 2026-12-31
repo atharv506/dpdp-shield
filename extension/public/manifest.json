@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "DPDP Shield for ChatGPT",
-  "version": "0.1.5",
-  "description": "Masks Aadhaar, PAN, UPI, phone and bank details when you press send, and shows the real values in the reply.",
+  "version": "0.1.6",
+  "description": "Masks Aadhaar, PAN, UPI, phone, bank and card numbers when you press send, and shows the real values in the reply.",
   "minimum_chrome_version": "120",
   "permissions": ["storage"],
   "background": { "service_worker": "background.js" },

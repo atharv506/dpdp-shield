@@ -236,7 +236,7 @@ export default function App() {
             </p>
             <p>
               The test used 73 message templates filled with made-up values. It is small: voter ID appears only three
-              times.
+              times. Card numbers were added later and are not part of this comparison.
             </p>
           </div>
           <table>

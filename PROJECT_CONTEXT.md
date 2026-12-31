@@ -39,6 +39,9 @@ Newest first. Add a row for every decision, with the date and the reason.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2026-12-31 | Name detection moves to "later, for teams", as an option; card numbers come first | Atharv: ChatGPT already knows the user's own name and email. Names of other people matter mostly for teams |
+| 2026-12-31 | `IN_CARD`: 16 digits (Amex 15), known first digits, Luhn check. No clue word needed; written in groups scores 0.95 | A missed card is a leak, and only about 1 in 10 random numbers pass Luhn. The high score lets the whole card win over its first 12 digits, which can look like an Aadhaar |
+| 2026-12-31 | Card messages are scored separately in `benchmark/card.txt`; the published 730-message numbers stay for the first 8 types | Adding easy card messages would raise the total without the detectors getting better |
 | 2026-12-29 | `extension/src/page.ts` also wraps `stopPropagation`, `stopImmediatePropagation` and `DataTransfer.setData`, only to signal `replies.ts` during a copy | A page can stop the copy event before we see it, and then tokens were copied with no warning |
 | 2026-12-29 | Version 0.1.0 comes before name detection, which moves to the next version | The product works and is live; names are a separate, larger piece of work |
 | 2026-12-29 | API errors never repeat the request text, and a request over 300,000 bytes is refused (413) while it arrives | Error text can end up in a caller's logs; a 30 MB request was read in full before |
@@ -120,7 +123,7 @@ dpdp-shield/
 ├── docs/demo.gif             the demo at the top of the README
 ├── .gitignore
 ├── .github/workflows/tests.yml   CI: installs -e ".[dev]" and runs pytest with coverage on Python 3.11-3.13
-├── benchmark/                templates.txt + messy.txt + voter.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
+├── benchmark/                templates.txt + messy.txt + voter.txt + card.txt (messages with slots), fill.py (fake values + answer key), score.py (hits, precision, recall, F1), run.py (main program), speed.py (time per message), presidio_tool.py (plain Presidio)
 ├── examples/safe_chat.py     mask a message, ask a pretend AI, restore the reply
 ├── src/dpdp_shield/
 │   ├── __init__.py           public API: redact, restore, find_entities, Entity, MODES, RedactResult, __version__
@@ -136,7 +139,7 @@ dpdp-shield/
 │       ├── __init__.py       ALL_DETECTORS tuple; add each new detector here
 │       ├── _common.py        shared scores, context-word search, amount check, Entity builder
 │       ├── aadhaar.py        detect_aadhaar(text, min_score); is_valid_aadhaar(digits); CONTEXT_WORDS
-│       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py   same pattern
+│       └── pan.py, upi.py, phone.py, gstin.py, ifsc.py, voter.py, bank_account.py, card.py   same pattern
 ├── web/                      website: src/shield.ts (detectors in TypeScript), src/App.tsx (home page), src/content.ts (its text, samples and results), developers/ and src/Developers.tsx (developer guide), src/examples.json (the guide's examples), src/ui.tsx (shared header, footer, screenshots and code box), extension/ and src/Extension.tsx (install page), privacy/ and src/Privacy.tsx, public/ (extension zip and screenshots), export_rules.py (writes rules.json and parity.json from the Python code)
 ├── extension/                Chrome extension for chatgpt.com: src/content.ts (catches send, restores replies), src/editor.ts (reads and changes the text box), src/background.ts + src/vault.ts (tokens and values), src/replies.ts (real values in the chat, and the switch), src/covers.ts (real values drawn over editable boxes), src/page.ts (catches copy buttons), src/notice.ts, src/popup.ts, public/ (manifest, popup, icons), test/ (fake ChatGPT page driven in real Chrome); `dist/` is what Chrome loads
 └── tests/
@@ -305,6 +308,14 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] GitHub links on the website (menu, footer, extension page, developer guide); Atharv made the repo public on 2026-12-29, and CI is green
 - [x] Demo GIF (`docs/demo.gif`, recorded on the live website), `CHANGELOG.md`, version 0.1.0
 - [x] v0.1.0 release published on GitHub by Atharv (2026-12-29)
+
+### Card numbers (2026-12-31)
+
+- [x] `detectors/card.py` with `luhn_ok`, `fake_card` and `broken_card`, the website copy, Presidio, API and extension 0.1.6; written by Claude
+- [x] 49 card templates in `benchmark/card.txt`. Dev: recall 1.000, precision 0.986. Test, run once: 1.000 and 1.000, 10 templates (only 1 is a look-alike). Claude wrote both messages and detector, so treat it as a smoke test
+- [x] Dev and test results for the first 8 types are exactly the same as before
+- [ ] Atharv to try extension 0.1.6 on the real ChatGPT with the test card 4111 1111 1111 1111
+- [ ] Next: spaced bank accounts, Devanagari digits, then Claude and Gemini in the extension
 
 ### Reading from week 1
 

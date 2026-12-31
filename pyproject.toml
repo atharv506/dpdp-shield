@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dpdp-shield"
-version = "0.1.0"
-description = "Find and mask Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model."
+version = "0.2.0"
+description = "Find and mask Aadhaar, PAN, UPI IDs, phone and card numbers in English and Hinglish text before it reaches an AI model."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }

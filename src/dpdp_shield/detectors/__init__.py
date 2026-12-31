@@ -2,6 +2,7 @@
 
 from dpdp_shield.detectors.aadhaar import detect_aadhaar
 from dpdp_shield.detectors.bank_account import detect_bank_account
+from dpdp_shield.detectors.card import detect_card
 from dpdp_shield.detectors.gstin import detect_gstin
 from dpdp_shield.detectors.ifsc import detect_ifsc
 from dpdp_shield.detectors.pan import detect_pan
@@ -18,12 +19,14 @@ ALL_DETECTORS = (
     detect_ifsc,
     detect_voter,
     detect_bank_account,
+    detect_card,
 )
 
 __all__ = [
     "ALL_DETECTORS",
     "detect_aadhaar",
     "detect_bank_account",
+    "detect_card",
     "detect_gstin",
     "detect_ifsc",
     "detect_pan",

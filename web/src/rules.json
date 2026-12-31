@@ -161,6 +161,24 @@
    "banking account number",
    "banking account details",
    "banking account information"
+  ],
+  "IN_CARD": [
+   "card",
+   "debit",
+   "credit",
+   "visa",
+   "mastercard",
+   "master card",
+   "rupay",
+   "amex",
+   "american express",
+   "cvv",
+   "atm",
+   "expiry",
+   "कार्ड",
+   "डेबिट",
+   "क्रेडिट",
+   "एटीएम"
   ]
  },
  "otherCodeWords": [

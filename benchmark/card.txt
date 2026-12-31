@@ -1,0 +1,51 @@
+# Card number messages, one per line. Written by Claude before the detector was run on them.
+# {LONGCODE} is a random 16-digit order or tracking number, which must NOT be flagged.
+mera debit card {CARD} block kar do please
+credit card number {CARD} hai, bill kitna aaya
+bhai ye card use kar le {CARD} expiry 08/29
+card no {CARD} se payment fail ho gaya
+{CARD} ye mera card hai, limit badhani hai
+atm card kho gaya, number tha {CARD}
+Please block my card {CARD}, I lost it yesterday.
+My credit card {CARD} was charged twice for the same order.
+Can you draft a complaint? Card {CARD}, amount {AMOUNT}, date {DATE}.
+rupay card {CARD} online chal nahi raha
+visa {CARD} pe EMI kara do
+amex wala {CARD} add karna hai wallet me
+ye lo {CARD}
+number note karo {CARD}
+{CARD} isse pay kar dena
+paise kat gaye {CARD} se par order nahi aaya
+papa ka card {CARD} aur mera {CARD} dono update karo
+मेरा डेबिट कार्ड {CARD} ब्लॉक कर दीजिए
+क्रेडिट कार्ड नंबर {CARD} है, स्टेटमेंट भेजो
+कार्ड {CARD} से पेमेंट नहीं हो रहा
+एटीएम कार्ड {CARD} मशीन में फंस गया
+{CARD} पर रिफंड कब आएगा
+refund {CARD} me hi aayega na
+kyc ke liye aadhar {AADHAAR} aur card {CARD} bheja hai
+card {CARD} linked hai mobile {PHONE} se
+account {ACCOUNT} ka debit card {CARD} expire ho gaya
+mera pan {PAN} hai aur credit card {CARD}
+Card number: {CARD}
+CC {CARD} exp 11/28
+Customer paid with {CARD} and wants an invoice.
+The card ending is wrong, the full number is {CARD}.
+swipe kiya tha {CARD} petrol pump pe
+netflix ka payment {CARD} se hatao
+card{CARD} hai mera
+cardno.{CARD} hai check karo
+order id {LONGCODE} kab deliver hoga
+tracking number {LONGCODE} ka status batao
+parcel {LONGCODE} abhi tak nahi mila
+transaction ref {LONGCODE} fail dikha raha hai
+Your reference number is {LONGCODE}, please keep it safe.
+consignment {LONGCODE} delhi me atka hua hai
+bijli bill ka consumer number {LONGCODE} hai
+ट्रैकिंग नंबर {LONGCODE} बताइए
+invoice {LONGCODE} dated {DATE} ka payment pending hai
+card se payment kiya tha, order id {LONGCODE}
+card ka last 4 digit 4821 hai
+naya card kab tak aayega? pincode {PINCODE}
+credit card ka bill {AMOUNT} bharna hai {DATE} tak
+card block karne ke liye OTP {OTP} aaya hai

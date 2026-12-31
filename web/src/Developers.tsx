@@ -33,6 +33,7 @@ const CHECKS: Record<string, [check: string, clue: string]> = {
   IN_IFSC: ["4 letters, a zero, 6 letters or digits", "Only if not in capitals"],
   IN_VOTER: ["3 letters and 7 digits", "Only if not in capitals, or near a word like “order”"],
   IN_BANK_ACCOUNT: ["9 to 18 digits", "Always; a nearby IFSC code counts"],
+  IN_CARD: ["15 or 16 digits with a correct check digit", "Only if stuck to letters"],
 };
 
 const SECTIONS = [
@@ -209,7 +210,7 @@ export default function Developers() {
               Clue words are in English, Hinglish and Hindi, such as <i>aadhar</i>, <i>khata</i> or <i>मोबाइल</i>. They
               must be within 40 characters of the value. For the current list of types, call {c("GET /v1/entities")}.
             </p>
-            <p>It does not find names, addresses, emails or card numbers.</p>
+            <p>It does not find names, addresses or emails, or a card’s expiry date and CVV.</p>
           </Section>
 
           <Section id="library">

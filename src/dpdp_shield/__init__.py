@@ -4,6 +4,6 @@ before it reaches an AI model."""
 from dpdp_shield.entities import Entity
 from dpdp_shield.masking import MODES, RedactResult, find_entities, redact, restore
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = ["Entity", "MODES", "RedactResult", "find_entities", "redact", "restore", "__version__"]

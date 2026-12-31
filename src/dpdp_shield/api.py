@@ -25,6 +25,7 @@ ENTITY_NAMES = {
     "IN_IFSC": "IFSC code",
     "IN_VOTER": "Voter ID",
     "IN_BANK_ACCOUNT": "Bank account number",
+    "IN_CARD": "Debit or credit card number",
 }
 MAX_TEXT = 20_000  # characters in one request
 MAX_BODY = 300_000  # bytes in one request; JSON can use 12 bytes for one character

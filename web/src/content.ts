@@ -9,12 +9,14 @@ export const NAMES: Record<string, string> = {
   IN_IFSC: "IFSC code",
   IN_VOTER: "Voter ID",
   IN_BANK_ACCOUNT: "Bank account",
+  IN_CARD: "Card number",
 };
 
 export const SAMPLES = [
   { label: "KYC", text: "bhai mera aadhar 2345 6789 0124 hai aur pan ABCPE1234F, kal tak KYC kar dena" },
   { label: "UPI payment", text: "paise rahul.test@okaxis pe bhej do, problem ho toh call karo 98765 43210" },
   { label: "Bank transfer", text: "NEFT ke liye account 91088289275307 aur IFSC ABCD0123456 use karna" },
+  { label: "Card", text: "credit card 4111 1111 1111 1111 se payment fail ho gaya, bank ko email likh do" },
   { label: "हिंदी", text: "मेरा पैन ABCPE1234F है, कृपया मेरे मोबाइल 9876543210 पर कॉल करें" },
   { label: "Nothing private", text: "order 7732093717 ka refund ₹12,34,567 kab aayega? OTP 482913 aaya tha" },
 ];
@@ -28,6 +30,7 @@ const REPLIES: Record<string, (token: string) => string> = {
   IN_IFSC: (t) => `IFSC ${t} check kar liya`,
   IN_VOTER: (t) => `voter ID ${t} note kar liya`,
   IN_BANK_ACCOUNT: (t) => `paise account ${t} mein jayenge`,
+  IN_CARD: (t) => `card ${t} note kar liya`,
 };
 
 /** A pretend AI. Like a real one, it can only repeat what it was shown. */
@@ -40,6 +43,8 @@ export function pretendAi(prompt: string): string {
 const REASONS: Record<string, string> = {
   pattern: "has the right shape",
   verhoeff: "check digit is correct",
+  luhn: "check digit is correct",
+  grouped: "written in groups like a card",
   structure: "structure is valid",
   check_char: "check character is correct",
   known_handle: "UPI handle is known",

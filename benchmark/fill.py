@@ -40,8 +40,10 @@ SLOTS = {
     "IFSC": ("IN_IFSC", synthetic.fake_ifsc),
     "VOTER": ("IN_VOTER", synthetic.fake_voter),
     "ACCOUNT": ("IN_BANK_ACCOUNT", synthetic.fake_bank_account),
+    "CARD": ("IN_CARD", synthetic.fake_card),
     # Look-alikes: type None means "not personal ID data we detect", so finding one is a false alarm.
     "ORDER": (None, _order),
+    "LONGCODE": (None, lambda rng: _digits(rng, 16)),  # 1 in 10 passes a card's check digit by luck
     "OTP": (None, lambda rng: _digits(rng, 6)),
     "AMOUNT": (None, _amount),
     "DATE": (None, _date),

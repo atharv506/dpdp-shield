@@ -1,6 +1,6 @@
 # DPDP Shield
 
-Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text before it reaches an AI model.
+Masks Aadhaar, PAN, UPI IDs, phone and card numbers in English and Hinglish text before it reaches an AI model.
 
 **[Try the demo](https://dpdp-shield-demo.onrender.com/)** · **[Get the ChatGPT extension](https://dpdp-shield-demo.onrender.com/extension/)** · [Developer guide](https://dpdp-shield-demo.onrender.com/developers/) · [API docs](https://dpdp-shield-i1vw.onrender.com/docs) (free server, the first load can take a minute)
 
@@ -8,7 +8,7 @@ Masks Aadhaar, PAN, UPI IDs and phone numbers in English and Hinglish text befor
 
 *The [website demo](https://dpdp-shield-demo.onrender.com/), with made-up numbers and a pretend AI.*
 
-> **Status: early prototype (v0.1.0).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
+> **Status: early prototype (v0.2.0).** The rule-based detectors, command-line tool and a first benchmark work. On a small synthetic test it found 93.4% of the IDs with 95.9% precision; see [Results](#results).
 
 ## Why
 
@@ -108,6 +108,8 @@ This is not a like-for-like race: Presidio also runs a language model on each me
 </details>
 
 **Read these with care.** The messages are made up, not real chats, and the test is small: voter ID has only 3 slots. In the first test run it had 1, which we missed (0%). We then wrote more voter ID messages, improved the detector using the practice ones only, and ran the test two more times, once after each change (66.7%, then 100%). The same author wrote the new messages and the detector's word lists, so that score may flatter us. A hit counts only if the type and the exact position are right. Presidio ran with its Indian detectors switched on (they are off by default) and the minimum score that suited it best on our practice messages.
+
+**Card numbers** came later (v0.2.0) and are not in the tables above. In a separate test of 100 messages from 10 new templates, all 80 card numbers were found. About 1 in 10 random 16-digit order numbers passes the card check digit by luck, so some will be masked by mistake. That test is easy and very small, and the same author wrote the messages and the detector, so expect worse on real chats. The results above did not change.
 
 To run the benchmark on the practice (dev) messages, first follow the [Quick start](#quick-start), then:
 
@@ -231,6 +233,7 @@ Every detector does three things:
 | `IN_IFSC` | 4 letters, a zero, 6 letters or digits | Only if not all capitals |
 | `IN_VOTER` | 3 letters and 7 digits | Only if not in capitals, or near a word like "order" or "ticket" |
 | `IN_BANK_ACCOUNT` | 9 to 18 digits | Always (a nearby IFSC code also counts) |
+| `IN_CARD` | 16 digits (15 for Amex), first digits, Luhn check digit | Only if stuck to letters |
 
 Each finding says why it was flagged, for example `["pattern", "verhoeff", "context:aadhar"]`.
 
@@ -246,17 +249,20 @@ In `last4` mode a UPI ID keeps only its handle (`XXXXX@ybl`).
 
 ## Roadmap
 
-- [x] Detectors for 8 types of Indian IDs, with three masking modes
+- [x] Detectors for 8 types of Indian IDs and card numbers, with three masking modes
 - [x] Benchmark on Hinglish, Hindi and English messages, compared with Presidio
 - [x] Presidio plug-in, web API, website and ChatGPT extension
 - [x] First version, v0.1.0 ([changelog](CHANGELOG.md))
-- [ ] Names in Hinglish text
-- [ ] Extension support for Claude
+- [x] Debit and credit card numbers, v0.2.0
+- [ ] Bank accounts written with spaces, and IDs in Devanagari digits
+- [ ] Extension support for Claude and Gemini
+- [ ] Test messages written by other people
+- [ ] Later, for teams: names in Hinglish text, as an option
 
 ## Limitations
 
 - Prototype: it misses some IDs and flags some harmless numbers (see [Results](#results)).
-- Not detected: names, addresses, emails, card numbers, bank accounts written with spaces, and IDs typed in Devanagari digits.
+- Not detected: names, addresses, emails, card expiry dates and CVVs, bank accounts written with spaces, and IDs typed in Devanagari digits.
 - IDs typed with nothing between them, or stuck to a word (`pan noABCPE1234F`), are often missed.
 - A UPI ID with no space after a full stop (`name@ybl.kal`) looks like an email and is missed.
 - Tested on synthetic text only.

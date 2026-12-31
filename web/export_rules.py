@@ -11,10 +11,10 @@ from pathlib import Path
 
 from benchmark.run import FILES, load_templates, make_messages
 from dpdp_shield import redact
-from dpdp_shield.detectors import aadhaar, bank_account, gstin, ifsc, pan, phone, upi, voter
+from dpdp_shield.detectors import aadhaar, bank_account, card, gstin, ifsc, pan, phone, upi, voter
 
 SRC = Path(__file__).with_name("src")
-MODULES = (aadhaar, pan, upi, phone, gstin, ifsc, voter, bank_account)
+MODULES = (aadhaar, pan, upi, phone, gstin, ifsc, voter, bank_account, card)
 
 # Odd cases the benchmark messages don't have.
 EXTRA = (
@@ -30,6 +30,11 @@ EXTRA = (
     "ye lo ABC1234567 order TKT1234567",
     "bank 9876543210 account 98765432101234567",
     "<IN_PAN_1> <IN_PAN_3> pan ABCPE1234F, pan XYZPE9876K",
+    "4111 1111 1111 1111 aur 4111-1111-1111-1111 aur 4111111111111111",
+    "4111 1111 1111 1112, 4111 1111-1111 1111, 3782 822463 10005, 378282246310005",
+    "TXN4111111111111111 card4111111111111111 +4111111111111111 4111111111111111.5",
+    "aadhar kyc 4111 1111 1111 1111",
+    "account 4111111111111111",
     "A.B@ybl a.b@YBL ab@ybl call 98765 43210 ya +91 9876543210",
 )
 
