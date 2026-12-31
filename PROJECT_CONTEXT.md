@@ -314,7 +314,7 @@ Small sample: one missed template moves a type's recall a lot (voter ID has a si
 - [x] `detectors/card.py` with `luhn_ok`, `fake_card` and `broken_card`, the website copy, Presidio, API and extension 0.1.6; written by Claude
 - [x] 49 card templates in `benchmark/card.txt`. Dev: recall 1.000, precision 0.986. Test, run once: 1.000 and 1.000, 10 templates (only 1 is a look-alike). Claude wrote both messages and detector, so treat it as a smoke test
 - [x] Dev and test results for the first 8 types are exactly the same as before
-- [ ] Atharv to try extension 0.1.6 on the real ChatGPT with the test card 4111 1111 1111 1111
+- [x] Extension 0.1.6 tried on the real, logged-in ChatGPT in Atharv's Chrome with the test card 4111 1111 1111 1111 (run by Claude, 2026-12-31, one message in a temporary chat): the notice showed, ChatGPT got `[IN_CARD_1]`, and the reply showed the real number. Chrome was still running 0.1.4 until the extension was reloaded. Copy buttons not tried with a card
 - [ ] Next: spaced bank accounts, Devanagari digits, then Claude and Gemini in the extension
 
 ### Reading from week 1
